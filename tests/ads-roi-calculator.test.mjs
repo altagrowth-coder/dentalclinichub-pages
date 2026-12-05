@@ -20,6 +20,8 @@ test('valid JavaScript, branding, CTA and required copy',()=>{
  for(const stale of ['Return on AltaDent','Speed to lead','fonts.googleapis.com','—','–'])assert.ok(!html.includes(stale),stale);
  for(const f of ['BricolageGrotesque-600','BricolageGrotesque-700','Manrope-400','Manrope-500','Manrope-600','Manrope-700'])assert.ok(html.includes(`url("/assets/brand/fonts/${f}.ttf")`),f);
  assert.equal((html.match(/<details class="guide">/g)||[]).length,3);
+ assert.equal((html.match(/class="cta" href=/g)||[]).length,1);
+ for(const x of ['id="copy"','id="dock"','Extra per month after ad spend and AltaDent costs','into one clear view'])assert.ok(html.includes(x),x);
  assert.equal((html.match(/aria-label="[^"]+, (Today|With AltaDent), percent"/g)||[]).length,6);
 });
 test('old spend/cpl link loads into Meta with Google at zero and keeps its totals',()=>{
