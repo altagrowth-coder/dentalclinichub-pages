@@ -6,9 +6,13 @@
 <title>Ads ROI Calculator | AltaDent Growth</title>
 <meta name="description" content="Enter your monthly Meta Ads and Google Ads spend and enquiry costs, then compare your current conversion rates with an improved scenario.">
 <meta name="robots" content="noindex">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+@font-face{font-family:"Bricolage Grotesque";src:url("/assets/brand/fonts/BricolageGrotesque-600.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Bricolage Grotesque";src:url("/assets/brand/fonts/BricolageGrotesque-700.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/brand/fonts/Manrope-400.ttf") format("truetype");font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/brand/fonts/Manrope-500.ttf") format("truetype");font-style:normal;font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/brand/fonts/Manrope-600.ttf") format("truetype");font-style:normal;font-weight:600;font-display:swap}
+@font-face{font-family:"Manrope";src:url("/assets/brand/fonts/Manrope-700.ttf") format("truetype");font-style:normal;font-weight:700;font-display:swap}
 :root{--navy:#1F3B5C;--navy-2:#17304D;--teal:#00B3A4;--teal-soft:rgba(0,179,164,.12);--cream:#F4F7FA;--ink:#1F3B5C;--ink-2:rgba(31,59,92,.72);--ink-3:rgba(31,59,92,.62);--line:rgba(31,59,92,.10);--edge:rgba(31,59,92,.28);--grey:#A9B6C4;--bad:#B3261E}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);-webkit-font-smoothing:antialiased}
@@ -17,7 +21,7 @@ header{background:var(--navy);color:#fff;padding:22px 0 64px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px}
 .top img{height:30px}
-.pill{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:99px}
+.pill{font-size:13px;font-weight:600;color:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.2);padding:6px 12px;border-radius:99px}
 .hero{margin-top:44px;max-width:760px}
 .hero h1{font-size:clamp(30px,4.4vw,48px);line-height:1.06;letter-spacing:-.02em}
 .hero h1 em{font-style:normal;color:var(--teal)}
@@ -26,7 +30,7 @@ main{margin-top:-36px;padding-bottom:60px}
 .stack{display:grid;gap:22px}
 .two{display:grid;grid-template-columns:1fr 1.5fr;gap:22px;align-items:start}
 .card{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(31,59,92,.05),0 12px 32px rgba(31,59,92,.08);padding:24px;min-width:0}
-section.card>h2{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+section.card>h2{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:21px;letter-spacing:-.01em;color:var(--navy);margin-bottom:14px}
 .help{font-size:13px;line-height:1.5;color:var(--ink-2)}
 .channels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .ch{border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
@@ -40,36 +44,36 @@ section.card>h2{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:1
 .unit input{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;padding:10px 10px 10px 0;font:600 16px Manrope,system-ui,sans-serif;color:var(--navy)}
 .unit.suf input{padding:10px 0 10px 10px;text-align:right}
 .unit.suf>span{padding:0 10px 0 4px}
-.unit:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,179,164,.3)}
+.unit:focus-within{border-color:var(--navy);box-shadow:0 0 0 3px rgba(0,179,164,.55)}
 .unit.w{border-color:rgba(0,179,164,.6);background:var(--teal-soft)}
 .unit.bad{border-color:var(--bad);box-shadow:0 0 0 2px rgba(179,38,30,.18)}
 .err{display:block;font-size:12.5px;line-height:1.4;color:var(--bad);font-weight:600;margin-top:5px}
 .err:empty{display:none}
-.est{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600}
-.est b{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:20px;color:var(--navy);text-align:right}
-.total{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.total .est{margin:0;padding:0;border:0;gap:14px}
+.est{flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600}
+.est b{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:20px;color:var(--navy);text-align:right;white-space:nowrap}
+.total{margin-top:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.total .est{margin:0;padding:6px 0 0;border:0;gap:14px}.total details.guide{margin-top:0;flex:1 1 320px}
 .notice{margin-bottom:16px;padding:12px 14px;border-radius:12px;background:var(--teal-soft);font-size:13px;line-height:1.5;color:var(--ink)}
 details{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
 details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-radius:6px}
 details summary::-webkit-details-marker{display:none}
-details summary::after{content:'+';font-size:18px;color:var(--teal)}
-details[open] summary::after{content:'–'}
+details summary::after{content:'+';font-size:18px;line-height:1;color:var(--navy)}
+details[open] summary::after{content:'\2212'}
 summary .sum{margin-left:auto;font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:16px;text-align:right}
-summary:focus-visible,.cta:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+summary:focus-visible,.cta:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:6px}
 details .fields{margin-top:14px}
 .note{font-size:12.5px;line-height:1.5;color:var(--ink-3);margin-top:12px}
 table.rates{width:100%;border-collapse:collapse;margin-top:14px}
 .rates th,.rates td{padding:12px 0 12px 12px;vertical-align:top;text-align:left;border-top:1px solid var(--line)}
 .rates th:first-child{padding-left:0}
-.rates thead th{border-top:0;padding-top:0;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;white-space:nowrap}
+.rates thead th{border-top:0;padding-top:0;font-size:12.5px;color:var(--ink-3);font-weight:700;white-space:nowrap}
 .rates tbody th{font-size:14px;font-weight:700}
 .rates tbody th .help{display:block;font-weight:500;margin-top:3px}
 .rates tbody th .pp{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:4px}
-.rates td{width:112px}
-.rates td .ml{display:none;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;margin-bottom:5px}
+.rates td{width:156px}
+.rates td .ml{display:none;font-size:12.5px;color:var(--ink-3);font-weight:700;margin-bottom:5px}
 .big{background:var(--navy);color:#fff;border-radius:18px;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.big .k{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:700}
+.big .k{font-size:13.5px;line-height:1.35;color:rgba(255,255,255,.72);font-weight:700}
 .big .num{font-size:clamp(28px,3.4vw,42px);line-height:1.05;margin-top:6px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .big .num.t{color:var(--teal)}
 .big .s{font-size:13px;color:rgba(255,255,255,.72);margin-top:6px;line-height:1.4}
@@ -87,7 +91,7 @@ table.rates{width:100%;border-collapse:collapse;margin-top:14px}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--grey);transition:width .35s ease}
 .col.w .bar i{background:var(--teal)}
 .money{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.money .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700}
+.money .k{font-size:12.5px;color:var(--ink-3);font-weight:700}
 .money .v{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:22px;margin-top:3px;overflow-wrap:anywhere}
 .how{margin-top:0;border-top:0;padding-top:0}
 .how .body{margin-top:14px;font-size:14px;line-height:1.6;color:var(--ink-2)}
@@ -96,11 +100,18 @@ table.rates{width:100%;border-collapse:collapse;margin-top:14px}
 .scroll{overflow-x:auto;margin-top:12px}
 table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
 .work th,.work td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}
-.work thead th{border-top:0;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
+.work thead th{border-top:0;font-size:12.5px;color:var(--ink-3)}
 .work td{font-weight:700;color:var(--navy);white-space:nowrap}
 .work tbody th{font-weight:500}
 .foot{font-size:12.5px;color:var(--ink-3);line-height:1.6}
-.cta{display:inline-block;margin-top:18px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px}
+.cta{display:inline-block;margin-top:18px;background:var(--navy);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px}
+input[type=range]{display:block;width:100%;height:30px;margin:6px 0 0;padding:0;background:transparent;accent-color:var(--navy);cursor:pointer;touch-action:pan-y}
+.scale{display:flex;justify-content:space-between;font-size:12px;line-height:1.2;color:var(--ink-3);font-weight:500}
+details.guide{margin-top:12px;border-top:0;padding-top:0}
+details.guide summary{font-size:13.5px;font-weight:600;justify-content:flex-start;align-items:center;min-height:32px;text-decoration:underline;text-decoration-color:var(--edge);text-underline-offset:3px}
+details.guide summary::after{text-decoration:none}
+details.guide .gb{margin-top:6px;padding:12px 14px;border-radius:12px;background:var(--cream);font-size:13.5px;line-height:1.55;color:var(--ink-2);max-width:68ch}
+details.guide .gb p+p{margin-top:8px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:920px){.two{grid-template-columns:1fr}.big{grid-template-columns:1fr}}
 @media(max-width:720px){.channels,.cmp{grid-template-columns:1fr}}
@@ -150,7 +161,7 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
       </section>
     </div>
     <div class="total">
-      <p class="help" id="d_cpe"><b>Cost per enquiry:</b> Ad spend divided by enquiries. £600 spent on 20 enquiries = £30 per enquiry. Enter £0 spend for a channel you do not use.</p>
+      <details class="guide"><summary>How to work out cost per enquiry</summary><div class="gb"><p id="d_cpe">Ad spend divided by enquiries. £600 spent on 20 enquiries = £30 per enquiry.</p><p>Take both figures from the same month. Enter £0 spend for a channel you do not use.</p></div></details>
       <div class="est"><span>Total estimated enquiries</span><b id="o_leads"></b></div>
     </div>
   </section>
@@ -159,7 +170,8 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
     <section class="card" aria-labelledby="h_val">
       <h2 id="h_val">Treatment assumptions</h2>
       <label class="fld"><span class="lab">Average treatment value (£)</span><span class="unit"><span aria-hidden="true">£</span><input id="val" type="number" min="0" step="any" inputmode="decimal" autocomplete="off" aria-describedby="d_val e_val"></span><span class="err" id="e_val"></span></label>
-      <p class="help" id="d_val" style="margin-top:8px">Average value of accepted treatment, before clinical and lab costs.</p>
+      <p class="help" id="d_val" style="margin-top:10px">Average value of accepted treatment, before clinical and lab costs.</p>
+      <details class="guide"><summary>How to estimate treatment value</summary><div class="gb"><p>Add up the value of treatment plans accepted in a typical month. Divide by the number of plans accepted.</p><p>Treatment value is not collected cash or profit.</p></div></details>
       <details id="costs">
         <summary><span>AltaDent costs</span><span class="sum" id="o_cost"></span></summary>
         <div class="fields">
@@ -173,6 +185,7 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
     <section class="card" aria-labelledby="h_rates">
       <h2 id="h_rates">Conversion percentages</h2>
       <p class="help">Enter percentages, not patient numbers. 25% means 25 out of every 100. These conversion assumptions apply to both channels.</p>
+      <details class="guide"><summary>How the percentages work together</summary><div class="gb"><p>Each percentage applies to the stage before it. From 100 enquiries, 25% booking gives 25 booked consultations. 70% attendance gives 17.5 attended. 35% acceptance gives 6.125 accepted treatments.</p><p>Changes are shown in percentage points. Moving from 25% to 40% is +15 percentage points.</p><p>Drag a slider or type an exact figure, including decimals.</p></div></details>
       <table class="rates">
         <thead><tr><th scope="col">Stage</th><th scope="col">Today (%)</th><th scope="col">With AltaDent (%)</th></tr></thead>
         <tbody>
@@ -208,7 +221,7 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
 
     <div>
       <p class="foot">Illustrative model, not a guarantee. Treatment value is the value of treatment accepted, before clinical and lab costs. It is not collected cash or profit. Annual figures assume 12 identical months. Ad spend is the same in both scenarios.</p>
-      <a class="cta" href="https://app.iclosed.io/e/altadent/altadent-discovery-call?utm_source=roi-calculator&utm_medium=page">Book a call to run your own numbers</a>
+      <a class="cta" href="https://app.iclosed.io/e/altadent/altadent-discovery-call?utm_source=roi-calculator&utm_medium=page">Book a discovery call</a>
     </div>
   </section>
 </div></main>
@@ -217,6 +230,10 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
 const KEYS=['ms','mc','gs','gc','val','fee','per','b0','b1','s0','s1','a0','a1'];
 const DEFAULTS={ms:'3000',mc:'30',gs:'0',gc:'',val:'3500',fee:'1000',per:'25',b0:'25',b1:'40',s0:'70',s1:'85',a0:'35',a1:'45'};
 const RATES=[['b','booking'],['s','attendance'],['a','acceptance']];
+/* Slider ranges [min,max,step] are a convenience only. The number field stays the source of truth, so typed values outside a slider's range still calculate. */
+const SLIDERS={ms:[0,20000,50],mc:[1,200,1],gs:[0,20000,50],gc:[1,200,1],val:[500,10000,50],fee:[0,5000,50],per:[0,100,1],b0:[0,100,1],b1:[0,100,1],s0:[0,100,1],s1:[0,100,1],a0:[0,100,1],a1:[0,100,1]};
+const NAMES={ms:'Meta Ads monthly ad spend',mc:'Meta Ads cost per enquiry',gs:'Google Ads monthly ad spend',gc:'Google Ads cost per enquiry',val:'Average treatment value',fee:'Monthly AltaDent fee',per:'Fee per booked consultation'};
+function sliderValue(k,raw){const [min,max]=SLIDERS[k],n=num(raw);return Number.isFinite(n)?Math.min(max,Math.max(min,n)):min}
 
 /* URL state. Links made before the Meta/Google split carry spend and cpl only: load them into Meta
    with Google at zero so the combined totals are unchanged. A migration convention, not attribution. */
@@ -265,13 +282,27 @@ function init(){
  const read=()=>Object.fromEntries(KEYS.map(k=>[k,$(k).value]));
  const loaded=fromHash(location.hash);
  KEYS.forEach(k=>{$(k).value=loaded.state[k]});
+ const isPct=k=>!NAMES[k],unitText=(k,n)=>isPct(k)?pct(n):gbp(n);
+ function syncSlider(k){const s=$('r_'+k),n=sliderValue(k,$(k).value);s.value=n;s.setAttribute('aria-valuetext',unitText(k,n))}
+ function changed(k){
+  if(['ms','mc','gs','gc'].includes(k))$('legacy').hidden=true;
+  render();history.replaceState(null,'','#'+toHash(read()));
+ }
+ KEYS.forEach(k=>{
+  const [min,max,step]=SLIDERS[k],s=document.createElement('input'),sc=document.createElement('span'),unit=$(k).closest('.unit');
+  s.type='range';s.id='r_'+k;s.min=min;s.max=max;s.step=step;
+  s.setAttribute('aria-label',isPct(k)?$(k).getAttribute('aria-label')+' slider':NAMES[k]+', pounds, slider');
+  sc.className='scale';sc.setAttribute('aria-hidden','true');sc.innerHTML=`<span>${unitText(k,min)}</span><span>${unitText(k,max)}</span>`;
+  unit.after(s,sc);syncSlider(k);
+  s.addEventListener('input',()=>{$(k).value=s.value;syncSlider(k);changed(k)});
+ });
  $('legacy').hidden=!loaded.legacy;
  function stages(f,max){
   return[['Enquiries',f.leads],['Booked consultations',f.booked],['Consultations attended',f.att],['Treatments accepted',f.acc]]
    .map(([l,x])=>`<div class="stage"><div class="row"><span>${l}</span><span>${cnt(x)}</span></div><div class="bar"><i style="width:${max>0?Math.max(1,x/max*100):0}%"></i></div></div>`).join('');
  }
  const money=(f,k2,v2)=>`<div class="money"><div><div class="k">Treatment value</div><div class="v">${gbp(f.rev)}</div></div><div><div class="k">${k2}</div><div class="v">${gbp(v2)}</div></div></div>`;
- function est(c){return Number.isFinite(c.leads)?(c.active?cnt(c.leads):'0 (not in use)'):'—'}
+ function est(c){return Number.isFinite(c.leads)?(c.active?cnt(c.leads):'0 (not in use)'):'n/a'}
  function how(r){
   const v=r.v,ch=(n,c)=>c.active?`${n} ${gbp(c.spend)} ÷ ${gbp(c.cost)} = ${cnt(c.leads,3)}`:`${n} not in use = 0`;
   const line=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`;
@@ -296,7 +327,7 @@ function init(){
   if(r.errors.fee||r.errors.per)$('costs').open=true;
   if(!r.ok){
    $('paused').textContent='Results are paused. Check the highlighted '+(Object.keys(r.errors).length===1?'field':'fields')+' above.';
-   ['o_leads','o_cost','r_acc','r_extra','r_net'].forEach(i=>{$(i).textContent='—'});
+   ['o_leads','o_cost','r_acc','r_extra','r_net'].forEach(i=>{$(i).textContent='n/a'});
    ['r_acc_s','r_extra_s','r_net_s'].forEach(i=>{$(i).textContent=''});
    $('c0').innerHTML=$('c1').innerHTML='<p class="help">Waiting for valid inputs.</p>';
    $('how_body').innerHTML='<p>Waiting for valid inputs.</p>';
@@ -315,10 +346,7 @@ function init(){
   $('c1').innerHTML=stages(r.f1,r.leads)+money(r.f1,'Ad spend + AltaDent costs',r.adSpend+r.altaCost);
   $('how_body').innerHTML=how(r);
  }
- KEYS.forEach(k=>$(k).addEventListener('input',()=>{
-  if(['ms','mc','gs','gc'].includes(k))$('legacy').hidden=true;
-  render();history.replaceState(null,'','#'+toHash(read()));
- }));
+ KEYS.forEach(k=>$(k).addEventListener('input',()=>{syncSlider(k);changed(k)}));
  render();
 }
 if(typeof document!=='undefined')init();

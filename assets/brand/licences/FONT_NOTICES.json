@@ -1,0 +1,51 @@
+[
+  {
+    "file": "BricolageGrotesque-600.ttf",
+    "family": "Bricolage Grotesque SemiBold",
+    "copyright": "Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)",
+    "licence": null,
+    "licence_url": "https://scripts.sil.org/OFL"
+  },
+  {
+    "file": "BricolageGrotesque-700.ttf",
+    "family": "Bricolage Grotesque",
+    "copyright": "Copyright 2022 The Bricolage Grotesque Project Authors (https://github.com/ateliertriay/bricolage)",
+    "licence": null,
+    "licence_url": "https://scripts.sil.org/OFL"
+  },
+  {
+    "file": "Manrope-400.ttf",
+    "family": "Manrope",
+    "copyright": "Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)",
+    "licence": null,
+    "licence_url": "http://scripts.sil.org/OFL"
+  },
+  {
+    "file": "Manrope-500.ttf",
+    "family": "Manrope Medium",
+    "copyright": "Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)",
+    "licence": null,
+    "licence_url": "http://scripts.sil.org/OFL"
+  },
+  {
+    "file": "Manrope-600.ttf",
+    "family": "Manrope SemiBold",
+    "copyright": "Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)",
+    "licence": null,
+    "licence_url": "http://scripts.sil.org/OFL"
+  },
+  {
+    "file": "Manrope-700.ttf",
+    "family": "Manrope",
+    "copyright": "Copyright 2019 The Manrope Project Authors (https://github.com/sharanda/manrope)",
+    "licence": null,
+    "licence_url": "http://scripts.sil.org/OFL"
+  },
+  {
+    "file": "Montserrat.ttf",
+    "family": "Montserrat Thin",
+    "copyright": "Copyright 2011 The Montserrat Project Authors (https://github.com/JulietaUla/Montserrat)",
+    "licence": "This Font Software is licensed under the SIL Open Font License, Version 1.1. This license is available with a FAQ at: https://openfontlicense.org",
+    "licence_url": "https://openfontlicense.org"
+  }
+]
