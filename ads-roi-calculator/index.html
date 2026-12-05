@@ -92,6 +92,8 @@ table.rates{width:100%;border-collapse:collapse;margin-top:14px}
 .col.w .bar i{background:var(--teal)}
 .money{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .money .k{font-size:12.5px;color:var(--ink-3);font-weight:700}
+
+.money .left{grid-column:1/-1;padding-top:12px;border-top:1px dashed var(--edge)}.money .left .v{font-size:26px}
 .money .v{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:22px;margin-top:3px;overflow-wrap:anywhere}
 .how{margin-top:0;border-top:0;padding-top:0}
 .how .body{margin-top:14px;font-size:14px;line-height:1.6;color:var(--ink-2)}
@@ -204,7 +206,7 @@ details.guide .gb p+p{margin-top:8px}
     <div class="big">
       <div><div class="k">Extra accepted treatments per month</div><div class="num t" id="r_acc"></div><div class="s" id="r_acc_s"></div></div>
       <div><div class="k">Extra treatment value per month</div><div class="num" id="r_extra"></div><div class="s" id="r_extra_s"></div></div>
-      <div><div class="k">Extra treatment value after AltaDent fees per month</div><div class="num" id="r_net"></div><div class="s" id="r_net_s"></div></div>
+      <div><div class="k">Extra per month after ad spend and AltaDent costs</div><div class="num" id="r_net"></div><div class="s" id="r_net_s"></div></div>
     </div>
 
     <div class="cmp">
@@ -268,7 +270,7 @@ function compute(state){
  const leads=meta.leads+google.leads; /* each channel separately, then added: never average the two costs */
  const f0=funnel(leads,v.val,v.b0,v.s0,v.a0),f1=funnel(leads,v.val,v.b1,v.s1,v.a1);
  const altaCost=v.fee+v.per*f1.booked,gain=f1.rev-f0.rev,net=gain-altaCost;
- return Object.assign(out,{leads,adSpend:meta.spend+google.spend,f0,f1,altaCost,gain,net,extraAcc:f1.acc-f0.acc,annualGain:gain*12,annualNet:net*12,perPound:altaCost>0?gain/altaCost:null});
+ return Object.assign(out,{leads,adSpend:meta.spend+google.spend,f0,f1,altaCost,gain,net,extraAcc:f1.acc-f0.acc,after0:f0.rev-(meta.spend+google.spend),after1:f1.rev-(meta.spend+google.spend)-altaCost,annualGain:gain*12,annualNet:net*12,perPound:altaCost>0?gain/altaCost:null});
 }
 
 function signed(n,body){return(n<0&&body!=='0'&&body!=='£0'?'−':'')+body}
@@ -301,7 +303,7 @@ function init(){
   return[['Enquiries',f.leads],['Booked consultations',f.booked],['Consultations attended',f.att],['Treatments accepted',f.acc]]
    .map(([l,x])=>`<div class="stage"><div class="row"><span>${l}</span><span>${cnt(x)}</span></div><div class="bar"><i style="width:${max>0?Math.max(1,x/max*100):0}%"></i></div></div>`).join('');
  }
- const money=(f,k2,v2)=>`<div class="money"><div><div class="k">Treatment value</div><div class="v">${gbp(f.rev)}</div></div><div><div class="k">${k2}</div><div class="v">${gbp(v2)}</div></div></div>`;
+ const money=(f,k2,v2,k3,v3)=>`<div class="money"><div><div class="k">Treatment value</div><div class="v">${gbp(f.rev)}</div></div><div><div class="k">${k2}</div><div class="v">${gbp(v2)}</div></div><div class="left"><div class="k">${k3}</div><div class="v">${gbp(v3)}</div></div></div>`;
  function est(c){return Number.isFinite(c.leads)?(c.active?cnt(c.leads):'0 (not in use)'):'n/a'}
  function how(r){
   const v=r.v,ch=(n,c)=>c.active?`${n} ${gbp(c.spend)} ÷ ${gbp(c.cost)} = ${cnt(c.leads,3)}`:`${n} not in use = 0`;
@@ -315,8 +317,10 @@ function init(){
   </tbody></table></div>
   <p><b>AltaDent costs</b> = ${gbp(v.fee)} monthly fee + ${gbp(v.per)} × ${cnt(r.f1.booked,3)} consultations booked with AltaDent = ${gbp(r.altaCost)} a month.</p>
   <p><b>Extra treatment value</b> = ${gbp(r.f1.rev)} − ${gbp(r.f0.rev)} = ${gbp(r.gain)} a month.</p>
-  <p><b>Extra value after AltaDent fees</b> = ${gbp(r.gain)} − ${gbp(r.altaCost)} = ${gbp(r.net)} a month.</p>
-  <p><b>Over 12 identical months:</b> ${gbp(r.annualGain)} extra treatment value, ${gbp(r.annualNet)} after AltaDent fees.</p>
+  <p><b>Left after costs, today</b> = ${gbp(r.f0.rev)} − ${gbp(r.adSpend)} ad spend = ${gbp(r.after0)} a month.</p>
+  <p><b>Left after costs, with AltaDent</b> = ${gbp(r.f1.rev)} − ${gbp(r.adSpend)} ad spend − ${gbp(r.altaCost)} AltaDent costs = ${gbp(r.after1)} a month.</p>
+  <p><b>Extra after ad spend and AltaDent costs</b> = ${gbp(r.after1)} − ${gbp(r.after0)} = ${gbp(r.net)} a month. Ad spend is the same in both scenarios, so this equals extra treatment value minus AltaDent costs.</p>
+  <p><b>Over 12 identical months:</b> ${gbp(r.annualGain)} extra treatment value, ${gbp(r.annualNet)} after ad spend and AltaDent costs.</p>
   <p><b>Extra treatment value per £1 of AltaDent fees:</b> ${r.perPound==null?'n/a (no AltaDent costs entered)':gbp(r.perPound)}.</p>`;
  }
  function render(){
@@ -341,9 +345,9 @@ function init(){
   $('r_extra').textContent=gbp(r.gain);
   $('r_extra_s').textContent=`${gbp(r.f0.rev)} today, ${gbp(r.f1.rev)} with AltaDent`;
   $('r_net').textContent=gbp(r.net);
-  $('r_net_s').textContent=`after ${gbp(r.altaCost)} of AltaDent costs`;
-  $('c0').innerHTML=stages(r.f0,r.leads)+money(r.f0,'Monthly ad spend',r.adSpend);
-  $('c1').innerHTML=stages(r.f1,r.leads)+money(r.f1,'Ad spend + AltaDent costs',r.adSpend+r.altaCost);
+  $('r_net_s').textContent=`${gbp(r.after1)} with AltaDent, ${gbp(r.after0)} today, after all costs`;
+  $('c0').innerHTML=stages(r.f0,r.leads)+money(r.f0,'Monthly ad spend',r.adSpend,'Left after ad spend',r.after0);
+  $('c1').innerHTML=stages(r.f1,r.leads)+money(r.f1,'Ad spend + AltaDent costs',r.adSpend+r.altaCost,'Left after ad spend and AltaDent costs',r.after1);
   $('how_body').innerHTML=how(r);
  }
  KEYS.forEach(k=>$(k).addEventListener('input',()=>{syncSlider(k);changed(k)}));

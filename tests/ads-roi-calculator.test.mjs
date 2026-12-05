@@ -30,7 +30,7 @@ test('old spend/cpl link loads into Meta with Google at zero and keeps its total
  near(r.f0.booked,25);near(r.f0.att,17.5);near(r.f0.acc,6.125);near(r.f0.rev,21437.5);
  near(r.f1.booked,40);near(r.f1.att,34);near(r.f1.acc,15.3);near(r.f1.rev,53550);
  near(r.altaCost,2000);near(r.gain,32112.5);near(r.net,30112.5);near(r.extraAcc,9.175);
- near(r.annualNet,361350);near(r.perPound,16.05625);
+ near(r.annualNet,361350);near(r.after0,18437.5);near(r.after1,48550);near(r.after1-r.after0,r.net);near(r.perPound,16.05625);
 });
 test('channels are calculated separately then added, never averaged',()=>{
  const r=calc('#ms=1500&mc=30&gs=1500&gc=60&'+SHARED);
