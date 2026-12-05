@@ -17,7 +17,11 @@ test('valid JavaScript, branding, CTA and required copy',()=>{
  for(const s of ['/assets/logo-white.svg','What could your ads <em>generate?</em>','altadent-discovery-call?utm_source=roi-calculator','Meta Ads','Google Ads',
   'These conversion assumptions apply to both channels.','Enter percentages, not patient numbers. 25% means 25 out of every 100.',
   'not advertised package prices','How the calculation works','It is not collected cash or profit','12 identical months'])assert.ok(html.includes(s),s);
- for(const stale of ['Return on AltaDent','Speed to lead','type="range"'])assert.ok(!html.includes(stale),stale);
+ for(const stale of ['Return on AltaDent','Speed to lead','fonts.googleapis.com','—','–'])assert.ok(!html.includes(stale),stale);
+ for(const f of ['BricolageGrotesque-600','BricolageGrotesque-700','Manrope-400','Manrope-500','Manrope-600','Manrope-700'])assert.ok(html.includes(`url("/assets/brand/fonts/${f}.ttf")`),f);
+ assert.equal((html.match(/<details class="guide">/g)||[]).length,3);
+ assert.equal((html.match(/class="cta" href=/g)||[]).length,1);
+ for(const x of ['id="copy"','id="dock"','Extra per month after ad spend and AltaDent costs','into one clear view'])assert.ok(html.includes(x),x);
  assert.equal((html.match(/aria-label="[^"]+, (Today|With AltaDent), percent"/g)||[]).length,6);
 });
 test('old spend/cpl link loads into Meta with Google at zero and keeps its totals',()=>{
@@ -28,7 +32,7 @@ test('old spend/cpl link loads into Meta with Google at zero and keeps its total
  near(r.f0.booked,25);near(r.f0.att,17.5);near(r.f0.acc,6.125);near(r.f0.rev,21437.5);
  near(r.f1.booked,40);near(r.f1.att,34);near(r.f1.acc,15.3);near(r.f1.rev,53550);
  near(r.altaCost,2000);near(r.gain,32112.5);near(r.net,30112.5);near(r.extraAcc,9.175);
- near(r.annualNet,361350);near(r.perPound,16.05625);
+ near(r.annualNet,361350);near(r.after0,18437.5);near(r.after1,48550);near(r.after1-r.after0,r.net);near(r.perPound,16.05625);
 });
 test('channels are calculated separately then added, never averaged',()=>{
  const r=calc('#ms=1500&mc=30&gs=1500&gc=60&'+SHARED);
@@ -60,4 +64,12 @@ test('URL state round-trips both channels and all shared assumptions',()=>{
 test('display rounding and percentage-point wording',()=>{
  assert.equal(run('gbp(21437.5)'),'£21,437.50');assert.equal(run('gbp(53550)'),'£53,550');assert.equal(run('cnt(6.125,3)'),'6.125');
  assert.equal(run('pointChange(25,40)'),'+15 percentage points');assert.equal(run('pointChange(40,39)'),'−1 percentage point');assert.equal(run('pointChange(5,5)'),'No change');
+});
+test('every input has a slider range; sliders clamp for display without changing the typed value',()=>{
+ const keys=run('KEYS'),sl=run('SLIDERS');
+ for(const k of keys){assert.ok(sl[k],k);const [min,max,step]=sl[k];assert.ok(min<max&&step>0,k);}
+ for(const k of ['b0','b1','s0','s1','a0','a1'])assert.deepEqual(sl[k],[0,100,1]);
+ assert.equal(run(`sliderValue('ms','3000')`),3000);assert.equal(run(`sliderValue('ms','50000')`),20000);
+ assert.equal(run(`sliderValue('gc','')`),1);assert.equal(run(`sliderValue('b0','12.5')`),12.5);
+ const r=calc('#ms=50000&mc=30&gs=0&gc=&'+SHARED);assert.equal(r.ok,true);near(r.meta.leads,50000/30);
 });
