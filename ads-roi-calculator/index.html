@@ -24,20 +24,22 @@ header{background:var(--navy);color:#fff;padding:22px 0 64px}
 .hero p{margin-top:14px;font-size:17px;line-height:1.55;color:rgba(255,255,255,.75);max-width:620px}
 main{margin-top:-36px;padding-bottom:60px}
 .stack{display:grid;gap:22px}
-.two{display:grid;grid-template-columns:1fr 1.5fr;gap:22px;align-items:start}
-.card{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(31,59,92,.05),0 12px 32px rgba(31,59,92,.08);padding:24px;min-width:0}
-section.card>h2{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:14px}
+.two{display:grid;grid-template-columns:1fr 1.5fr;gap:22px;align-items:stretch}
+.card{background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(31,59,92,.05),0 12px 32px rgba(31,59,92,.08);padding:28px;min-width:0}
+.num,.est b,.money .v,.stage .row span:last-child,.sum,.work td,.unit input{font-variant-numeric:tabular-nums}
+section.card>h2{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:16px}
 .help{font-size:13px;line-height:1.5;color:var(--ink-2)}
-.channels{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.ch{border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ch{border:1px solid var(--line);border-radius:14px;padding:20px;min-width:0;background:#FBFCFD}
 .ch h3{font-size:20px;display:flex;align-items:center;gap:10px;margin-bottom:4px}
-.ch .help{margin-bottom:14px}
+.ch .help{margin-bottom:16px}
 .fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.fld{display:block;min-width:0}
-.fld .lab{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
-.unit{display:flex;align-items:center;border:1px solid var(--edge);border-radius:10px;background:#fff;overflow:hidden}
+.fld{display:flex;flex-direction:column;min-width:0}
+.fld .lab{flex:1 0 auto;display:flex;align-items:flex-end;font-size:14px;font-weight:600;line-height:1.35;margin-bottom:7px}
+.unit{display:flex;align-items:center;border:1px solid var(--edge);border-radius:10px;background:#fff;overflow:hidden;transition:border-color .15s ease,box-shadow .15s ease}
 .unit>span{flex:none;padding:0 10px;font-weight:700;color:var(--ink-2);font-size:15px}
-.unit input{flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;padding:10px 10px 10px 0;font:600 16px Manrope,system-ui,sans-serif;color:var(--navy)}
+.unit input::-webkit-outer-spin-button,.unit input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.unit input{-moz-appearance:textfield;appearance:textfield;flex:1;min-width:0;width:100%;border:0;outline:0;background:transparent;padding:10px 10px 10px 0;font:600 16px Manrope,system-ui,sans-serif;color:var(--navy)}
 .unit.suf input{padding:10px 0 10px 10px;text-align:right}
 .unit.suf>span{padding:0 10px 0 4px}
 .unit:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(0,179,164,.3)}
@@ -45,34 +47,38 @@ section.card>h2{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:1
 .unit.bad{border-color:var(--bad);box-shadow:0 0 0 2px rgba(179,38,30,.18)}
 .err{display:block;font-size:12.5px;line-height:1.4;color:var(--bad);font-weight:600;margin-top:5px}
 .err:empty{display:none}
-.est{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600}
-.est b{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:20px;color:var(--navy);text-align:right}
-.total{margin-top:16px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.total .est{margin:0;padding:0;border:0;gap:14px}
+.est{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;font-weight:600}
+.est b{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:22px;line-height:1;color:var(--navy);text-align:right}
+.est b small{font:600 13px Manrope,system-ui,sans-serif;color:var(--ink-3);margin-left:6px}
+.total{margin-top:18px;display:flex;justify-content:space-between;align-items:center;gap:14px 28px;flex-wrap:wrap}
+.total .help{flex:1 1 320px}
+.total .est{flex:0 0 auto;margin:0;border:0;gap:16px;align-items:center;padding:12px 18px;border-radius:12px;background:var(--cream)}
 .notice{margin-bottom:16px;padding:12px 14px;border-radius:12px;background:var(--teal-soft);font-size:13px;line-height:1.5;color:var(--ink)}
-details{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+details{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}
 details summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--navy);list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-radius:6px}
 details summary::-webkit-details-marker{display:none}
 details summary::after{content:'+';font-size:18px;color:var(--teal)}
 details[open] summary::after{content:'–'}
 summary .sum{margin-left:auto;font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:16px;text-align:right}
 summary:focus-visible,.cta:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
-details .fields{margin-top:14px}
+details .fields{margin-top:16px}
 .note{font-size:12.5px;line-height:1.5;color:var(--ink-3);margin-top:12px}
-table.rates{width:100%;border-collapse:collapse;margin-top:14px}
-.rates th,.rates td{padding:12px 0 12px 12px;vertical-align:top;text-align:left;border-top:1px solid var(--line)}
+table.rates{width:100%;border-collapse:collapse;margin-top:18px}
+.rates th,.rates td{padding:14px 0 14px 14px;vertical-align:top;text-align:left;border-top:1px solid var(--line)}
 .rates th:first-child{padding-left:0}
-.rates thead th{border-top:0;padding-top:0;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;white-space:nowrap}
+.rates thead th{border-top:0;padding-top:0;padding-bottom:10px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;white-space:nowrap}
 .rates tbody th{font-size:14px;font-weight:700}
 .rates tbody th .help{display:block;font-weight:500;margin-top:3px}
 .rates tbody th .pp{display:block;font-size:12.5px;font-weight:600;color:var(--ink-3);margin-top:4px}
-.rates td{width:112px}
+.rates td{width:120px}
 .rates td .ml{display:none;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;margin-bottom:5px}
-.big{background:var(--navy);color:#fff;border-radius:18px;padding:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.big .k{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:700}
-.big .num{font-size:clamp(28px,3.4vw,42px);line-height:1.05;margin-top:6px;letter-spacing:-.02em;overflow-wrap:anywhere}
+.big{background:var(--navy);color:#fff;border-radius:18px;padding:30px 8px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:auto auto auto;box-shadow:0 12px 32px rgba(31,59,92,.18)}
+.big>div{display:grid;grid-template-rows:subgrid;grid-row:span 3;padding:0 24px;min-width:0}
+.big>div+div{border-left:1px solid rgba(255,255,255,.14)}
+.big .k{align-self:end;line-height:1.45;font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:rgba(255,255,255,.72);font-weight:700}
+.big .num{font-size:clamp(30px,3.4vw,42px);line-height:1.05;margin-top:10px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .big .num.t{color:var(--teal)}
-.big .s{font-size:13px;color:rgba(255,255,255,.72);margin-top:6px;line-height:1.4}
+.big .s{font-size:13px;color:rgba(255,255,255,.72);margin-top:8px;line-height:1.45}
 .paused{padding:14px 16px;border-radius:12px;background:#fff;border:1px solid var(--bad);color:var(--bad);font-size:14px;font-weight:600;line-height:1.5}
 .paused:empty{display:none}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:22px}
@@ -80,13 +86,13 @@ table.rates{width:100%;border-collapse:collapse;margin-top:14px}
 .dot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--grey)}
 .col.w .dot{background:var(--teal)}
 .col .sub{font-size:13px;color:var(--ink-3);margin-bottom:16px}
-.stage{margin-bottom:12px}
-.stage .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;margin-bottom:5px}
+.stage{margin-bottom:14px}
+.stage .row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;margin-bottom:6px}
 .stage .row span:last-child{font-weight:700;font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:16px}
 .bar{height:10px;border-radius:99px;background:rgba(31,59,92,.07);overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;background:var(--grey);transition:width .35s ease}
 .col.w .bar i{background:var(--teal)}
-.money{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.money{margin-top:20px;padding-top:16px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .money .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700}
 .money .v{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:22px;margin-top:3px;overflow-wrap:anywhere}
 .how{margin-top:0;border-top:0;padding-top:0}
@@ -99,21 +105,23 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
 .work thead th{border-top:0;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3)}
 .work td{font-weight:700;color:var(--navy);white-space:nowrap}
 .work tbody th{font-weight:500}
-.foot{font-size:12.5px;color:var(--ink-3);line-height:1.6}
-.cta{display:inline-block;margin-top:18px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;padding:13px 22px;border-radius:12px}
+.foot{font-size:12.5px;color:var(--ink-3);line-height:1.6;max-width:820px}
+.cta{display:inline-block;margin-top:20px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:12px;box-shadow:0 6px 16px rgba(0,179,164,.28);transition:transform .15s ease,box-shadow .15s ease}
+.cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,179,164,.34)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media(max-width:920px){.two{grid-template-columns:1fr}.big{grid-template-columns:1fr}}
+@media(max-width:920px){.two{grid-template-columns:1fr}.big{grid-template-columns:1fr;grid-template-rows:none;padding:6px 24px}.big>div{display:block;padding:20px 0}.big>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.big .num{margin-top:6px}}
 @media(max-width:720px){.channels,.cmp{grid-template-columns:1fr}}
 @media(max-width:560px){
- .card{padding:20px}.ch{padding:16px}.big{padding:22px}
+ .card{padding:22px 20px}.ch{padding:18px 16px}.big{padding:4px 22px}.total .est{flex:1 1 100%;justify-content:space-between}
+ table.work{min-width:0;font-size:12.5px}.work th,.work td{padding-right:8px}.work td:last-child,.work th:last-child{padding-right:0}
  .rates thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
  .rates tbody tr{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:14px 0;border-top:1px solid var(--line)}
  .rates tbody th{grid-column:1/-1}
  .rates th,.rates td{border:0;padding:0;width:auto}
  .rates td .ml{display:block}
 }
-@media(max-width:380px){.fields{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+@media(max-width:440px){.fields{grid-template-columns:1fr}.fld .lab{display:block}}
+@media(prefers-reduced-motion:reduce){.bar i,.unit,.cta{transition:none}.cta:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -266,12 +274,13 @@ function init(){
  const loaded=fromHash(location.hash);
  KEYS.forEach(k=>{$(k).value=loaded.state[k]});
  $('legacy').hidden=!loaded.legacy;
+ if(window.matchMedia&&matchMedia('(min-width:921px)').matches)$('costs').open=true; /* fills the card beside the taller table on desktop */
  function stages(f,max){
   return[['Enquiries',f.leads],['Booked consultations',f.booked],['Consultations attended',f.att],['Treatments accepted',f.acc]]
    .map(([l,x])=>`<div class="stage"><div class="row"><span>${l}</span><span>${cnt(x)}</span></div><div class="bar"><i style="width:${max>0?Math.max(1,x/max*100):0}%"></i></div></div>`).join('');
  }
  const money=(f,k2,v2)=>`<div class="money"><div><div class="k">Treatment value</div><div class="v">${gbp(f.rev)}</div></div><div><div class="k">${k2}</div><div class="v">${gbp(v2)}</div></div></div>`;
- function est(c){return Number.isFinite(c.leads)?(c.active?cnt(c.leads):'0 (not in use)'):'—'}
+ function est(c){return Number.isFinite(c.leads)?(c.active?cnt(c.leads):'0<small>not in use</small>'):'—'}
  function how(r){
   const v=r.v,ch=(n,c)=>c.active?`${n} ${gbp(c.spend)} ÷ ${gbp(c.cost)} = ${cnt(c.leads,3)}`:`${n} not in use = 0`;
   const line=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`;
@@ -291,7 +300,7 @@ function init(){
  function render(){
   const r=compute(read());
   KEYS.forEach(k=>{const bad=!!r.errors[k],i=$(k);i.closest('.unit').classList.toggle('bad',bad);if(bad)i.setAttribute('aria-invalid','true');else i.removeAttribute('aria-invalid');$('e_'+k).textContent=r.errors[k]||''});
-  $('o_m').textContent=est(r.meta);$('o_g').textContent=est(r.google);
+  $('o_m').innerHTML=est(r.meta);$('o_g').innerHTML=est(r.google);
   RATES.forEach(([k])=>{const a=r.v[k+'0'],b=r.v[k+'1'];$('pp_'+k).textContent=r.errors[k+'0']||r.errors[k+'1']?'':'Change: '+pointChange(a,b)});
   if(r.errors.fee||r.errors.per)$('costs').open=true;
   if(!r.ok){
