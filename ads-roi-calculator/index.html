@@ -108,6 +108,17 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
 .foot{font-size:12.5px;color:var(--ink-3);line-height:1.6;max-width:820px}
 .cta{display:inline-block;margin-top:20px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:12px;box-shadow:0 6px 16px rgba(0,179,164,.28);transition:transform .15s ease,box-shadow .15s ease}
 .cta:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(0,179,164,.34)}
+.roi .sub{font-size:13px;color:var(--ink-3);margin-bottom:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.kpi{border:1px solid var(--line);border-radius:14px;padding:16px;background:#FBFCFD;min-width:0}
+.kpi.hi{background:var(--teal-soft);border-color:rgba(0,179,164,.35)}
+.kpi .k{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;line-height:1.4}
+.kpi .v{font-family:'Bricolage Grotesque',Manrope,sans-serif;font-size:26px;margin-top:6px;line-height:1.1;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.kpi .s{font-size:12.5px;color:var(--ink-2);margin-top:6px;line-height:1.45}
+.neg{color:var(--bad)}
+.roi .scroll{margin-top:20px}
+@media(max-width:920px){.kpis{grid-template-columns:1fr 1fr}}
+@media(max-width:440px){.kpis{grid-template-columns:1fr}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media(max-width:920px){.two{grid-template-columns:1fr}.big{grid-template-columns:1fr;grid-template-rows:none;padding:6px 24px}.big>div{display:block;padding:20px 0}.big>div+div{border-left:0;border-top:1px solid rgba(255,255,255,.14)}.big .num{margin-top:6px}}
 @media(max-width:720px){.channels,.cmp{grid-template-columns:1fr}}
@@ -180,11 +191,12 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
 
     <section class="card" aria-labelledby="h_rates">
       <h2 id="h_rates">Conversion percentages</h2>
-      <p class="help">Enter percentages, not patient numbers. 25% means 25 out of every 100. These conversion assumptions apply to both channels.</p>
+      <p class="help">Enter percentages, not patient numbers. 25% means 25 out of every 100. Booking rates are set for each channel. Attendance and acceptance apply to both channels.</p>
       <table class="rates">
         <thead><tr><th scope="col">Stage</th><th scope="col">Today (%)</th><th scope="col">With AltaDent (%)</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Enquiries that book (%)<span class="help">Of all enquiries, what percentage book a consultation?</span><span class="pp" id="pp_b"></span></th><td><span class="ml" aria-hidden="true">Today (%)</span><span class="unit suf"><input id="b0" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Enquiries that book, Today, percent" aria-describedby="e_b0"><span aria-hidden="true">%</span></span><span class="err" id="e_b0"></span></td><td><span class="ml" aria-hidden="true">With AltaDent (%)</span><span class="unit suf w"><input id="b1" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Enquiries that book, With AltaDent, percent" aria-describedby="e_b1"><span aria-hidden="true">%</span></span><span class="err" id="e_b1"></span></td></tr>
+          <tr><th scope="row">Meta enquiries that book (%)<span class="help">Of Meta Ads enquiries, what percentage book a consultation?</span><span class="pp" id="pp_bm"></span></th><td><span class="ml" aria-hidden="true">Today (%)</span><span class="unit suf"><input id="bm0" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Meta enquiries that book, Today, percent" aria-describedby="e_bm0"><span aria-hidden="true">%</span></span><span class="err" id="e_bm0"></span></td><td><span class="ml" aria-hidden="true">With AltaDent (%)</span><span class="unit suf w"><input id="bm1" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Meta enquiries that book, With AltaDent, percent" aria-describedby="e_bm1"><span aria-hidden="true">%</span></span><span class="err" id="e_bm1"></span></td></tr>
+          <tr><th scope="row">Google enquiries that book (%)<span class="help">Of Google Ads enquiries, what percentage book a consultation?</span><span class="pp" id="pp_bg"></span></th><td><span class="ml" aria-hidden="true">Today (%)</span><span class="unit suf"><input id="bg0" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Google enquiries that book, Today, percent" aria-describedby="e_bg0"><span aria-hidden="true">%</span></span><span class="err" id="e_bg0"></span></td><td><span class="ml" aria-hidden="true">With AltaDent (%)</span><span class="unit suf w"><input id="bg1" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Google enquiries that book, With AltaDent, percent" aria-describedby="e_bg1"><span aria-hidden="true">%</span></span><span class="err" id="e_bg1"></span></td></tr>
           <tr><th scope="row">Booked consultations attended (%)<span class="help">Of booked consultations, what percentage attend?</span><span class="pp" id="pp_s"></span></th><td><span class="ml" aria-hidden="true">Today (%)</span><span class="unit suf"><input id="s0" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Booked consultations attended, Today, percent" aria-describedby="e_s0"><span aria-hidden="true">%</span></span><span class="err" id="e_s0"></span></td><td><span class="ml" aria-hidden="true">With AltaDent (%)</span><span class="unit suf w"><input id="s1" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Booked consultations attended, With AltaDent, percent" aria-describedby="e_s1"><span aria-hidden="true">%</span></span><span class="err" id="e_s1"></span></td></tr>
           <tr><th scope="row">Attended consultations accepting treatment (%)<span class="help">Of those attending, what percentage accept treatment?</span><span class="pp" id="pp_a"></span></th><td><span class="ml" aria-hidden="true">Today (%)</span><span class="unit suf"><input id="a0" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Attended consultations accepting treatment, Today, percent" aria-describedby="e_a0"><span aria-hidden="true">%</span></span><span class="err" id="e_a0"></span></td><td><span class="ml" aria-hidden="true">With AltaDent (%)</span><span class="unit suf w"><input id="a1" type="number" min="0" max="100" step="any" inputmode="decimal" autocomplete="off" aria-label="Attended consultations accepting treatment, With AltaDent, percent" aria-describedby="e_a1"><span aria-hidden="true">%</span></span><span class="err" id="e_a1"></span></td></tr>
         </tbody>
@@ -201,6 +213,19 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
       <div><div class="k">Extra treatment value per month</div><div class="num" id="r_extra"></div><div class="s" id="r_extra_s"></div></div>
       <div><div class="k">Extra treatment value after AltaDent fees per month</div><div class="num" id="r_net"></div><div class="s" id="r_net_s"></div></div>
     </div>
+
+    <section class="card roi" aria-labelledby="h_roi">
+      <h2 id="h_roi">Your ROI with AltaDent, after our fees</h2>
+      <p class="sub">What the practice gets back for every £1 it pays AltaDent, per month.</p>
+      <div class="kpis">
+        <div class="kpi"><div class="k">AltaDent fees per month</div><div class="v" id="i_cost"></div><div class="s" id="i_cost_s"></div></div>
+        <div class="kpi"><div class="k">Extra treatment value after fees</div><div class="v" id="i_net"></div><div class="s" id="i_net_s"></div></div>
+        <div class="kpi hi"><div class="k">ROI on AltaDent fees</div><div class="v" id="i_roi"></div><div class="s" id="i_roi_s"></div></div>
+        <div class="kpi"><div class="k">Fees covered after</div><div class="v" id="i_be"></div><div class="s" id="i_be_s"></div></div>
+      </div>
+      <div class="scroll"><table class="work"><thead><tr><th scope="col">Total marketing view, per month</th><th scope="col">Today</th><th scope="col">With AltaDent</th></tr></thead><tbody id="i_tab"></tbody></table></div>
+      <p class="note">ROI on AltaDent fees = (extra treatment value − AltaDent fees) ÷ AltaDent fees. Treatment value is before clinical and lab costs, so this is not profit.</p>
+    </section>
 
     <div class="cmp">
       <div class="card col"><h2><span class="dot"></span>Today</h2><p class="sub">Same ads, current conversion rates</p><div id="c0"></div></div>
@@ -222,9 +247,9 @@ table.work{width:100%;border-collapse:collapse;font-size:13.5px;min-width:440px}
 </div></main>
 
 <script>
-const KEYS=['ms','mc','gs','gc','val','fee','per','b0','b1','s0','s1','a0','a1'];
-const DEFAULTS={ms:'3000',mc:'30',gs:'0',gc:'',val:'3500',fee:'1000',per:'25',b0:'25',b1:'40',s0:'70',s1:'85',a0:'35',a1:'45'};
-const RATES=[['b','booking'],['s','attendance'],['a','acceptance']];
+const KEYS=['ms','mc','gs','gc','val','fee','per','bm0','bm1','bg0','bg1','s0','s1','a0','a1'];
+const DEFAULTS={ms:'3000',mc:'30',gs:'0',gc:'',val:'3500',fee:'1000',per:'25',bm0:'25',bm1:'40',bg0:'25',bg1:'40',s0:'70',s1:'85',a0:'35',a1:'45'};
+const RATES=[['bm','Meta booking'],['bg','Google booking'],['s','attendance'],['a','acceptance']];
 
 /* URL state. Links made before the Meta/Google split carry spend and cpl only: load them into Meta
    with Google at zero so the combined totals are unchanged. A migration convention, not attribution. */
@@ -233,6 +258,8 @@ function fromHash(hash){
  if(!['ms','mc','gs','gc'].some(k=>h.has(k))&&(h.has('spend')||h.has('cpl'))){
   legacy=true;if(h.has('spend'))state.ms=h.get('spend');if(h.has('cpl'))state.mc=h.get('cpl');state.gs='0';state.gc='';
  }
+ /* Links made before booking rates were split per channel carry one b0/b1 pair: use it for both channels. */
+ ['0','1'].forEach(i=>{if(h.has('b'+i))state['bm'+i]=state['bg'+i]=h.get('b'+i)});
  KEYS.forEach(k=>{if(h.has(k))state[k]=h.get(k)});
  return{state,legacy};
 }
@@ -246,7 +273,8 @@ function channel(state,k,name,errors){
  if(!Number.isFinite(cost)||cost<=0){errors[k+'c']='Enter a '+name+' cost per enquiry above £0.';return{spend,cost,leads:NaN,active:true}}
  return{spend,cost,leads:spend/cost,active:true};
 }
-function funnel(leads,val,b,s,a){const booked=leads*b/100,att=booked*s/100,acc=att*a/100;return{leads,booked,att,acc,rev:acc*val}}
+/* Booking is per channel; attendance and acceptance are shared. */
+function funnel(meta,google,val,bm,bg,s,a){const bookedM=meta.leads*bm/100,bookedG=google.leads*bg/100,booked=bookedM+bookedG,att=booked*s/100,acc=att*a/100;return{leads:meta.leads+google.leads,bookedM,bookedG,booked,att,acc,rev:acc*val}}
 /* Full precision throughout; rounding happens only in the formatters. */
 function compute(state){
  const errors={},meta=channel(state,'m','Meta Ads',errors),google=channel(state,'g','Google Ads',errors),v={};
@@ -257,15 +285,16 @@ function compute(state){
  const out={errors,ok:Object.keys(errors).length===0,meta,google,v};
  if(!out.ok)return out;
  const leads=meta.leads+google.leads; /* each channel separately, then added: never average the two costs */
- const f0=funnel(leads,v.val,v.b0,v.s0,v.a0),f1=funnel(leads,v.val,v.b1,v.s1,v.a1);
+ const f0=funnel(meta,google,v.val,v.bm0,v.bg0,v.s0,v.a0),f1=funnel(meta,google,v.val,v.bm1,v.bg1,v.s1,v.a1);
  const altaCost=v.fee+v.per*f1.booked,gain=f1.rev-f0.rev,net=gain-altaCost;
- return Object.assign(out,{leads,adSpend:meta.spend+google.spend,f0,f1,altaCost,gain,net,extraAcc:f1.acc-f0.acc,annualGain:gain*12,annualNet:net*12,perPound:altaCost>0?gain/altaCost:null});
+ return Object.assign(out,{leads,adSpend:meta.spend+google.spend,f0,f1,altaCost,gain,net,extraAcc:f1.acc-f0.acc,annualGain:gain*12,annualNet:net*12,perPound:altaCost>0?gain/altaCost:null,roi:altaCost>0?net/altaCost:null,breakEven:v.val>0?altaCost/v.val:null});
 }
 
 function signed(n,body){return(n<0&&body!=='0'&&body!=='£0'?'−':'')+body}
 function gbp(n){const r=Math.round(Math.abs(n)*100)/100,whole=Number.isInteger(r);return signed(n,'£'+r.toLocaleString('en-GB',{minimumFractionDigits:whole?0:2,maximumFractionDigits:2}))}
 function cnt(n,dp){return signed(n,Math.abs(n).toLocaleString('en-GB',{maximumFractionDigits:dp==null?2:dp}))}
 function pct(n){return cnt(n,4)+'%'}
+function roiPct(x){return signed(x,Math.round(Math.abs(x)*100).toLocaleString('en-GB')+'%')}
 function pointChange(a,b){const d=b-a;if(d===0)return'No change';const p=cnt(Math.abs(d),4);return(d>0?'+':'−')+p+' percentage point'+(p==='1'?'':'s')}
 
 function init(){
@@ -286,7 +315,9 @@ function init(){
   const line=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`;
   return`<p><b>Enquiries.</b> Each channel is calculated separately, then added: ${ch('Meta Ads',r.meta)}; ${ch('Google Ads',r.google)}. Total ${cnt(r.leads,3)} enquiries a month. The same enquiries are used in both scenarios.</p>
   <div class="scroll"><table class="work"><thead><tr><th scope="col">Step</th><th scope="col">Today</th><th scope="col">With AltaDent</th></tr></thead><tbody>
-  ${line('Booked = enquiries × booking %',`${pct(v.b0)} → ${cnt(r.f0.booked,3)}`,`${pct(v.b1)} → ${cnt(r.f1.booked,3)}`)}
+  ${line('Meta booked = Meta enquiries × Meta booking %',`${pct(v.bm0)} → ${cnt(r.f0.bookedM,3)}`,`${pct(v.bm1)} → ${cnt(r.f1.bookedM,3)}`)}
+  ${line('Google booked = Google enquiries × Google booking %',`${pct(v.bg0)} → ${cnt(r.f0.bookedG,3)}`,`${pct(v.bg1)} → ${cnt(r.f1.bookedG,3)}`)}
+  ${line('Booked = Meta booked + Google booked',cnt(r.f0.booked,3),cnt(r.f1.booked,3))}
   ${line('Attended = booked × attendance %',`${pct(v.s0)} → ${cnt(r.f0.att,3)}`,`${pct(v.s1)} → ${cnt(r.f1.att,3)}`)}
   ${line('Accepted = attended × acceptance %',`${pct(v.a0)} → ${cnt(r.f0.acc,3)}`,`${pct(v.a1)} → ${cnt(r.f1.acc,3)}`)}
   ${line('Treatment value = accepted × '+gbp(v.val),gbp(r.f0.rev),gbp(r.f1.rev))}
@@ -295,7 +326,8 @@ function init(){
   <p><b>Extra treatment value</b> = ${gbp(r.f1.rev)} − ${gbp(r.f0.rev)} = ${gbp(r.gain)} a month.</p>
   <p><b>Extra value after AltaDent fees</b> = ${gbp(r.gain)} − ${gbp(r.altaCost)} = ${gbp(r.net)} a month.</p>
   <p><b>Over 12 identical months:</b> ${gbp(r.annualGain)} extra treatment value, ${gbp(r.annualNet)} after AltaDent fees.</p>
-  <p><b>Extra treatment value per £1 of AltaDent fees:</b> ${r.perPound==null?'n/a (no AltaDent costs entered)':gbp(r.perPound)}.</p>`;
+  <p><b>Extra treatment value per £1 of AltaDent fees:</b> ${r.perPound==null?'n/a (no AltaDent costs entered)':gbp(r.perPound)}.</p>
+  <p><b>ROI on AltaDent fees</b> = ${gbp(r.net)} ÷ ${gbp(r.altaCost)} = ${r.roi==null?'n/a (no AltaDent costs entered)':roiPct(r.roi)}.</p>`;
  }
  function render(){
   const r=compute(read());
@@ -305,8 +337,9 @@ function init(){
   if(r.errors.fee||r.errors.per)$('costs').open=true;
   if(!r.ok){
    $('paused').textContent='Results are paused. Check the highlighted '+(Object.keys(r.errors).length===1?'field':'fields')+' above.';
-   ['o_leads','o_cost','r_acc','r_extra','r_net'].forEach(i=>{$(i).textContent='—'});
-   ['r_acc_s','r_extra_s','r_net_s'].forEach(i=>{$(i).textContent=''});
+   ['o_leads','o_cost','r_acc','r_extra','r_net','i_cost','i_net','i_roi','i_be'].forEach(i=>{$(i).textContent='—'});
+   ['r_acc_s','r_extra_s','r_net_s','i_cost_s','i_net_s','i_roi_s','i_be_s'].forEach(i=>{$(i).textContent=''});
+   $('i_tab').innerHTML='';
    $('c0').innerHTML=$('c1').innerHTML='<p class="help">Waiting for valid inputs.</p>';
    $('how_body').innerHTML='<p>Waiting for valid inputs.</p>';
    return;
@@ -323,6 +356,25 @@ function init(){
   $('c0').innerHTML=stages(r.f0,r.leads)+money(r.f0,'Monthly ad spend',r.adSpend);
   $('c1').innerHTML=stages(r.f1,r.leads)+money(r.f1,'Ad spend + AltaDent costs',r.adSpend+r.altaCost);
   $('how_body').innerHTML=how(r);
+  roi(r);
+ }
+ function roi(r){
+  const v=r.v,tot0=r.adSpend,tot1=r.adSpend+r.altaCost,per=(rev,t)=>t>0?gbp(rev/t):'n/a';
+  $('i_cost').textContent=gbp(r.altaCost);
+  $('i_cost_s').textContent=`${gbp(v.fee)} monthly + ${gbp(v.per)} × ${cnt(r.f1.booked)} booked consultations`;
+  $('i_net').textContent=gbp(r.net);$('i_net').classList.toggle('neg',r.net<0);
+  $('i_net_s').textContent=`${gbp(r.gain)} extra treatment value − ${gbp(r.altaCost)} fees`;
+  $('i_roi').textContent=r.roi==null?'n/a':roiPct(r.roi);$('i_roi').classList.toggle('neg',r.roi!=null&&r.roi<0);
+  $('i_roi_s').textContent=r.perPound==null?'No AltaDent costs entered':`${gbp(r.perPound)} extra treatment value per £1 of fees`;
+  $('i_be').textContent=r.breakEven==null?'n/a':cnt(r.breakEven)+' treatments';
+  $('i_be_s').textContent=r.breakEven==null?'Enter a treatment value':`extra accepted treatments a month cover the fees. Projected: ${cnt(r.extraAcc)}`;
+  const line=(l,a,b)=>`<tr><th scope="row">${l}</th><td>${a}</td><td>${b}</td></tr>`;
+  $('i_tab').innerHTML=line('Ad spend',gbp(r.adSpend),gbp(r.adSpend))
+   +line('AltaDent fees','£0',gbp(r.altaCost))
+   +line('Total marketing cost',gbp(tot0),gbp(tot1))
+   +line('Treatment value',gbp(r.f0.rev),gbp(r.f1.rev))
+   +line('Treatment value after all marketing costs',gbp(r.f0.rev-tot0),gbp(r.f1.rev-tot1))
+   +line('Treatment value per £1 of marketing',per(r.f0.rev,tot0),per(r.f1.rev,tot1));
  }
  KEYS.forEach(k=>$(k).addEventListener('input',()=>{
   if(['ms','mc','gs','gc'].includes(k))$('legacy').hidden=true;
