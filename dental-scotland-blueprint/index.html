@@ -190,6 +190,17 @@ const Q = [
 const L = "ABCDEFGHIJKLMNOP";
 let state = {}; try{state = JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 let cur = 0, sent = false;
+const RID=(new URLSearchParams(location.search||"").get("r")||"").replace(/[^a-z0-9]/gi,"");let resumed=false;
+function blank(x){if(!x||!x.id||x.t==="confirm")return false;const v=state[x.id];return Array.isArray(v)?!v.length:!String(v==null?"":v).trim()}
+function firstBlank(){return Q.findIndex(blank)}
+function resumeAt(){let last=-1;Q.forEach((x,i)=>{if(x.id&&x.t!=="confirm"&&!blank(x))last=i});let f=Q.findIndex((x,i)=>i>last&&blank(x));if(f<0)f=firstBlank();return f>1?f:2}
+async function loadResume(){if(!RID||state._resume===RID)return;try{const b=location.pathname.replace(/\/index\.html$/,"").replace(/\/+$/,"");
+ const r=await fetch(b+"/resume/"+RID+".json",{cache:"no-store"});if(!r.ok)return;const d=await r.json();if(!d||typeof d.state!=="object"||!d.state)return;
+ state=Object.assign({},d.state);delete state.sent;delete state._skipOk;state._resume=RID;state._at=resumeAt();save()}catch(e){}}
+function guard(){const b=Q.filter(blank).length,s=sec(cur),e=s&&s.querySelector(".err");if(!b||state._skipOk===b||!e)return false;
+ e.innerHTML=`${b} question${b>1?"s are":" is"} still blank. <button type="button" class="pill" data-gb>Go to the first blank</button> <button type="button" class="pill" data-sa>Submit anyway</button>`;
+ e.querySelector("[data-gb]").onclick=ev=>{ev.stopPropagation();e.textContent="";show(firstBlank())};
+ e.querySelector("[data-sa]").onclick=ev=>{ev.stopPropagation();state._skipOk=b;save();e.textContent="";submit()};return true}
 const $ = s=>document.querySelector(s);
 const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const qn = Q.filter(x=>x.id);
@@ -201,6 +212,7 @@ function videoHTML(){
 }
 
 function render(){
+ if(RID&&!resumed){resumed=true;loadResume().then(render,render);return}
  $("#stage").innerHTML = Q.map((x,i)=>{
   const n = qn.indexOf(x)+1;
   const head = x.id?`<div class="num">${n} of ${qn.length}</div><h2>${x.q}</h2>${x.hint?`<p class="hint">${x.hint}</p>`:""}`:"";
@@ -257,7 +269,7 @@ function valid(i){const x=Q[i],s=sec(i),e=s&&s.querySelector(".err");if(e)e.text
  return true}
 function next(){if(sent||Q[cur].t==="end")return;if(!valid(cur))return;
  if(cur===0&&state._at>=1&&!state.sent&&state._at<Q.length-1){show(state._at);return}
- if(cur===Q.length-2){submit();return}
+ if(cur===Q.length-2){if(guard())return;submit();return}
  show(cur+1)}
 function back(){if(!sent&&cur>0&&Q[cur].t!=="end")show(cur-1)}
 
@@ -295,7 +307,7 @@ function payload(){const sections={},answers={};let n=0;
    if(state[x.miss.id])v+=" | Missed: "+state[x.miss.id];}if(Array.isArray(v))v=v.join(", ");
   if(x.follow&&state[x.follow.id]&&[].concat(state[x.id]||[]).includes(x.o[x.follow.when]))v+=": "+state[x.follow.id];
   if(v===undefined||v==="")v="(skipped)";const k=x.id;answers[k]=v;(sections["Answers"]=sections["Answers"]||{})[n+". "+k]=v});
- return {source:"bespoke-blueprint",final:true,practice:"Dental Scotland",name:state["Filled in by"]||"",email:state["Email"]||"",mobile:state["Mobile"]||"",
+ return {source:"bespoke-blueprint",final:true,state:JSON.parse(JSON.stringify(state)),practice:"Dental Scotland",name:state["Filled in by"]||"",email:state["Email"]||"",mobile:state["Mobile"]||"",
   must_haves:[].concat(state["Must-have features"]||[]),sections,answers,page:location.href.split("?")[0],sent_at:new Date().toISOString()}}
 async function submit(){
  if(sent)return;
