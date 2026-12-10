@@ -105,6 +105,13 @@ footer a{color:var(--gold-soft);text-decoration:none}
  .mobile-cta a{flex:1;text-align:center;padding:14px 8px;font-size:15px}
  body{padding-bottom:76px}
 }
+.implant-prices{margin:20px 0 0;padding:14px 16px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15px;line-height:1.45;scroll-margin-top:84px}
+.implant-prices h2{font-size:24px;margin:0 0 8px}
+.implant-prices ul{margin:0 0 8px;padding-left:20px}
+.implant-prices strong{white-space:nowrap}
+.implant-prices a{display:inline-block;margin-top:6px}
+#implant-prices-end{margin-bottom:16px}
+[data-after-pricing]{display:none!important}
 </style>
 <style>
 .vbadge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;color:var(--ink-deep);margin-bottom:18px}
@@ -120,7 +127,7 @@ footer a{color:var(--gold-soft);text-decoration:none}
 <body>
 <header class="bar"><div class="wrap">
  <a href="https://www.34dental.co.uk"><img src="https://www.34dental.co.uk/wp-content/uploads/2023/08/34-DENTAL-LOGO.png" alt="34 Dental"></a>
- <a class="btn" style="padding:11px 18px;font-size:15px" data-book href="https://34dental.altadentgrowth.com/book?type=implant_virtual">Choose a time</a>
+ <a class="btn ghost" style="padding:11px 18px;font-size:15px" href="#implant-prices">View implant prices</a>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -133,6 +140,16 @@ footer a{color:var(--gold-soft);text-decoration:none}
    <div><b>20 minutes</b><small>video or phone, you choose</small></div>
    <div><b>0% finance</b><small>over up to 12 months</small></div>
   </div>
+<div class="implant-prices" id="implant-prices" role="region" aria-labelledby="implant-prices-title">
+  <h2 id="implant-prices-title">What do dental implants cost?</h2>
+  <ul>
+    <li>A single implant with a crown: <strong>from £3,150</strong></li>
+    <li>Fixed teeth in a day (All-on-4): <strong>from £17,500</strong></li>
+    <li>Securing a denture with implants: <strong>from £7,140</strong></li>
+  </ul>
+  <p>These are starting prices for treatment. Your dentist will confirm your options and give you a personal quote after an assessment. Any consultation fee or booking deposit is separate from the treatment price.</p>
+  <a href="https://www.34dental.co.uk/fees/">See 34 Dental’s fees</a>
+</div><div id="implant-prices-end" aria-hidden="true" style="height:1px"></div>
   <div class="ctas">
    <a class="btn" data-book href="https://34dental.altadentgrowth.com/book?type=implant_virtual">Choose my call time</a>
    <a class="btn ghost wa" href="https://wa.me/447863750619?text=Hi%2C%20I%27d%20like%20a%20free%20virtual%20implant%20consultation">Ask on WhatsApp</a>
@@ -212,7 +229,7 @@ footer a{color:var(--gold-soft);text-decoration:none}
  <div><a href="mailto:office@34dental.co.uk">office@34dental.co.uk</a> · <a href="https://www.34dental.co.uk">34dental.co.uk</a></div>
 </div></footer>
 
-<div class="mobile-cta">
+<div class="mobile-cta" data-after-pricing>
  <a class="btn ghost wa" href="https://wa.me/447863750619?text=Hi%2C%20I%27d%20like%20a%20free%20virtual%20implant%20consultation">WhatsApp</a>
  <a class="btn" data-book href="https://34dental.altadentgrowth.com/book?type=implant_virtual">Choose a time</a>
 </div>
@@ -220,6 +237,18 @@ footer a{color:var(--gold-soft);text-decoration:none}
 // pass first/last/phone/email + utm params through to the booking link so the form is pre-filled
 const q=new URLSearchParams(location.search);
 document.querySelectorAll('a[data-book]').forEach(a=>{const u=new URL(a.href);['first','last','phone','email','utm_source','utm_medium','utm_campaign','lead'].forEach(k=>{if(q.get(k))u.searchParams.set(k,q.get(k))});a.href=u});
+</script>
+<script>
+// Reveal the mobile shortcut once the end of the pricing block comes into view.
+(() => {
+  if (!('IntersectionObserver' in window)) return;
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    document.querySelector('[data-after-pricing]').removeAttribute('data-after-pricing');
+    observer.disconnect();
+  }, {rootMargin: '0px 0px -76px 0px'});
+  observer.observe(document.getElementById('implant-prices-end'));
+})();
 </script>
 </body>
 </html>
