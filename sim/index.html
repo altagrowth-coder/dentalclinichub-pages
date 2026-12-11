@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sim Juneja | AltaDent Growth</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1F3B5C">
+<meta name="description" content="Save Sim Juneja's contact and share yours.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;background:#1F3B5C;color:#fff;font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{min-height:100dvh;max-width:440px;margin:0 auto;padding:32px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.logo{height:34px;width:auto;align-self:center;margin:4px 0 28px}
+.who{text-align:center;margin-bottom:24px}
+.eyebrow{font-weight:700;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#00B3A4;margin:0 0 8px}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:36px;letter-spacing:-.01em;line-height:1.05;margin:0}
+.role{margin:8px 0 0;font-size:16px;color:rgba(255,255,255,.82)}
+.card{background:#fff;color:#1F3B5C;border-radius:16px;padding:24px 20px}
+.card h2{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:22px;margin:0 0 6px;letter-spacing:-.01em}
+.card p.sub{margin:0 0 18px;font-size:15px;line-height:1.45;color:rgba(31,59,92,.78)}
+label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}
+input{width:100%;font:500 17px Manrope,system-ui,sans-serif;color:#1F3B5C;background:#F4F7FA;border:1px solid rgba(31,59,92,.14);border-radius:12px;padding:14px;margin:0 0 14px;outline:none;-webkit-appearance:none}
+input:focus{border-color:#00B3A4;box-shadow:0 0 0 3px rgba(0,179,164,.2);background:#fff}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button,.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:999px;background:#00B3A4;color:#fff;font:700 17px Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:none;margin-top:4px}
+button[disabled]{opacity:.65}
+.err{display:none;margin:12px 0 0;color:#B42318;font-size:14px;font-weight:600}
+.small{font-size:13px;line-height:1.45;color:rgba(31,59,92,.66);margin:14px 0 0;text-align:center}
+.small a{color:inherit}
+.skip{display:block;text-align:center;margin:20px 0 0;color:rgba(255,255,255,.82);font-size:15px;font-weight:600}
+.done{display:none;text-align:center}
+.tick{width:56px;height:56px;border-radius:50%;background:rgba(0,179,164,.14);color:#00B3A4;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;font-weight:700}
+.btn.ghost{background:#1F3B5C}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/assets/logo-white.svg" alt="AltaDent">
+  <div class="who">
+    <p class="eyebrow">Great to meet you</p>
+    <h1>Sim Juneja</h1>
+    <p class="role">Co-founder, AltaDent Growth</p>
+  </div>
+
+  <section class="card" id="formCard">
+    <h2>Let's swap details</h2>
+    <p class="sub">Pop yours in and my contact saves straight to your phone.</p>
+    <form id="f" novalidate>
+      <label for="name">Your name</label>
+      <input id="name" name="name" autocomplete="name" autocapitalize="words" required>
+      <label for="phone">Mobile</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" required>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" required>
+      <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+      <button id="go" type="submit">Swap details</button>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <p class="small">I'll use these to follow up with you personally. <a href="https://www.altadent.co.uk/privacy" target="_blank" rel="noopener">Privacy</a></p>
+  </section>
+
+  <section class="card done" id="doneCard" aria-live="polite">
+    <div class="tick">&#10003;</div>
+    <h2 id="thanks">Thank you</h2>
+    <p class="sub">Your details are with me. Tap below if my contact didn't open.</p>
+    <a class="btn" href="/sim/sim-juneja.vcf">Save my contact</a>
+  </section>
+
+  <a class="skip" id="skip" href="/sim/sim-juneja.vcf">Just save my contact</a>
+</main>
+<script>
+(function(){
+  var ENDPOINT="https://clear-wildebeest-455.convex.cloud/api/mutation";
+  var VCF="/sim/sim-juneja.vcf";
+  var f=document.getElementById("f"),btn=document.getElementById("go"),err=document.getElementById("err");
+  var rid=(crypto.randomUUID?crypto.randomUUID():"r-"+Date.now()+"-"+Math.random().toString(36).slice(2,12));
+  var src=(new URLSearchParams(location.search).get("src")||"sim-card").toLowerCase().replace(/[^a-z0-9-]/g,"").slice(0,40)||"sim-card";
+  function show(msg){err.textContent=msg;err.style.display="block";}
+  f.addEventListener("submit",function(e){
+    e.preventDefault();err.style.display="none";
+    var name=f.name.value.trim(),phone=f.phone.value.trim(),email=f.email.value.trim();
+    if(name.length<2)return show("Please add your name.");
+    if(phone.replace(/\D/g,"").length<7)return show("Please add your mobile number.");
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return show("Please add a valid email.");
+    btn.disabled=true;btn.textContent="Saving...";
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({path:"contactSwap:submit",format:"json",args:{requestId:rid,name:name,phone:phone,email:email,source:src,website:f.website.value}})})
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j.status!=="success"){throw new Error((j.errorData&&typeof j.errorData==="string")?j.errorData:"Something went wrong. Please try again.");}
+      document.getElementById("formCard").style.display="none";
+      document.getElementById("skip").style.display="none";
+      document.getElementById("thanks").textContent="Thanks, "+name.split(" ")[0];
+      document.getElementById("doneCard").style.display="block";
+      setTimeout(function(){location.href=VCF;},350);
+    })
+    .catch(function(x){btn.disabled=false;btn.textContent="Swap details";show(x.message||"Something went wrong. Please try again.");});
+  });
+})();
+</script>
+</body>
+</html>
