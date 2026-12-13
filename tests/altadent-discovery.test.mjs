@@ -4,7 +4,7 @@ import test from "node:test";
 
 const host = "https://altadent.dentalclinichub.com";
 const base = "/assets/altadent-discovery/";
-const booking = "https://zcal.co/simjuneja/introduction";
+const booking = "https://app.iclosed.io/e/altadent/altadent-discovery-call";
 const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url));
 
 for (const [slug, headline] of [
@@ -19,14 +19,29 @@ for (const [slug, headline] of [
     assert.ok(html.includes(`property="og:image" content="${host}${base}share.jpg"`));
     assert.ok(html.includes('name="robots" content="noindex, follow"'));
     assert.equal(html.split(`href="${booking}"`).length - 1, 3);
+    assert.doesNotMatch(html, /zcal\.co|altadent-overview\.mp4/);
     const hero = html.match(/<a class="cta hero-film" href="([^"]+)"[^>]*>[\s\S]*?<\/a>\s*<a class="hero-book" href="([^"]+)">Book your discovery call<\/a>/);
     assert.ok(hero, "the film leads, with direct booking next");
-    assert.equal(hero[1], `${base}altadent-overview.mp4`);
+    assert.equal(hero[1], `${base}altadent-overview-v6.mp4`);
     assert.equal(hero[2], booking);
-    assert.match(hero[0], /Watch what AltaDent does[\s\S]*1:34/);
-    assert.equal(read(hero[1]).subarray(4, 8).toString(), "ftyp");
+    assert.match(hero[0], /Watch what AltaDent does[\s\S]*1:54/);
+    const transcript = Buffer.from(hero[0].match(/data-transcript="([^"]+)"/)[1], "base64").toString();
+    assert.match(transcript, /Treatment plans are followed up/);
+    assert.match(transcript, /Mamta, in an example day 45 follow-up video/);
+    const film = read(hero[1]);
+    assert.equal(film.subarray(4, 8).toString(), "ftyp");
+    assert.ok(film.indexOf("moov") < film.indexOf("mdat"), "video metadata comes before the media for fast startup");
     assert.ok(html.includes(`<div class="clip-foot" hidden><a href="${booking}">Book your discovery call`));
     assert.doesNotMatch(html, /made with viktor|data-viktor-badge|lovable/i);
+  });
+
+  test(`${slug} has distinct large watch and booking controls and a swipe cue on phones`, () => {
+    const html = read(`/${slug}/index.html`).toString();
+    assert.match(html, /@media \(max-width: 639px\)\s*\{\s*\.variant\s*\{\s*--gutter:clamp\(20px,6\.15vw,28px\)/);
+    assert.match(html, /\.variant \.hero \.hero-film\s*\{[^}]*min-height:66px/);
+    assert.match(html, /\.hero-book\s*\{[^}]*min-height:48px/);
+    assert.match(html, /\.trust-rail\{--visible-cards:2\.48/);
+    assert.match(html, /\.clip-foot a\{min-height:48px\}/);
   });
 
   test(`${slug} serves its nine logos and three click-to-play testimonials from the site root`, () => {

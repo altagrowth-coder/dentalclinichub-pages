@@ -299,6 +299,107 @@
     .clip-foot a:focus-visible{outline-color:var(--white)}
     .clip-foot a:hover{text-decoration:underline}
 
+  /* Mobile rhythm: the existing AltaDent canvas, with a single set of content edges. */
+    @media (max-width: 639px) {
+      .variant {
+        --gutter:clamp(20px,6.15vw,28px);
+        --phone-gap:32px;
+        --phone-body:15px;
+        --phone-radius:8px;
+      }
+      .variant .mast-row{height:60px}
+      .variant .hero{padding-block:28px var(--phone-gap)}
+      .variant .hero-grid{gap:var(--phone-gap)}
+      .variant .hero h1{font-size:clamp(32px,9.3vw,49px);line-height:1.035;margin-top:12px}
+      .variant .hero-lede{margin-top:12px;font-size:16px;line-height:1.55}
+      .variant .hero .hero-film{
+        display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:10px;
+        align-items:center;width:100%;max-width:none;min-height:66px;
+        margin-top:22px;padding:9px 12px 9px 9px;border-radius:var(--phone-radius);
+      }
+      .hero-film::before{
+        content:"";grid-area:1/1;width:46px;height:48px;border-radius:4px;
+        background:var(--navy) url("data:image/webp;base64,UklGRkQFAABXRUJQVlA4IDgFAABQGgCdASpcAGAAPmEokUUkIqGWPJXQQAYEsoBgiyAt71rKrsRXhv5DPgyBpFWvFd11ABu9aUpoBdZwItx0XmY2MUvNWALz+cux+fTGKVfD+2ed5DMWaxCuPy1OnnlRA8olhZydkyCzr4wI/tm5MaxBpBCK9wI93FWTUsbS/DRbG/gq452qPhh9ko/PXBqpbXG/0rGjn3wHQ7HCpe1VnsDa13BfNGWZXsYOQxtZuBpDzDP4f9PN6G47uIKlNa3PudNhw6nQjmDo/wDXAkY7LbyBG22ka7MhLrabGAAA/ZisLT/wrXsD+Vq8bxQz1vwDn4pGjXk3jdCc3P9AJ5KNm1dFumBHhAdMVo9dRfCXYotoJJ6sjfDSd2IG3uV49oEn5xPMAWCRP2BflaQAAzAxLP5EYd+j7cQUT8vdft/j0FcACy7bTEkwr3K9WbKG+eKdssb7ligHWrlWZfm4sOcJ88+o4CmMmJ1FdqCuWMkdsge7TEYK4KrGFRSehoeTXL9mV2dI9F6Xx3kw8YhLvE46XSnqKKwgyfClBJebOMpTDJL1HIfFcX+YiFVg3EbD4iUDCCR8h9ptV3vkoA16BBosaEDQWBzLKV9SCeOsZPujSvCVzH4BNm1I7OVo1/erzSzFH8FVt4vdRYq8JBJdn2ekb5el4FSd4jHUQ/2QELUv6GtB0yd1RoqiUBf6Gh8DQ1b2sAADYzRaqmPCMVgwjehRZUHm4LnIweA6ta3NOLX6LTTe5OaB7ISSqXuSmgYdxasiofU/pZvUDiWCXR3ZynBp75kWWvidmJta27Ng+mIbNc8XftBH10KSpbkUNYNwZu8cGlu9Hbbc9U0hQHsBcLDHMrzJiiZWrLitoztBg2chPCeU5j4zf32NVG90HVNI4YfbjFb/J58y60t37Dj18MY/oz7kQv1Tz6t9JiyXb2fOxprG7dynZRkwvMRfol4kBRv+n9wtcsW6ricz7XtRAFhjabaF83Kvw+V0uqe/fjR4NlU96t9A43x0WhmFjGEMpvOckUB9eF/IOx1pSW0QFP/KDpfSXRN3yUsU4qeXHQd8DUE0MMQtc54pyrMS42NrZN2GDiPjQ8Hz94F+mu1pOU3u+j8aUYsybqO8WkG20HHsVr86Be3gr88G+DOGpEtFlQ/meGKNuTW4Ncg8GjxhyZY9fZg/+fNmOGL4k4hJNJjrLe1xjIx1SOAtB4aNKtQay80iVGFBjl8KPt4BDp5TShNqB/NSaOznY96+A6LALwK0C0oHRR7+x+trgF3uu7NcKae+wXZ9UWZO9oJA+a2/+kFglo8N565cDtbn6jBYb4t0ABi6HgH1huF/jIpb7T3z/H9Njul4w91N0K/ItGkXrgUxiNDPwloIPRxuRubwlSL3nt3fl/8D8FUTigljLTjkrykrFYnuQoahczG0pwX8S65txFPke6RqUZ6UHZTF937lkbFQRbnGR6vJsiQIoXiDxbqaWMouYf3Dzh0dNJdtGkIydY68ZlQ/Tr7W4A7Yq4hjj9EokGf2NK5fpXqdmYbufqC3xFdGO/XnDDNpiun9lid9D2J4Tf0iL5OdJ7O3ikHP6uztWQv+08HciiVLrKR4meRhHjbxK4xgXwdKnnqwK7gvIaBJwGU5WDpHyuuiRxhMbenR1+cm0LyzxaEbCrKWoRP2IisgBeNTCedIzD0cNDdhKnZX/Yj1owaRM2rgeAFV2Gg85YndKyQBxRBaK5+sw+YTafZBTyEPHmvbqPPct/872v46vLXNYCAlwCaFaXN0ujzWMXG30ms8HQQA") center/cover no-repeat;
+      }
+      .variant .hero-film svg{
+        grid-area:1/1;justify-self:end;align-self:end;margin:0 2px 2px 0;width:24px;height:24px;padding:4px;
+        border-radius:50%;background:var(--navy);color:var(--white);
+      }
+      .variant .hero-film strong{grid-area:1/2;line-height:1.3;font-size:15px}
+      .hero-film .film-time{grid-area:1/3;margin:0;font-size:13px;line-height:1.2}
+      .hero-book{
+        display:flex;justify-content:space-between;width:100%;min-height:48px;
+        margin-top:8px;padding:9px 14px;border:1px solid color-mix(in srgb,var(--navy) 55%,var(--cream));
+        border-radius:var(--phone-radius);background:transparent;font-size:15px;text-decoration:none;
+      }
+      .hero-book::after{
+        content:"";width:16px;height:16px;flex:none;background:currentColor;
+        mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 18 18 6M8 6h10v10' stroke='%23000' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+      }
+      .hero-book:active{background:var(--white)}
+      .variant .hero .hero-note{margin-top:12px;line-height:1.45}
+      .hero-note span{margin-top:3px}
+
+      .variant .journey{padding:20px 16px;border-radius:var(--phone-radius)}
+      .journey h2{font-size:clamp(25px,6.8vw,33px);line-height:1.10}
+      .journey-example{margin-top:16px;padding:9px 10px}
+      .journey-state:not(:empty){padding:2px 6px;border-radius:4px;border:1px solid var(--dark-line)}
+      .journey-rail{margin-top:12px}
+      .journey-item{column-gap:9px;padding-block:7px}
+      .journey-item h3{font-size:16px}
+      .journey-item p{font-size:14px;line-height:1.48}
+      .journey-scope{margin-top:12px;padding-top:12px;gap:6px;line-height:1.48}
+
+      .variant .trust{padding-block:28px}
+      .trust-head{margin-bottom:14px}
+      .trust-subhead{margin-bottom:10px;gap:3px 10px}
+      .trust-rail{--visible-cards:2.48;scroll-padding-inline-start:0}
+      .trust-rail:focus-visible{scroll-snap-type:none}
+      .trust-list li{min-height:100px;gap:5px;padding:10px 6px}
+      .trust-logo{max-width:90px}
+      .trust-list small{font-size:12px}
+
+      .variant .offer,.variant .video-proof{padding-block:var(--phone-gap)}
+      .variant .offer h2,.variant .video-proof h2,.variant .close h2{
+        font-size:clamp(28px,7.85vw,38px);line-height:1.09;
+      }
+      .offer-list,.close-agenda{margin-top:16px}
+      .offer-list li,.close-agenda li{padding-block:12px}
+      .offer-list h3,.close-agenda h3{font-size:18px}
+      .offer-list p,.close-agenda p{margin-top:4px;font-size:var(--phone-body);line-height:1.5}
+
+      .variant .video-proof h2{margin-bottom:14px;font-size:clamp(24px,6.8vw,34px);text-wrap:wrap}
+      .variant .video-grid{background:var(--cream);border:1px solid var(--line);border-radius:var(--phone-radius)}
+      .variant .video-tile{min-height:107px;gap:4px;padding:9px 3px;border-radius:0;align-content:start}
+      .variant .video-tile:first-child{border-radius:7px 0 0 7px}
+      .variant .video-tile:last-child{border-radius:0 7px 7px 0}
+      .variant .video-tile:focus-visible{outline-offset:-3px;z-index:1}
+      .variant .video-tile:active{background:var(--white)}
+      .variant .video-thumb{width:44px;height:44px}
+      .proof-name{font-size:12px;line-height:1.12;text-wrap:balance;min-height:1.55em;display:grid;place-items:center}
+      .proof-runtime{font-size:12px}
+      .proof-quotes{margin-top:9px}
+      .proof-quotes li{padding-block:10px}
+      .proof-quotes li:last-child{padding-bottom:0;border-bottom:0}
+      .proof-quotes blockquote{font-size:var(--phone-body);line-height:1.42}
+      .proof-quotes figcaption{font-size:12px;line-height:1.4}
+
+      .variant .close{padding-block:var(--phone-gap) 28px}
+      .close-layout{gap:16px}
+      .close-agenda li{grid-template-columns:25px minmax(0,1fr);gap:10px}
+      .close-agenda li:last-child{padding-bottom:0}
+      .variant .close .cta{width:100%;max-width:none;min-height:52px;border-radius:var(--phone-radius)}
+      .footer a{display:inline-flex;align-items:center;min-height:44px}
+
+      .clip-dialog[data-mode="overview"] .clip-player{
+        width:min(100%,calc(59dvh * 9 / 16),calc((100dvh - 230px) * 9 / 16));
+      }
+      .clip-dialog[data-mode="portrait"] .clip-player{
+        width:min(100%,calc(59dvh * 9 / 16),calc((100dvh - 165px) * 9 / 16));
+      }
+      .clip-foot a{min-height:48px}
+    }
+    @media (min-width:450px) and (max-width:639px){.trust-rail{--visible-cards:3.45}}
   </style>
 </head>
 <body class="variant">
@@ -316,8 +417,8 @@
           <p class="label">For practices already running marketing</p>
           <h1 id="hero-title">Turn more enquiries into treatment</h1>
           <p class="hero-lede">Keep your marketing. Our remote treatment coordinators manage your leads, follow up by phone and WhatsApp, and book consultations.</p>
-          <a class="cta hero-film" href="/assets/altadent-discovery/altadent-overview.mp4" data-transcript="U2ltOiBPdmVyIMKjNTAwLDAwMCBvZiBhY2NlcHRlZCB0cmVhdG1lbnQgcmV2ZW51ZSBpbiBvbmUgc2l0ZS4KCkNsaW5pYyB0ZWFtIG1lbWJlcjogRGlhcmllcyBlbXB0eSwgdGhyb3cgbW9uZXkgYXQgbWFya2V0aW5nIHRvIGZpbGwgdGhlIGRpYXJpZXMgdXAuIFVsdGltYXRlbHksIHdoYXQgd2UgcmVhbGlzZWQgd2FzIHRoYXQgd2FzIG5ldmVyIHRoZSBpc3N1ZS4gVGhlIGlzc3VlIHdhcyB0aGUgcGlwZWxpbmUuCgpTaW06IEhlcmXigJlzIHRoZSBzeXN0ZW0gYmVoaW5kIGl0LiBOdW1iZXIgb25lLCB3ZSBjYWxsIGV2ZXJ5IHBhdGllbnQgZW5xdWlyeSB3aXRoaW4gZml2ZSB0byB0ZW4gbWludXRlcyBtYXguIE5vIGVucXVpcnkgZ29lcyBsZWZ0IHVuYXR0ZW5kZWQuIFdlIHdvdWxkIGdpdmUgeW91IG91ciBmdWxsIHRlYW0gb2YgcmVtb3RlIFRDT3MuIEFsbCBvZiB0aGUgZW5xdWlyaWVzIHRoYXQgY29tZSBpbiwgY29tZSBpbiBvbmUgdW5pZmllZCBpbmJveCwgd2hldGhlciBpdCBiZSBlbWFpbCwgV2hhdHNBcHAsIFNNUywgdGhlIHdob2xlIGxvdC4gRXZlcnkgZW5xdWlyeSB0aGF0IGNvbWVzIGluIGdldHMgc2VudCBhIHZpZGVvLCBwbHVzIG51cnR1cmluZyBXaGF0c0FwcHMgYW5kIGVtYWlscy4gVGhlIHRyZWF0bWVudCBwbGFuIGlzIG5vdCBzZW50IGxpa2UgYSBQREYsIGJ1dCBhY3R1YWxseSBzZW50IGluIGEgdmlzdWFsIGFuZCBqYXJnb24tZnJlZSB3YXksIHdpdGggZmluYW5jaW5nIGV4cGxhaW5lZCwgd2l0aCBjbGluaWNpYW4gdmlkZW9zLCB0cmFja2VkIHVudGlsIGFjY2VwdGFuY2UuIFdlIGNhbiB0ZWxsIHlvdSBleGFjdGx5IGhvdyB5b3VyIEdvb2dsZSBhbmQgbWFya2V0aW5nIHNwZW5kIGlzIHdvcmtpbmcuIENsaW5pY2lhbiBhbmFseXRpY3MsIGFjY2VwdGFuY2UgcmF0ZSwgdXRpbGlzYXRpb24gcmF0ZXMsIHdlIHRyYWNrIGV2ZXJ5dGhpbmcuCgpDbGluaWMgdGVzdGltb25pYWxzOiBUaGUgc2V0dXAgcHJvY2VzcyB3YXMgYSBsb3Qgc21vb3RoZXIgdGhhbiBJIHRob3VnaHQgaXQgd291bGQgYmUuIEkgd2FzIGV4cGVjdGluZyBpdCB0byBiZSBraW5kIG9mIGEgc2l4LW1vbnRoIHRvIGEgeWVhciB0cmFuc2l0aW9uLiBTeXN0ZW1zIGxpa2UgQWx0YURlbnQsIEkgd291bGQgc2F5LCBhcmUgYSBwZXJmZWN0IHNvbHV0aW9uLgoKU2ltOiBOb3csIHdoYXQgSeKAmWQgbGlrZSB0byBkbyBpcyBvZmZlciB5b3UgYSBteXN0ZXJ5IGNhbGwgYW5kIGEgY29tcGV0aXRvciByZXBvcnQgYWdhaW5zdCBmaXZlIG9mIHlvdXIgdG9wIGNvbXBldGl0b3JzLiBXZSB0ZWxsIHlvdSBleGFjdGx5IGhvdyBtdWNoIHRoZXkgc3BlbmQgb24gYWRzLCBob3cgbXVjaCB0aGV54oCZcmUgc3BlbmRpbmcgb24gdGhlaXIgcGF0aWVudCBhY3F1aXNpdGlvbiwgYXMgd2VsbCBhcyBob3cgdGhleeKAmXJlIGRvaW5nIG9uIHRoZSBwaG9uZSBjYWxscy4gQW5kIHRoZW4gd2UgY2FuIHdvcmsgdG9nZXRoZXIgdG8gYnVpbGQgeW91IGEgZ3Jvd3RoIHBsYW4uIFdlIG1pZ2h0IG5vdCBiZSBmb3IgeW91LCB3ZSBtaWdodCBub3QgYmUgZm9yIHNvbWVvbmUgd2hvIGlzbuKAmXQgcmVhZHkgZm9yIHRoZSBzeXN0ZW1zIHlldCwgc28gaXTigJlzIG5pY2UgdG8gZ2V0IG9uIHRoZSBjYWxsIGFuZCByZWFsbHkgdW5kZXJzdGFuZCBob3cgd2UgY2FuIHdvcmsgdG9nZXRoZXIuCg=="><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2.8v14.4L17 10 5 2.8Z"/></svg><strong>Watch what AltaDent does</strong><span class="film-time">1:34</span></a>
-          <a class="hero-book" href="https://zcal.co/simjuneja/introduction">Book your discovery call</a>
+          <a class="cta hero-film" href="/assets/altadent-discovery/altadent-overview-v6.mp4" data-transcript="U2ltOiBPdmVyIMKjNTAwLDAwMCBvZiBhY2NlcHRlZCB0cmVhdG1lbnQgcmV2ZW51ZSBpbiBvbmUgc2l0ZS4KCkNsaW5pYyB0ZWFtIG1lbWJlcjogRGlhcmllcyBlbXB0eSwgdGhyb3cgbW9uZXkgYXQgbWFya2V0aW5nIHRvIGZpbGwgdGhlIGRpYXJpZXMgdXAuIFVsdGltYXRlbHksIHdoYXQgd2UgcmVhbGlzZWQgd2FzIHRoYXQgd2FzIG5ldmVyIHRoZSBpc3N1ZS4gVGhlIGlzc3VlIHdhcyB0aGUgcGlwZWxpbmUuCgpTaW06IEhlcmUncyB0aGUgc3lzdGVtIGJlaGluZCBpdC4gTnVtYmVyIG9uZSwgd2UgY2FsbCBldmVyeSBwYXRpZW50IGVucXVpcnkgd2l0aGluIGZpdmUgdG8gdGVuIG1pbnV0ZXMgbWF4LiBObyBlbnF1aXJ5IGdvZXMgbGVmdCB1bmF0dGVuZGVkLiBXZSB3b3VsZCBnaXZlIHlvdSBvdXIgZnVsbCB0ZWFtIG9mIHJlbW90ZSBUQ09zLiBBbGwgb2YgdGhlIGVucXVpcmllcyB0aGF0IGNvbWUgaW4sIGNvbWUgaW4gb25lIHVuaWZpZWQgaW5ib3gsIHdoZXRoZXIgaXQgYmUgZW1haWwsIFdoYXRzQXBwLCBTTVMsIHRoZSB3aG9sZSBsb3QuIEV2ZXJ5IGVucXVpcnkgdGhhdCBjb21lcyBpbiBnZXRzIHNlbnQgYSB2aWRlbywgcGx1cyBudXJ0dXJpbmcgV2hhdHNBcHBzIGFuZCBlbWFpbHMuIFRoZSB0cmVhdG1lbnQgcGxhbiBpcyBub3Qgc2VudCBsaWtlIGEgUERGLCBidXQgYWN0dWFsbHkgc2VudCBpbiBhIHZpc3VhbCBhbmQgamFyZ29uLWZyZWUgd2F5LCB3aXRoIGZpbmFuY2luZyBleHBsYWluZWQsIHdpdGggY2xpbmljaWFuIHZpZGVvcywgdHJhY2tlZCB1bnRpbCBhY2NlcHRhbmNlLiBUcmVhdG1lbnQgcGxhbnMgYXJlIGZvbGxvd2VkIHVwIHRocm91Z2ggYWdlbnRpYyBBSSwgdGhyb3VnaCBXaGF0c0FwcCwgZW1haWwsIFNNU3MsIHRoZSB3aG9sZSBsb3QuIFRoZSBpZGVhIGlzIHRoYXQgeW91IG51cnR1cmUgdGhlbSBhbmQgZWR1Y2F0ZSB0aGVtLCBnZXQgb24gdG9wIG9mIHRoZSBvYmplY3Rpb25zIGluIG9yZGVyIHRvIG1ha2Ugc3VyZSB0aGF0IHRoZXkgZG9uJ3QgZ28gYmFjayB0byB0aGUgY29tcGV0aXRvcnMuCgpNYW10YSwgaW4gYW4gZXhhbXBsZSBkYXkgNDUgZm9sbG93LXVwIHZpZGVvOiBXZSBub3RpY2VkIHRoYXQgeW91IGhhdmVuJ3QgZ29uZSBhaGVhZCB3aXRoIHlvdXIgdHJlYXRtZW50IHBsYW4uIEkgd2FudGVkIHRvIHRha2UgdGhpcyBvcHBvcnR1bml0eSB0byB1bmRlcnN0YW5kIHRoZSByZWFzb25zIHdoeS4KClNpbTogV2UgY2FuIHRlbGwgeW91IGV4YWN0bHkgaG93IHlvdXIgR29vZ2xlIGFuZCBtYXJrZXRpbmcgc3BlbmQgaXMgd29ya2luZy4gQ2xpbmljaWFuIGFuYWx5dGljcywgYWNjZXB0YW5jZSByYXRlcywgdXRpbGlzYXRpb24gcmF0ZXMsIHdlIHRyYWNrIGV2ZXJ5dGhpbmcuCgpEciBBbWl0IEppbGthOiBUaGUgc2V0dXAgcHJvY2VzcyB3YXMgYSBsb3Qgc21vb3RoZXIgdGhhbiBJIHRob3VnaHQgaXQgd291bGQgYmUuIEkgd2FzIGV4cGVjdGluZyBpdCB0byBiZSBraW5kIG9mIGEgc2l4LW1vbnRoIHRvIGEgeWVhciB0cmFuc2l0aW9uLgoKTGF3cmVuY2UgRGFzaDogU3lzdGVtcyBsaWtlIEFsdGFEZW50LCBJIHdvdWxkIHNheSwgYXJlIGEgcGVyZmVjdCBzb2x1dGlvbi4KClNpbTogTm93LCB3aGF0IEknZCBsaWtlIHRvIGRvIGlzIG9mZmVyIHlvdSBhIG15c3RlcnkgY2FsbCBhbmQgYSBjb21wZXRpdG9yIHJlcG9ydCBhZ2FpbnN0IGZpdmUgb2YgeW91ciB0b3AgY29tcGV0aXRvcnMuIFdlIHRlbGwgeW91IGV4YWN0bHkgaG93IG11Y2ggdGhleSBzcGVuZCBvbiBhZHMsIGhvdyBtdWNoIHRoZXkncmUgc3BlbmRpbmcgb24gdGhlaXIgcGF0aWVudCBhY3F1aXNpdGlvbiwgYXMgd2VsbCBhcyBob3cgdGhleSdyZSBkb2luZyBvbiB0aGUgcGhvbmUgY2FsbHMuIEFuZCB0aGVuIHdlIGNhbiB3b3JrIHRvZ2V0aGVyIHRvIGJ1aWxkIHlvdSBhIGdyb3d0aCBwbGFuLiBXZSBtaWdodCBub3QgYmUgZm9yIHlvdSwgd2UgbWlnaHQgbm90IGJlIGZvciBzb21lb25lIHdobyBpc24ndCByZWFkeSBmb3IgdGhlIHN5c3RlbXMgeWV0LCBzbyBpdCdzIG5pY2UgdG8gZ2V0IG9uIHRoZSBjYWxsIGFuZCByZWFsbHkgdW5kZXJzdGFuZCBob3cgd2UgY2FuIHdvcmsgdG9nZXRoZXIuCgpFbmQgY2FyZDogQm9vayB5b3VyIGZyZWUgRGlzY292ZXJ5IENhbGwuIE9uIHRoZSBjYWxsOiBteXN0ZXJ5IGNhbGwsIGNvbXBldGl0b3IgcmVwb3J0IGFuZCB5b3VyIGdyb3d0aCBwbGFuLgo="><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2.8v14.4L17 10 5 2.8Z"/></svg><strong>Watch what AltaDent does</strong><span class="film-time">1:54</span></a>
+          <a class="hero-book" href="https://app.iclosed.io/e/altadent/altadent-discovery-call">Book your discovery call</a>
           <p class="hero-note">30-minute video call with Sim Juneja<span>We’ll look at how you turn enquiries into consultations and treatment.</span></p>
         </div>
         <section class="journey" aria-labelledby="journey-title">
@@ -391,7 +492,7 @@
           <h2 id="close-title">What we’ll cover on the call</h2>
           <ol class="close-agenda" role="list"><li><div><h3>Your enquiries today</h3><p>Where they come from and what happens before a consultation is booked.</p></div></li><li><div><h3>Where a coordinator fits</h3><p>Who calls and books now, and where AltaDent could support your team.</p></div></li><li><div><h3>What happens after the consult</h3><p>How patients receive plans today and who follows up when they’re ready to decide.</p></div></li></ol>
         </div>
-        <a class="cta" href="https://zcal.co/simjuneja/introduction">Book your discovery call<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="cta" href="https://app.iclosed.io/e/altadent/altadent-discovery-call">Book your discovery call<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 18 18 6M8 6h10v10" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </section>
   </main>
@@ -427,7 +528,7 @@
       <div class="clip-transcript-copy"></div>
     </details>
     <a class="clip-external" href="https://vimeo.com/1222764424" hidden>Open Raj’s testimonial in Vimeo</a>
-    <div class="clip-foot" hidden><a href="https://zcal.co/simjuneja/introduction">Book your discovery call</a></div>
+    <div class="clip-foot" hidden><a href="https://app.iclosed.io/e/altadent/altadent-discovery-call">Book your discovery call</a></div>
     <p class="clip-status" role="status" hidden>The video couldn’t load. Close it and try again.</p>
   </dialog>
   <script>
