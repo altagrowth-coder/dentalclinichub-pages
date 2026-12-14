@@ -8,7 +8,7 @@ const booking = "https://app.iclosed.io/e/altadent/altadent-discovery-call";
 const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url));
 
 for (const [slug, headline] of [
-  ["dental-crm-discovery", "A dental CRM built around your practice"],
+  ["dental-crm-discovery", "One CRM for your dental practice"],
   ["treatment-conversion-discovery", "Turn more enquiries into treatment"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
@@ -66,3 +66,15 @@ for (const [slug, headline] of [
     assert.doesNotMatch(html, /<iframe\b|<video\b[^>]+\bsrc=|<source\b[^>]+\.mp4/);
   });
 }
+
+test("the Dental CRM page leads with the full patient journey and explains what stays", () => {
+  const html = read("/dental-crm-discovery/index.html").toString();
+  assert.match(html, /<h1 id="hero-title">One CRM for your dental practice<\/h1>/);
+  assert.match(html, /class="hero-lede">Create a full patient journey from first enquiry to accepted treatment\./);
+  assert.match(html, /<h3>Manage leads in one place<\/h3>/);
+  assert.match(html, /<h3>Follow up on WhatsApp<\/h3>/);
+  assert.match(html, /<h3>See what converts<\/h3>/);
+  assert.match(html, /You keep:<\/dt><dd>Practice software, online booking and marketing\./);
+  assert.match(html, /<h3>What switching involves<\/h3>/);
+  assert.doesNotMatch(read("/treatment-conversion-discovery/index.html").toString(), /Create a full patient journey from first enquiry/);
+});
