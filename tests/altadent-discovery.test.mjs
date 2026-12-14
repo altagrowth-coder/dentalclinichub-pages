@@ -8,7 +8,7 @@ const booking = "https://app.iclosed.io/e/altadent/altadent-discovery-call";
 const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url));
 
 for (const [slug, headline] of [
-  ["dental-crm-discovery", "A dental CRM built around your practice"],
+  ["dental-crm-discovery", "One CRM for your dental practice"],
   ["treatment-conversion-discovery", "Turn more enquiries into treatment"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
@@ -66,3 +66,37 @@ for (const [slug, headline] of [
     assert.doesNotMatch(html, /<iframe\b|<video\b[^>]+\bsrc=|<source\b[^>]+\.mp4/);
   });
 }
+
+test("the Dental CRM page leads with the full patient journey and explains what stays", () => {
+  const html = read("/dental-crm-discovery/index.html").toString();
+  assert.match(html, /<h1 id="hero-title">One CRM for your dental practice<\/h1>/);
+  assert.match(html, /class="hero-lede">Create a full patient journey from first enquiry to accepted treatment\./);
+  assert.match(html, /<h3>Manage leads in one place<\/h3>/);
+  assert.match(html, /<h3>Follow up on WhatsApp<\/h3>/);
+  assert.match(html, /<h3>See what converts<\/h3>/);
+  assert.match(html, /You keep:<\/dt><dd>Practice software, online booking and marketing\./);
+  assert.match(html, /<h3>What switching involves<\/h3>/);
+  assert.doesNotMatch(read("/treatment-conversion-discovery/index.html").toString(), /Create a full patient journey from first enquiry/);
+});
+
+test("Dental CRM puts the trust cue below the two main actions and leaves the integrations rail below the journey", () => {
+  const html = read("/dental-crm-discovery/index.html").toString();
+  assert.match(html, /class="hero-book"[^>]*>Book your discovery call<\/a>\s*<p class="hero-trust">[^]*?Trusted by leading private clinics<\/p>[^]*?<section class="journey"[^]*?<section class="trust"[^]*?<h2 id="integration-title">Integrations and tools<\/h2>/);
+  assert.equal(html.split("Trusted by leading private clinics").length - 1, 1);
+});
+
+test("Dental CRM ships four always-readable journey stages and animates only selection", () => {
+  const html = read("/dental-crm-discovery/index.html").toString();
+  const journey = html.match(/<section class="journey"[^]*?<\/section>/)[0];
+  assert.deepEqual(Array.from(journey.matchAll(/class="journey-step-title" id="journey-step-\d+">([^<]+)/g), m => m[1]),
+    ["Enquiry", "WhatsApp reply", "Consultation", "Treatment decision"]);
+  assert.equal(journey.match(/class="journey-step-detail"/g).length, 4);
+  assert.match(journey, /class="journey-state" role="status" hidden/);
+  const script = [...html.matchAll(/<script>([^]*?)<\/script>/g)].at(-1)[1];
+  assert.doesNotThrow(() => new Function(script));
+  assert.match(script, /button\.addEventListener\('click', \(\) => select\(i\)\)/);
+  assert.match(script, /aria-pressed/);
+  assert.doesNotMatch(script, /setTimeout|setInterval|IntersectionObserver/);
+  assert.match(html, /@media\(prefers-reduced-motion:no-preference\)\{\s*\.journey-step/);
+  assert.doesNotMatch(read("/treatment-conversion-discovery/index.html").toString(), /class="hero-trust"|journey-step-detail/);
+});
