@@ -187,33 +187,44 @@
   .variant .hero .cta{margin-top:20px;max-width:340px}
   .variant .hero-note{margin-top:11px;font-size:13px;color:var(--muted);max-width:43ch;line-height:1.5}
   .hero-note span{display:block;margin-top:3px}
+  .variant .hero .hero-trust{display:flex;align-items:center;gap:7px;margin:6px 0 7px;color:var(--navy);font:700 13px/1.45 var(--body-font)}
+  .hero-trust svg{width:16px;height:16px;flex:none}
   .journey{background:var(--navy);color:var(--white);border-radius:6px;padding:clamp(19px,3vw,35px);align-self:stretch;display:flex;flex-direction:column;justify-content:center}
   .journey .label{color:var(--on-dark);margin:0 0 9px}
   .journey h2{font-size:clamp(24px,3vw,38px);line-height:1.06;text-wrap:balance}
-  .journey-example{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:3px 12px;margin-top:16px;padding:8px 11px;background:#294767;border:1px solid var(--dark-line);border-radius:4px;font-size:13px;line-height:1.4}
+  .journey-example{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 12px;margin-top:16px;padding:8px 11px;background:#294767;border:1px solid var(--dark-line);border-radius:4px;font:600 13px/1.4 var(--body-font)}
   .journey-example-name{display:flex;align-items:center;gap:7px;font-weight:700}
-  .journey-example-name svg{width:16px;height:16px}
-  .journey-state{color:var(--on-dark);font-size:12px}
-  .journey-rail{position:relative;margin-top:8px}
-  .journey-rail::before{content:"";position:absolute;left:15px;top:16.67%;bottom:16.67%;width:1px;background:var(--dark-line)}
-  .journey-list{position:relative;list-style:none;display:grid;grid-auto-rows:1fr;margin:0;padding:0}
-  .journey-item{position:relative;display:grid;grid-template-columns:30px minmax(0,1fr);column-gap:10px;align-items:center;min-height:62px;padding:8px 0}
-  .journey-item::before{content:"";justify-self:center;width:8px;height:8px;border:1px solid var(--on-dark);border-radius:50%;background:var(--navy)}
-  .journey-record{position:absolute;z-index:1;left:3px;top:calc(16.667% + var(--stage,0) * 33.333% - 12px);width:24px;height:24px;display:none;place-items:center;border-radius:4px;border:1px solid var(--teal);background:var(--navy);color:var(--white);pointer-events:none}
-  .journey-record svg{width:17px;height:17px}
-  .journey.is-seen .journey-record{display:grid;transition:top .48s var(--ease)}
-  .journey.is-seen .journey-item.is-current::before{border-color:var(--teal)}
-  .journey-item h3{font:700 clamp(15px,1.5vw,18px)/1.25 var(--body-font);letter-spacing:0}
-  .journey-item p{font-size:14px;line-height:1.42;color:var(--on-dark);margin-top:3px}
+  .journey-example-name svg{width:16px;height:16px;flex:none}
+  .journey-state{display:block;box-sizing:border-box;min-width:11.7em;padding:3px 7px;border:1px solid var(--dark-line);border-radius:4px;color:var(--white);font-size:12px;text-align:center}
+  .journey-state[hidden],.journey-hint[hidden]{display:none}
+  .journey-hint{margin:9px 0 0;color:var(--on-dark);font-size:13px;line-height:1.4}
+  .journey-list{list-style:none;display:grid;gap:3px;margin:7px 0 0;padding:0}
+  .journey-step{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);column-gap:10px;align-items:start;width:100%;min-height:48px;padding:6px 8px;border:1px solid transparent;border-radius:6px;background:transparent;color:var(--white);text-align:start;font:inherit}
+  button.journey-step{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button.journey-step:active{background:#294767}
+  .journey-item{--step-x:20px;position:relative}
+  .journey-item:not(:last-child)::after{content:"";position:absolute;left:var(--step-x);top:32px;bottom:-10px;width:1px;background:var(--dark-line);pointer-events:none}
+  .journey-step-no{display:grid;place-items:center;width:24px;height:24px;margin-top:1px;border:1px solid var(--dark-line);border-radius:50%;color:var(--on-dark);font:700 12px/1 var(--body-font);font-variant-numeric:tabular-nums}
+  .journey-step-title{display:block;font:700 clamp(15px,1.5vw,17px)/1.25 var(--body-font)}
+  .journey-step-detail{display:block;margin-top:3px;color:var(--on-dark);font:500 14px/1.46 var(--body-font)}
+  .journey-step[aria-pressed="true"]{background:#294767;border-color:var(--teal)}
+  .journey-step[aria-pressed="true"] .journey-step-no{color:var(--navy);background:var(--white);border-color:var(--white)}
+  .journey-step:focus-visible{outline:2px solid var(--white);outline-offset:2px}
+  @media(hover:hover){button.journey-step[aria-pressed="false"]:hover{background:#294767}}
+  @media(prefers-reduced-motion:no-preference){
+    .journey-step{transition:background-color 180ms var(--ease),border-color 180ms var(--ease)}
+    .journey-state[data-change="a"]{animation:journey-status-a 220ms var(--ease) both}
+    .journey-state[data-change="b"]{animation:journey-status-b 220ms var(--ease) both}
+    @keyframes journey-status-a{from{opacity:.86;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes journey-status-b{from{opacity:.86;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+  }
   .journey-scope{margin:8px 0 0;padding:11px 0 0;border-top:1px solid var(--dark-line);display:grid;gap:5px;font-size:13px;line-height:1.4;color:var(--on-dark)}
   .journey-scope dt,.journey-scope dd{display:inline;margin:0}
   .journey-scope dt{color:var(--white);font-weight:700;margin-right:5px}
-  @media(prefers-reduced-motion:reduce){.journey.is-seen .journey-record{display:none}}
   .trust{border-block:1px solid var(--line);background:var(--white);padding-block:clamp(22px,3.4vw,40px)}
-  .trust-head{margin-bottom:12px}
   .trust h2{font-size:clamp(21px,2.4vw,28px)}
   .trust-subhead{display:flex;flex-wrap:wrap;gap:3px 18px;align-items:baseline;justify-content:space-between;margin-bottom:9px}
-  .trust-subhead h3{font:700 14px/1.4 var(--body-font);letter-spacing:0}
+  @media(max-width:370px){.journey-example{grid-template-columns:minmax(0,1fr)}.journey-state{justify-self:start}}
   .trust-hint{font-size:13px;color:var(--muted)}
   .trust-rail{--visible-cards:2;container-type:inline-size;overflow-x:auto;overscroll-behavior-inline:contain;scroll-snap-type:inline proximity;scrollbar-width:thin;scrollbar-color:var(--muted) var(--cream);border-block:1px solid var(--line)}
   .trust-rail:focus-visible{outline-offset:2px}
@@ -337,21 +348,19 @@
         mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M6 18 18 6M8 6h10v10' stroke='%23000' stroke-width='1.65' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
       }
       .hero-book:active{background:var(--white)}
-      .variant .hero .hero-note{margin-top:12px;line-height:1.45}
+      .variant .hero .hero-trust{margin-top:12px;margin-bottom:5px}
+      .variant .hero .hero-note{margin-top:0;line-height:1.45}
       .hero-note span{margin-top:3px}
 
       .variant .journey{padding:20px 16px;border-radius:var(--phone-radius)}
       .journey h2{font-size:clamp(25px,6.8vw,33px);line-height:1.10}
       .journey-example{margin-top:16px;padding:9px 10px}
-      .journey-state:not(:empty){padding:2px 6px;border-radius:4px;border:1px solid var(--dark-line)}
-      .journey-rail{margin-top:12px}
-      .journey-item{column-gap:9px;padding-block:7px}
-      .journey-item h3{font-size:16px}
-      .journey-item p{font-size:14px;line-height:1.48}
+      .journey-item{--step-x:18px}
+      .journey-step{column-gap:7px;padding:7px 6px}
+      .journey-step-title{font-size:16px}
       .journey-scope{margin-top:12px;padding-top:12px;gap:6px;line-height:1.48}
 
       .variant .trust{padding-block:28px}
-      .trust-head{margin-bottom:14px}
       .trust-subhead{margin-bottom:10px;gap:3px 10px}
       .trust-rail{--visible-cards:2.48;scroll-padding-inline-start:0}
       .trust-rail:focus-visible{scroll-snap-type:none}
@@ -419,6 +428,7 @@
           <p class="hero-lede">Create a full patient journey from first enquiry to accepted treatment.</p>
           <a class="cta hero-film" href="/assets/altadent-discovery/altadent-overview-v6.mp4" data-transcript="U2ltOiBPdmVyIMKjNTAwLDAwMCBvZiBhY2NlcHRlZCB0cmVhdG1lbnQgcmV2ZW51ZSBpbiBvbmUgc2l0ZS4KCkNsaW5pYyB0ZWFtIG1lbWJlcjogRGlhcmllcyBlbXB0eSwgdGhyb3cgbW9uZXkgYXQgbWFya2V0aW5nIHRvIGZpbGwgdGhlIGRpYXJpZXMgdXAuIFVsdGltYXRlbHksIHdoYXQgd2UgcmVhbGlzZWQgd2FzIHRoYXQgd2FzIG5ldmVyIHRoZSBpc3N1ZS4gVGhlIGlzc3VlIHdhcyB0aGUgcGlwZWxpbmUuCgpTaW06IEhlcmUncyB0aGUgc3lzdGVtIGJlaGluZCBpdC4gTnVtYmVyIG9uZSwgd2UgY2FsbCBldmVyeSBwYXRpZW50IGVucXVpcnkgd2l0aGluIGZpdmUgdG8gdGVuIG1pbnV0ZXMgbWF4LiBObyBlbnF1aXJ5IGdvZXMgbGVmdCB1bmF0dGVuZGVkLiBXZSB3b3VsZCBnaXZlIHlvdSBvdXIgZnVsbCB0ZWFtIG9mIHJlbW90ZSBUQ09zLiBBbGwgb2YgdGhlIGVucXVpcmllcyB0aGF0IGNvbWUgaW4sIGNvbWUgaW4gb25lIHVuaWZpZWQgaW5ib3gsIHdoZXRoZXIgaXQgYmUgZW1haWwsIFdoYXRzQXBwLCBTTVMsIHRoZSB3aG9sZSBsb3QuIEV2ZXJ5IGVucXVpcnkgdGhhdCBjb21lcyBpbiBnZXRzIHNlbnQgYSB2aWRlbywgcGx1cyBudXJ0dXJpbmcgV2hhdHNBcHBzIGFuZCBlbWFpbHMuIFRoZSB0cmVhdG1lbnQgcGxhbiBpcyBub3Qgc2VudCBsaWtlIGEgUERGLCBidXQgYWN0dWFsbHkgc2VudCBpbiBhIHZpc3VhbCBhbmQgamFyZ29uLWZyZWUgd2F5LCB3aXRoIGZpbmFuY2luZyBleHBsYWluZWQsIHdpdGggY2xpbmljaWFuIHZpZGVvcywgdHJhY2tlZCB1bnRpbCBhY2NlcHRhbmNlLiBUcmVhdG1lbnQgcGxhbnMgYXJlIGZvbGxvd2VkIHVwIHRocm91Z2ggYWdlbnRpYyBBSSwgdGhyb3VnaCBXaGF0c0FwcCwgZW1haWwsIFNNU3MsIHRoZSB3aG9sZSBsb3QuIFRoZSBpZGVhIGlzIHRoYXQgeW91IG51cnR1cmUgdGhlbSBhbmQgZWR1Y2F0ZSB0aGVtLCBnZXQgb24gdG9wIG9mIHRoZSBvYmplY3Rpb25zIGluIG9yZGVyIHRvIG1ha2Ugc3VyZSB0aGF0IHRoZXkgZG9uJ3QgZ28gYmFjayB0byB0aGUgY29tcGV0aXRvcnMuCgpNYW10YSwgaW4gYW4gZXhhbXBsZSBkYXkgNDUgZm9sbG93LXVwIHZpZGVvOiBXZSBub3RpY2VkIHRoYXQgeW91IGhhdmVuJ3QgZ29uZSBhaGVhZCB3aXRoIHlvdXIgdHJlYXRtZW50IHBsYW4uIEkgd2FudGVkIHRvIHRha2UgdGhpcyBvcHBvcnR1bml0eSB0byB1bmRlcnN0YW5kIHRoZSByZWFzb25zIHdoeS4KClNpbTogV2UgY2FuIHRlbGwgeW91IGV4YWN0bHkgaG93IHlvdXIgR29vZ2xlIGFuZCBtYXJrZXRpbmcgc3BlbmQgaXMgd29ya2luZy4gQ2xpbmljaWFuIGFuYWx5dGljcywgYWNjZXB0YW5jZSByYXRlcywgdXRpbGlzYXRpb24gcmF0ZXMsIHdlIHRyYWNrIGV2ZXJ5dGhpbmcuCgpEciBBbWl0IEppbGthOiBUaGUgc2V0dXAgcHJvY2VzcyB3YXMgYSBsb3Qgc21vb3RoZXIgdGhhbiBJIHRob3VnaHQgaXQgd291bGQgYmUuIEkgd2FzIGV4cGVjdGluZyBpdCB0byBiZSBraW5kIG9mIGEgc2l4LW1vbnRoIHRvIGEgeWVhciB0cmFuc2l0aW9uLgoKTGF3cmVuY2UgRGFzaDogU3lzdGVtcyBsaWtlIEFsdGFEZW50LCBJIHdvdWxkIHNheSwgYXJlIGEgcGVyZmVjdCBzb2x1dGlvbi4KClNpbTogTm93LCB3aGF0IEknZCBsaWtlIHRvIGRvIGlzIG9mZmVyIHlvdSBhIG15c3RlcnkgY2FsbCBhbmQgYSBjb21wZXRpdG9yIHJlcG9ydCBhZ2FpbnN0IGZpdmUgb2YgeW91ciB0b3AgY29tcGV0aXRvcnMuIFdlIHRlbGwgeW91IGV4YWN0bHkgaG93IG11Y2ggdGhleSBzcGVuZCBvbiBhZHMsIGhvdyBtdWNoIHRoZXkncmUgc3BlbmRpbmcgb24gdGhlaXIgcGF0aWVudCBhY3F1aXNpdGlvbiwgYXMgd2VsbCBhcyBob3cgdGhleSdyZSBkb2luZyBvbiB0aGUgcGhvbmUgY2FsbHMuIEFuZCB0aGVuIHdlIGNhbiB3b3JrIHRvZ2V0aGVyIHRvIGJ1aWxkIHlvdSBhIGdyb3d0aCBwbGFuLiBXZSBtaWdodCBub3QgYmUgZm9yIHlvdSwgd2UgbWlnaHQgbm90IGJlIGZvciBzb21lb25lIHdobyBpc24ndCByZWFkeSBmb3IgdGhlIHN5c3RlbXMgeWV0LCBzbyBpdCdzIG5pY2UgdG8gZ2V0IG9uIHRoZSBjYWxsIGFuZCByZWFsbHkgdW5kZXJzdGFuZCBob3cgd2UgY2FuIHdvcmsgdG9nZXRoZXIuCgpFbmQgY2FyZDogQm9vayB5b3VyIGZyZWUgRGlzY292ZXJ5IENhbGwuIE9uIHRoZSBjYWxsOiBteXN0ZXJ5IGNhbGwsIGNvbXBldGl0b3IgcmVwb3J0IGFuZCB5b3VyIGdyb3d0aCBwbGFuLgo="><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M5 2.8v14.4L17 10 5 2.8Z"/></svg><strong>Watch what AltaDent does</strong><span class="film-time">1:54</span></a>
           <a class="hero-book" href="https://app.iclosed.io/e/altadent/altadent-discovery-call">Book your discovery call</a>
+          <p class="hero-trust"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-3 7-10V5l-7-3-7 3v7c0 7 7 10 7 10Z M9 12l2 2 4-4"/></svg>Trusted by leading private clinics</p>
           <p class="hero-note">30-minute video call with Sim Juneja<span>See what switching would mean for your team.</span></p>
         </div>
         <section class="journey" aria-labelledby="journey-title">
@@ -426,23 +436,22 @@
           <h2 id="journey-title">From enquiry to treatment decision</h2>
           <div class="journey-example">
             <span class="journey-example-name"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L18 8v12.5H7zM14 3.5V8h4M10 12h5m-5 4h5"/></svg>Example: implant enquiry</span>
-            <span class="journey-state" aria-hidden="true"></span>
+            <span class="journey-state" role="status" hidden></span>
           </div>
-          <div class="journey-rail">
-            <ol class="journey-list" role="list"><li class="journey-item" data-state="New enquiry"><div><h3>Capture the enquiry</h3><p>An implant enquiry lands in your team’s shared pipeline.</p></div></li>
-<li class="journey-item" data-state="Consultation booked"><div><h3>Follow up and track the booking</h3><p>Your team follows up on WhatsApp and tracks whether the patient books.</p></div></li>
-<li class="journey-item" data-state="Plan shared"><div><h3>Share the treatment plan</h3><p>Send the plan digitally and see what the patient decides.</p></div></li>
-</ol>
-            <span class="journey-record" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7L18 8v12.5H7zM14 3.5V8h4M10 12h5m-5 4h5"/></svg></span>
-          </div>
+          <p class="journey-hint" hidden>Select a step to see what changes.</p>
+          <ol class="journey-list" role="list">
+            <li class="journey-item" data-state="New enquiry"><div class="journey-step"><span class="journey-step-no" aria-hidden="true">01</span><span><strong class="journey-step-title" id="journey-step-1">Enquiry</strong><span class="journey-step-detail" id="journey-detail-1">A website enquiry lands in your team’s pipeline.</span></span></div></li>
+            <li class="journey-item" data-state="Follow-up sent"><div class="journey-step"><span class="journey-step-no" aria-hidden="true">02</span><span><strong class="journey-step-title" id="journey-step-2">WhatsApp reply</strong><span class="journey-step-detail" id="journey-detail-2">Your team replies and can see what’s been sent.</span></span></div></li>
+            <li class="journey-item" data-state="Consultation booked"><div class="journey-step"><span class="journey-step-no" aria-hidden="true">03</span><span><strong class="journey-step-title" id="journey-step-3">Consultation</strong><span class="journey-step-detail" id="journey-detail-3">Track when the patient books a consultation.</span></span></div></li>
+            <li class="journey-item" data-state="Treatment accepted"><div class="journey-step"><span class="journey-step-no" aria-hidden="true">04</span><span><strong class="journey-step-title" id="journey-step-4">Treatment decision</strong><span class="journey-step-detail" id="journey-detail-4">Share the plan and record the patient’s decision.</span></span></div></li>
+          </ol>
           <dl class="journey-scope"><div><dt>We set up:</dt><dd>Lead management and follow-up workflows.</dd></div><div><dt>You keep:</dt><dd>Practice software, online booking and marketing.</dd></div></dl>
         </section>
       </div>
     </section>
-    <section class="trust" aria-labelledby="trust-title">
+    <section class="trust" aria-labelledby="integration-title">
       <div class="wrap">
-        <div class="trust-head"><h2 id="trust-title">Trusted by leading private clinics</h2></div>
-        <div class="trust-subhead"><h3 id="integration-title">Integrations and tools</h3><span class="trust-hint" aria-hidden="true">Scroll for more →</span></div>
+        <div class="trust-subhead"><h2 id="integration-title">Integrations and tools</h2><span class="trust-hint" aria-hidden="true">Scroll for more →</span></div>
         <div class="trust-rail" role="region" aria-labelledby="integration-title" tabindex="0">
           <ul class="trust-list" role="list"><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/dentally.svg" width="131" height="34" alt="" decoding="async" loading="lazy"><strong>Dentally</strong><small>Practice software</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/carestack.svg" width="200" height="24" alt="" decoding="async" loading="lazy"><strong>CareStack</strong><small>Practice software</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/sfd.svg" width="100" height="100" alt="" decoding="async" loading="lazy"><strong>Systems for Dentists</strong><small>Availability to confirm</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/tabeo.svg" width="63" height="18" alt="" decoding="async" loading="lazy"><strong>Tabeo</strong><small>Treatment plan finance</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/medenta.png" width="230" height="86" alt="" decoding="async" loading="lazy"><strong>Medenta</strong><small>Treatment plan finance</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/onhold.svg" width="140" height="57" alt="" decoding="async" loading="lazy"><strong>On Hold Comms</strong><small>Call reporting</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/stripe.svg" width="360" height="150" alt="" decoding="async" loading="lazy"><strong>Stripe</strong><small>Payments</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/whatsapp.svg" width="1487" height="346" alt="" decoding="async" loading="lazy"><strong>WhatsApp</strong><small>Patient messaging</small></li><li class="trust-integration"><img class="trust-logo" src="/assets/altadent-discovery/integrations/meta.png" width="428" height="86" alt="" decoding="async" loading="lazy"><strong>Meta Lead Ads</strong><small>Enquiry capture</small></li></ul>
         </div>
@@ -637,25 +646,35 @@
   <script>
     (()=> {
       const scene = document.querySelector('.journey');
-      const motion = matchMedia('(prefers-reduced-motion: reduce)');
-      if (!scene || !('IntersectionObserver' in window) || motion.matches) return;
+      if (!scene) return;
       const steps = [...scene.querySelectorAll('.journey-item')];
       const state = scene.querySelector('.journey-state');
-      const mark = (i) => {
-        if (motion.matches) return;
-        scene.style.setProperty('--stage', i);
-        steps.forEach((step, j) => step.classList.toggle('is-current', i === j));
+      const hint = scene.querySelector('.journey-hint');
+      let active = -1;
+      const controls = steps.map((step, i) => {
+        const row = step.querySelector('.journey-step');
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = row.className;
+        button.setAttribute('aria-labelledby', row.querySelector('.journey-step-title').id);
+        button.setAttribute('aria-describedby', row.querySelector('.journey-step-detail').id);
+        button.setAttribute('aria-pressed', 'false');
+        button.append(...row.childNodes);
+        row.replaceWith(button);
+        button.addEventListener('click', () => select(i));
+        return button;
+      });
+      function select(i) {
+        if (active === i) return;
+        const changed = active !== -1;
+        controls.forEach((control, n) => control.setAttribute('aria-pressed', String(n === i)));
+        active = i;
         state.textContent = steps[i].dataset.state;
-      };
-      const observer = new IntersectionObserver(entries => {
-        if (!entries.some(entry => entry.isIntersecting)) return;
-        scene.classList.add('is-seen');
-        observer.disconnect();
-        mark(0);
-        setTimeout(() => mark(1), 900);
-        setTimeout(() => mark(2), 1960);
-      }, {threshold: .48});
-      observer.observe(scene);
+        if (changed) state.dataset.change = state.dataset.change === 'a' ? 'b' : 'a';
+      }
+      select(0);
+      state.hidden = false;
+      hint.hidden = false;
     })();
   </script>
 </body>
