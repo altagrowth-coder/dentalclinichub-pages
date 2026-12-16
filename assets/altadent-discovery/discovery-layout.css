@@ -17,11 +17,14 @@
 .overview-tile::before{content:none}
 .overview-poster{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .hero .overview-play{
-  position:absolute;top:calc((100% - 46px) / 2);left:50%;transform:translate(-50%,-50%);
+  position:absolute;bottom:60px;left:16px;
   display:grid;place-items:center;width:58px;height:58px;border-radius:50%;
   background:var(--navy);color:var(--white);border:2px solid var(--white);
 }
-.variant .hero .overview-play svg{display:block;width:23px;height:23px;margin:0;opacity:1}
+.variant .hero .overview-play svg{
+  display:block;width:23px;height:23px;margin:0;padding:0;background:none;color:inherit;
+  grid-area:auto;align-self:center;justify-self:center;opacity:1;
+}
 .overview-meta{
   display:flex;align-items:center;justify-content:space-between;gap:10px;
   min-height:46px;padding:10px 14px;text-align:left;
@@ -41,6 +44,7 @@
   margin:15px 0 0;display:flex;align-items:center;gap:8px;
   color:var(--on-dark);font:700 13px/1.5 var(--body-font);
 }
+.variant .hero .hero-trust svg{width:17px;height:17px;flex:none}
 .hero :focus-visible{outline-color:var(--white)}
 .variant .call-preview{padding-block:clamp(47px,6.5vw,90px);background:var(--white)}
 .call-grid{display:grid;gap:26px;max-width:1120px}
@@ -74,7 +78,7 @@
   .overview-tile:hover .overview-play{background:var(--white);color:var(--navy)}
   .variant .hero .hero-book:hover{background:var(--cream)}
 }
-@media(min-width:800px){
+@media(min-width:700px){
   .variant .mast-row{height:72px}
   .hero .intro-grid{
     grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);

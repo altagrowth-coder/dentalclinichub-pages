@@ -8,7 +8,7 @@ const booking = "https://app.iclosed.io/e/altadent/altadent-discovery-call";
 const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url));
 
 for (const [slug, headline] of [
-  ["dental-crm-discovery", "One CRM for the full patient journey"],
+  ["dental-crm-discovery", "Create a full patient journey in one CRM"],
   ["treatment-conversion-discovery", "Turn more enquiries into treatment"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
@@ -78,8 +78,8 @@ for (const [slug, headline] of [
 
 test("the Dental CRM page leads with the full patient journey and explains what stays", () => {
   const html = read("/dental-crm-discovery/index.html").toString();
-  assert.match(html, /<h1 id="hero-title">One CRM for the full patient journey<\/h1>/);
-  assert.match(html, /class="hero-lede">Create a full patient journey from first enquiry to accepted treatment\./);
+  assert.match(html, /<h1 id="hero-title">Create a full patient journey in one CRM<\/h1>/);
+  assert.match(html, /class="hero-lede">Manage leads, follow up on WhatsApp and track treatment decisions\./);
   assert.match(html, /<h3>Manage leads in one place<\/h3>/);
   assert.match(html, /<h3>Follow up on WhatsApp<\/h3>/);
   assert.match(html, /<h3>See what converts<\/h3>/);
@@ -95,7 +95,7 @@ test("Both pages lead with a film and booking, then explain the discovery call b
     assert.equal(html.split("Trusted by leading private clinics").length - 1, 1);
   }
   const tco = read("/treatment-conversion-discovery/index.html").toString();
-  assert.match(tco, /Keep your marketing\. Our remote treatment coordinators call and WhatsApp your leads, book consultations/);
+  assert.match(tco, /Keep your marketing\. Our remote treatment coordinators follow up by phone and WhatsApp, then book consultations/);
   assert.match(tco, /<h3>Where a remote coordinator fits<\/h3>/);
 });
 
