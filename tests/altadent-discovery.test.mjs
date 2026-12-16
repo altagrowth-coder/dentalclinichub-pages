@@ -7,9 +7,9 @@ const base = "/assets/altadent-discovery/";
 const booking = "https://app.iclosed.io/e/altadent/altadent-discovery-call";
 const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url));
 
-for (const [slug, headline] of [
-  ["dental-crm-discovery", "Create a full patient journey in one CRM"],
-  ["treatment-conversion-discovery", "Turn more enquiries into treatment"],
+for (const [slug, headline, version, duration] of [
+  ["dental-crm-discovery", "Create a full patient journey in one CRM", "v14", "2:49"],
+  ["treatment-conversion-discovery", "Turn more enquiries into treatment", "v18", "3:01"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
     const html = read(`/${slug}/index.html`).toString();
@@ -22,9 +22,10 @@ for (const [slug, headline] of [
     assert.doesNotMatch(html, /zcal\.co|altadent-overview(?:-v6)?\.mp4/);
     const hero = html.match(/<a class="hero-film overview-tile" href="([^"]+)"[^>]*>[\s\S]*?<\/a>\s*<div class="intro-actions">\s*<a class="hero-book" href="([^"]+)">Book your discovery call/);
     assert.ok(hero, "the film leads, with direct booking next");
-    assert.equal(hero[1], `${base}altadent-overview-v14.mp4`);
+    assert.equal(hero[1], `${base}altadent-overview-${version}.mp4`);
     assert.equal(hero[2], booking);
-    assert.match(hero[0], /Watch what AltaDent does[\s\S]*2:49/);
+    assert.match(hero[0], /Watch what AltaDent does/);
+    assert.ok(hero[0].includes(`<span class="film-time">${duration}</span>`));
     const transcript = Buffer.from(hero[0].match(/data-transcript="([^"]+)"/)[1], "base64").toString();
     assert.match(transcript, /Treatment plans are followed up/);
     assert.match(transcript, /Mamta, in an example follow-up video/);
@@ -32,6 +33,12 @@ for (const [slug, headline] of [
     assert.match(transcript, /scaling processes and systems/);
     assert.match(transcript, /mystery call and a competitor report against five/);
     assert.doesNotMatch(transcript, /One clear picture/);
+    if (slug === "treatment-conversion-discovery") {
+      assert.match(transcript, /full team of remote trained treatment coordinators/);
+      assert.match(transcript, /Dr Raj Juneja, Face Teeth Smile/);
+      assert.match(transcript, /Dr Kaveet Patel, York House Dental Practice/);
+      assert.doesNotMatch(transcript, /We’d give you our full team of remote TCOs|On-screen quotes from Abbey House Dental/);
+    }
     const film = read(hero[1]);
     assert.equal(film.subarray(4, 8).toString(), "ftyp");
     assert.ok(film.length < 40_000_000, "keep the on-demand film within the web asset budget");
