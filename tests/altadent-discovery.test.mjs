@@ -8,7 +8,7 @@ const booking = "https://app.iclosed.io/e/altadent/altadent-discovery-call";
 const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url));
 
 for (const [slug, headline] of [
-  ["dental-crm-discovery", "One CRM for your dental practice"],
+  ["dental-crm-discovery", "One CRM for the full patient journey"],
   ["treatment-conversion-discovery", "Turn more enquiries into treatment"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
@@ -20,7 +20,7 @@ for (const [slug, headline] of [
     assert.ok(html.includes('name="robots" content="noindex, follow"'));
     assert.equal(html.split(`href="${booking}"`).length - 1, 3);
     assert.doesNotMatch(html, /zcal\.co|altadent-overview(?:-v6)?\.mp4/);
-    const hero = html.match(/<a class="cta hero-film" href="([^"]+)"[^>]*>[\s\S]*?<\/a>\s*<a class="hero-book" href="([^"]+)">Book your discovery call<\/a>/);
+    const hero = html.match(/<a class="hero-film overview-tile" href="([^"]+)"[^>]*>[\s\S]*?<\/a>\s*<div class="intro-actions">\s*<a class="hero-book" href="([^"]+)">Book your discovery call/);
     assert.ok(hero, "the film leads, with direct booking next");
     assert.equal(hero[1], `${base}altadent-overview-v14.mp4`);
     assert.equal(hero[2], booking);
@@ -43,8 +43,12 @@ for (const [slug, headline] of [
   test(`${slug} has distinct large watch and booking controls and a swipe cue on phones`, () => {
     const html = read(`/${slug}/index.html`).toString();
     assert.match(html, /@media \(max-width: 639px\)\s*\{\s*\.variant\s*\{\s*--gutter:clamp\(20px,6\.15vw,28px\)/);
-    assert.match(html, /\.variant \.hero \.hero-film\s*\{[^}]*min-height:66px/);
-    assert.match(html, /\.hero-book\s*\{[^}]*min-height:48px/);
+    assert.match(html, /class="overview-poster"[^>]+width="896" height="504"/);
+    assert.ok(read(`${base}overview-poster.webp`).length < 45_000);
+    const layout = read(`${base}discovery-layout.css`).toString();
+    assert.match(html, /rel="stylesheet" href="\/assets\/altadent-discovery\/discovery-layout\.css"/);
+    assert.match(layout, /grid-template-areas:"intro" "film" "actions"/);
+    assert.match(layout, /\.hero-book\s*\{[^}]*min-height:54px/);
     assert.match(html, /\.trust-rail\{--visible-cards:2\.48/);
     assert.match(html, /\.clip-foot a\{min-height:48px\}/);
   });
@@ -74,20 +78,25 @@ for (const [slug, headline] of [
 
 test("the Dental CRM page leads with the full patient journey and explains what stays", () => {
   const html = read("/dental-crm-discovery/index.html").toString();
-  assert.match(html, /<h1 id="hero-title">One CRM for your dental practice<\/h1>/);
+  assert.match(html, /<h1 id="hero-title">One CRM for the full patient journey<\/h1>/);
   assert.match(html, /class="hero-lede">Create a full patient journey from first enquiry to accepted treatment\./);
   assert.match(html, /<h3>Manage leads in one place<\/h3>/);
   assert.match(html, /<h3>Follow up on WhatsApp<\/h3>/);
   assert.match(html, /<h3>See what converts<\/h3>/);
   assert.match(html, /You keep:<\/dt><dd>Practice software, online booking and marketing\./);
-  assert.match(html, /<h3>What switching involves<\/h3>/);
+  assert.match(html, /<h3>What changes when you switch<\/h3>/);
   assert.doesNotMatch(read("/treatment-conversion-discovery/index.html").toString(), /Create a full patient journey from first enquiry/);
 });
 
-test("Dental CRM puts the trust cue below the two main actions and leaves the integrations rail below the journey", () => {
-  const html = read("/dental-crm-discovery/index.html").toString();
-  assert.match(html, /class="hero-book"[^>]*>Book your discovery call<\/a>\s*<p class="hero-trust">[^]*?Trusted by leading private clinics<\/p>[^]*?<section class="journey"[^]*?<section class="trust"[^]*?<h2 id="integration-title">Integrations and tools<\/h2>/);
-  assert.equal(html.split("Trusted by leading private clinics").length - 1, 1);
+test("Both pages lead with a film and booking, then explain the discovery call before the journey", () => {
+  for (const slug of ["dental-crm-discovery", "treatment-conversion-discovery"]) {
+    const html = read(`/${slug}/index.html`).toString();
+    assert.match(html, /class="hero-book"[^>]*>Book your discovery call[^]*?<\/a>\s*<p class="hero-trust">[^]*?Trusted by leading private clinics<\/p>[^]*?<section class="call-preview"[^]*?<h2 id="call-title">What we’ll cover on the call<\/h2>[^]*?<section class="journey"[^]*?<section class="trust"[^]*?<h2 id="integration-title">Integrations and tools<\/h2>/);
+    assert.equal(html.split("Trusted by leading private clinics").length - 1, 1);
+  }
+  const tco = read("/treatment-conversion-discovery/index.html").toString();
+  assert.match(tco, /Keep your marketing\. Our remote treatment coordinators call and WhatsApp your leads, book consultations/);
+  assert.match(tco, /<h3>Where a remote coordinator fits<\/h3>/);
 });
 
 test("Dental CRM ships four always-readable journey stages and animates only selection", () => {
@@ -103,5 +112,5 @@ test("Dental CRM ships four always-readable journey stages and animates only sel
   assert.match(script, /aria-pressed/);
   assert.doesNotMatch(script, /setTimeout|setInterval|IntersectionObserver/);
   assert.match(html, /@media\(prefers-reduced-motion:no-preference\)\{\s*\.journey-step/);
-  assert.doesNotMatch(read("/treatment-conversion-discovery/index.html").toString(), /class="hero-trust"|journey-step-detail/);
+  assert.doesNotMatch(read("/treatment-conversion-discovery/index.html").toString(), /journey-step-detail/);
 });
