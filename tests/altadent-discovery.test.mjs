@@ -9,7 +9,7 @@ const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url))
 
 for (const [slug, headline, version, duration] of [
   ["dental-crm-discovery", "Create a full patient journey in one CRM", "v14", "2:49"],
-  ["treatment-conversion-discovery", "Turn more enquiries into treatment", "v18", "3:01"],
+  ["treatment-conversion-discovery", "Turn more enquiries into treatment", "v19", "3:01"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
     const html = read(`/${slug}/index.html`).toString();
