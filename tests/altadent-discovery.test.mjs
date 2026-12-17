@@ -9,7 +9,7 @@ const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url))
 
 for (const [slug, headline, version, duration] of [
   ["dental-crm-discovery", "Create a full patient journey in one CRM", "v14", "2:49"],
-  ["treatment-conversion-discovery", "Turn more enquiries into treatment", "v19", "3:01"],
+  ["treatment-conversion-discovery", "Turn more enquiries into treatment", "v21", "2:57"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
     const html = read(`/${slug}/index.html`).toString();
@@ -29,11 +29,15 @@ for (const [slug, headline, version, duration] of [
     const transcript = Buffer.from(hero[0].match(/data-transcript="([^"]+)"/)[1], "base64").toString();
     assert.match(transcript, /Treatment plans are followed up/);
     assert.match(transcript, /Mamta, in an example follow-up video/);
-    assert.match(transcript, /We built AltaDent inside working dental clinics/);
+    assert.match(transcript, /minutes max\. No enquiry goes left unattended\./);
     assert.match(transcript, /scaling processes and systems/);
     assert.match(transcript, /mystery call and a competitor report against five/);
     assert.doesNotMatch(transcript, /One clear picture/);
+    if (slug === "dental-crm-discovery") {
+      assert.match(transcript, /We built AltaDent inside working dental clinics/);
+    }
     if (slug === "treatment-conversion-discovery") {
+      assert.doesNotMatch(transcript, /We built AltaDent inside working dental clinics/);
       assert.match(transcript, /full team of remote trained treatment coordinators/);
       assert.match(transcript, /Dr Raj Juneja, Face Teeth Smile/);
       assert.match(transcript, /Dr Kaveet Patel, York House Dental Practice/);
