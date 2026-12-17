@@ -8,8 +8,8 @@ const booking = "https://app.iclosed.io/e/altadent/altadent-discovery-call";
 const read = pathname => readFileSync(new URL(`..${pathname}`, import.meta.url));
 
 for (const [slug, headline, version, duration] of [
-  ["dental-crm-discovery", "Create a full patient journey in one CRM", "v22", "2:47"],
-  ["treatment-conversion-discovery", "Turn more enquiries into treatment", "v21", "2:57"],
+  ["dental-crm-discovery", "Create a full patient journey in one CRM", "v26", "3:03"],
+  ["treatment-conversion-discovery", "Turn more enquiries into treatment", "v25", "3:14"],
 ]) {
   test(`${slug} has the correct clinic-facing metadata and calendar`, () => {
     const html = read(`/${slug}/index.html`).toString();
@@ -149,3 +149,15 @@ test("Dental CRM moves from product to proof, call, switching FAQ and final book
   assert.match(faq, /discuss optional cover/);
   assert.doesNotMatch(html, /altadent-overview-v14|\bevening report\b|\bnightly report\b|dentally|carestack|lovable/i);
 });
+
+for (const slug of ["dental-crm-discovery", "treatment-conversion-discovery", "dental-groups-discovery"]) {
+  test(`${slug} transcribes both one-system clips in order before the mystery call offer`, () => {
+    const html = read(`/${slug}/index.html`).toString();
+    const transcript = Buffer.from(html.match(/data-transcript="([^"]+)"/)[1], "base64").toString();
+    const mamta = transcript.indexOf("scaling processes and systems.\n\n");
+    const sim = "scaling processes and systems.\n\nSim: And the idea is to build you a CRM that connects your marketing, your phone systems, your clinicians, and your staff all in one, built bespoke to you.";
+    const amit = "Dr Amit Jilka: It connects with everything: your phone system, your dental system, your card machines. Everything is fed into kind of one system.";
+    assert.ok(mamta >= 0);
+    assert.ok(transcript.slice(mamta).startsWith(`${sim}\n\n${amit}\n\nSim: Now, what I’d like to do is offer you a mystery call`));
+  });
+}

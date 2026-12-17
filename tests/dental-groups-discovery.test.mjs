@@ -20,13 +20,13 @@ test("dental groups has its own clinic-facing route and multi-site proposition",
   assert.doesNotMatch(markup, /\/integrations\/|Dentally|CareStack|Tabeo|On Hold Comms|Viktor|Lovable|Vimeo|£|\d+%/i);
 });
 
-test("groups shares the approved v21 asset and transcript without loading video before a tap", () => {
+test("groups shares the approved v25 asset and transcript without loading video before a tap", () => {
   const film = (page) => page.match(/class="hero-film overview-tile" href="([^"]+)" data-transcript="([^"]+)"/).slice(1);
   const page = html();
   const [asset, transcript] = film(page);
-  assert.equal(asset, "/assets/altadent-discovery/altadent-overview-v21.mp4");
+  assert.equal(asset, "/assets/altadent-discovery/altadent-overview-v25.mp4");
   assert.deepEqual([asset, transcript], film(read("treatment-conversion-discovery")));
-  assert.match(page, /class="film-time">2:57</);
+  assert.match(page, /class="film-time">3:14</);
   assert.match(page, /<video\b[^>]*preload="none"/);
   assert.doesNotMatch(page, /<video\b[^>]*\bsrc=|<source\b[^>]+\.mp4/);
   const booking = [...page.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>Book your discovery call/g)].map((m) => m[1]);
