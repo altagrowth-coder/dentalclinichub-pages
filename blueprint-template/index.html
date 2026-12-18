@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>__PRACTICE__ | Proposal builder</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://altadent.dentalclinichub.com/__SLUG__"><meta property="og:url" content="https://altadent.dentalclinichub.com/__SLUG__">
+<meta property="og:title" content="__PRACTICE__ proposal builder">
+<meta property="og:description" content="Help AltaDent shape the patient journey and proposal for __PRACTICE__.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blueprint/engine.css">
+</head>
+<body>
+<script>
+/* Proposal builder for __PRACTICE__. Edit only this object; the engine (/assets/blueprint/engine.js) does the rest.
+   Question types: text | email | tel | long | one | many | confirm. Options: req, hint, ph, grid, max, follow:{when,id,ph}.
+   "What's your name?" and the follow-up email question are added automatically. {std:"brand"} = standard brand and marketing section. */
+window.BLUEPRINT = {
+ slug: "__SLUG__",
+ practice: "__PRACTICE__",
+ preparedFor: "Prepared for __CONTACT__, __PRACTICE__",
+ title: "Let’s shape the next chapter for <em>__SHORT__.</em>",
+ intro: "Great to speak with you. Start by checking my recap of our call, then tell me how enquiries, calls and treatment plans run today. I’ll use your answers to shape your proposal, and we’ll walk through it together.",
+ video: "__VIDEO__",
+ key: "altadent-__SLUG__-v1",
+ draftKey: "__DRAFTKEY__",
+ sections: [
+  {title: "Goals and growth", about: "Check what I heard on our call, then tell me what success looks like.", q: [
+   {id:"Call recap",t:"confirm",q:"Here's what I took from our call, {name}. Did I get it right?",hint:"Tap Edit on anything you'd put differently.",
+    items:["RECAP POINT 1","RECAP POINT 2","RECAP POINT 3"],
+    miss:{id:"Anything we missed",ph:"What did I miss? (optional)"}},
+   {id:"Top goals",t:"many",max:3,grid:1,q:"What would make this worth doing? Pick up to three.",o:["Book more enquiries into consultations","A faster first call on every lead","More plans accepted","Evening and weekend cover","Clear numbers by source","Less admin for the team"]},
+   {id:"Funnel baseline",t:"long",q:"Can you share one month's numbers from enquiry to treatment start?",hint:"Same date range for each number. Estimates are fine.",ph:"Enquiries, reached, consultations booked, attended, plans accepted, treatment started"}
+  ]},
+  {title: "Enquiries and calls", about: "How a new enquiry is handled today, from first contact to a booked consultation.", q: [
+   {id:"Lead flow today",t:"long",q:"Talk me through what happens when a new enquiry comes in.",ph:"Who picks it up, how fast, how many call attempts, texts or WhatsApp, evenings and weekends"},
+   {id:"Where leads slip",t:"long",q:"Where do enquiries slip away today?",hint:"One real example is enough. Please leave out names and patient details.",ph:"What happened, and what should have happened instead?"}
+  ]},
+  {title: "Consultation to treatment", about: "What happens after the consultation, and how plans are followed up.", q: [
+   {id:"After the consult",t:"long",q:"What happens after a consultation?",ph:"Who sends the plan and how, follow-up, when it stops, what patients ask before going ahead"},
+   {id:"Plan page",t:"many",grid:1,q:"What should a patient's treatment plan page include?",o:["Clinician video","3D treatment animation","Clear price breakdown","Finance application","Digital consent","Before and afters"]}
+  ]},
+  {std: "brand"},
+  {title: "Next steps", about: "Timing and who's involved, so the proposal lands at the right moment.", q: [
+   {id:"Go-live",t:"long",q:"When would you like the new system live?",ph:"Target date, what must be ready first"},
+   {id:"Decision makers",t:"long",q:"Who else should be part of the decision?",ph:"Partner, practice manager, TCO, who signs off"},
+   {id:"Anything else",t:"long",q:"What haven't I asked that could change what we build?",hint:"Please leave out patient details, logins and access keys.",ph:"A non-negotiable or a question for our next call"}
+  ]}
+ ]
+};
+</script>
+<script src="/assets/blueprint/engine.js"></script>
+</body>
+</html>
