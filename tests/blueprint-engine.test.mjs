@@ -108,3 +108,23 @@ test('time estimate and resume point are sensible', () => {
   bp.state = {'Filled in by': 'A'};
   assert.ok(bp.resumeAt() >= 2);
 });
+
+test('blueprint-template: lean 9-question sales format without onboarding bloat', () => {
+  const {bp, html} = load('blueprint-template');
+  const {Q, SECTIONS} = bp;
+  assert.doesNotMatch(html, /Viktor|Lovable|\u2013|\u2014/);
+  assert.doesNotMatch(html, /std:\s*["']brand["']/);
+  assert.equal(SECTIONS.length, 3);
+  const customQs = SECTIONS.flatMap(s => s.q);
+  assert.equal(customQs.length, 9, '9 sales questions in template');
+  assert.ok(customQs.every(x => x.t !== 'long'), 'no essay boxes in sales template');
+  const ids = Q.filter(x => x.id).map(x => x.id);
+  assert.equal(new Set(ids).size, ids.length, 'question ids are unique');
+  assert.equal(JSON.stringify(Q.filter(x => x.req).map(x => x.id).sort()), '["Email","Filled in by"]');
+  const m = bp.mins(Q.filter(x => x.id));
+  assert.ok(m >= 2 && m <= 5, `expected lean ~3 min estimate, got ${m}`);
+  bp.state = {'Filled in by': 'QA Person', 'Email': 'qa@example.invalid'};
+  const p = bp.payload();
+  assert.equal(p.source, 'bespoke-blueprint');
+  assert.equal(Object.values(p.sections).flatMap(s => Object.values(s)).length, ids.length);
+});
