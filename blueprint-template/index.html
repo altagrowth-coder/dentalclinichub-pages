@@ -24,7 +24,7 @@ window.BLUEPRINT = {
  practice: "__PRACTICE__",
  preparedFor: "Prepared for __CONTACT__, __PRACTICE__",
  title: "Three-minute prep for <em>__SHORT__.</em>",
- intro: "Great speaking with you. Confirm my recap of our call, then tap through eight quick questions (about three minutes). I'll use your answers to bring exact numbers and options to our proposal walkthrough.",
+ intro: "Great speaking with you. Confirm my recap of our call, then tap through a few quick questions (about three minutes). I'll use your answers to bring exact numbers and options to our proposal walkthrough.",
  video: "__VIDEO__",
  key: "altadent-__SLUG__-v1",
  draftKey: "__DRAFTKEY__",
@@ -36,9 +36,13 @@ window.BLUEPRINT = {
    {id:"Top goals",t:"many",max:2,grid:1,q:"What are your top two priorities right now? Pick up to two.",o:["Book more enquiries into consultations","Faster response to every new lead","More treatment plans accepted","Evening and weekend calling cover","Clear ROI by marketing source","Less admin for the front desk"]},
    {id:"Treatments to grow",t:"many",max:3,grid:1,q:"Which high-value treatments do you want more of? Pick up to three.",hint:"Helps us model the return in real cases, not vague percentages.",o:["Invisalign / aligners","Dental implants","Composite bonding","Porcelain veneers","Facial aesthetics","Private general / hygiene"]}
   ]},
+  {title: "In your own words", about: "Two short boxes. Rough notes are perfect, and these answers shape the proposal more than anything else.", q: [
+   {id:"Goals in your words",t:"long",q:"Tell me more about what you want to achieve, in your own words.",hint:"What's behind those priorities, and what would you like to be different for the practice and the team?",ph:"e.g. Fill the new associate's diary with private work, stop chasing plans by hand"},
+   {id:"12-month win",t:"long",q:"Picture 12 months from now and this was a no-brainer decision. What has changed?",hint:"Put a number on it if you can. It's how we'll measure success together.",ph:"e.g. 8 more Invisalign starts a month, every enquiry called within 5 minutes"}
+  ]},
   {title: "Scope and setup", about: "Three quick questions that set the right plan and price for your practice.", q: [
    {id:"Practice size and enquiries",t:"one",grid:1,q:"Roughly how many new patient enquiries do you get each month?",hint:"Across all channels. An estimate is fine.",o:["Under 50 (single site)","50 to 150 (single site)","150 to 300 (single site)","300+ (single site)","Multi-site group"],follow:{when:4,id:"Site count and monthly enquiries",ph:"How many sites, and roughly how many enquiries a month in total?"}},
-   {id:"Calling cover",t:"one",grid:1,q:"How do you want new enquiries called?",o:["Our own team handles all calls (software only)","AltaDent covers evenings and weekends","AltaDent covers full calling","Show me both options on our call"]},
+   {id:"Calling cover",t:"one",grid:1,q:"Would you like our calling add-on, or will your team make the calls?",hint:"The software works fully on its own. With the calling add-on, our trained treatment coordinators call your new and engaged enquiries for you (8am to 8pm Monday to Friday, 10am to 4pm Saturday), answer questions, take deposits and book consultations into your diary. Every call is recorded and logged in your CRM.",o:["Software only: our team makes the calls","Calling add-on: your coordinators call our enquiries","Not sure yet: show me both, with prices, on our call"]},
    {id:"Current systems",t:"text",q:"Which practice management system and CRM do you use today?",ph:"e.g. Dentally and Boxly, or SOE only",hint:"So we build around your setup from day one."}
   ]},
   {title: "Timing and decision", about: "So our proposal walkthrough lands at the right time with the right people in the room.", q: [

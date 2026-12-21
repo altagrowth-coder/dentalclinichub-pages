@@ -110,20 +110,23 @@ test('time estimate and resume point are sensible', () => {
   assert.ok(bp.resumeAt() >= 2);
 });
 
-test('blueprint-template: lean 9-question sales format without onboarding bloat', () => {
+test('blueprint-template: lean 11-question sales format with two own-words boxes', () => {
   const {bp, html} = load('blueprint-template');
   const {Q, SECTIONS} = bp;
   assert.doesNotMatch(html, /Viktor|Lovable|\u2013|\u2014/);
   assert.doesNotMatch(html, /std:\s*["']brand["']/);
-  assert.equal(SECTIONS.length, 3);
+  assert.equal(SECTIONS.length, 4);
   const customQs = SECTIONS.flatMap(s => s.q);
-  assert.equal(customQs.length, 9, '9 sales questions in template');
-  assert.ok(customQs.every(x => x.t !== 'long'), 'no essay boxes in sales template');
+  assert.equal(customQs.length, 11, '11 sales questions in template');
+  assert.equal(JSON.stringify(customQs.filter(x => x.t === 'long').map(x => x.id)), '["Goals in your words","12-month win"]', 'only the two own-words boxes are long');
+  const calling = customQs.find(x => x.id === 'Calling cover');
+  assert.match(calling.hint, /works fully on its own/);
+  assert.match(calling.hint, /recorded/);
   const ids = Q.filter(x => x.id).map(x => x.id);
   assert.equal(new Set(ids).size, ids.length, 'question ids are unique');
   assert.equal(JSON.stringify(Q.filter(x => x.req).map(x => x.id).sort()), '["Email","Filled in by"]');
   const m = bp.mins(Q.filter(x => x.id));
-  assert.ok(m >= 2 && m <= 5, `expected lean ~3 min estimate, got ${m}`);
+  assert.ok(m >= 2 && m <= 6, `expected lean ~4 min estimate, got ${m}`);
   bp.state = {'Filled in by': 'QA Person', 'Email': 'qa@example.invalid'};
   const p = bp.payload();
   assert.equal(p.source, 'bespoke-blueprint');
