@@ -8,7 +8,7 @@ const engine = readFileSync(new URL('assets/blueprint/engine.js', root), 'utf8')
 const pages = readdirSync(root).filter(d => d.endsWith('-blueprint') && existsSync(new URL(`${d}/index.html`, root)))
   .filter(d => readFileSync(new URL(`${d}/index.html`, root), 'utf8').includes('/assets/blueprint/engine.js'));
 
-function load(page, {stored = null, fetchImpl, search = ''} = {}) {
+function load(page, {stored = null, fetchImpl, search = '', shared} = {}) {
   const html = readFileSync(new URL(`${page}/index.html`, root), 'utf8');
   const config = html.match(/<script>([\s\S]*?)<\/script>/)[1];
   const store = {};
@@ -20,6 +20,7 @@ function load(page, {stored = null, fetchImpl, search = ''} = {}) {
     document: {getElementById: () => null},
   });
   runInContext(config.replace('window.BLUEPRINT', 'window.BLUEPRINT'), ctx);
+  if (shared !== undefined) ctx.window.BLUEPRINT.shared = shared;
   runInContext('window.BLUEPRINT.noStart = true', ctx);
   runInContext(engine.replace(/window\./g, 'window.'), ctx);
   return {bp: ctx.window.__blueprint, html, store};
@@ -77,7 +78,7 @@ test('cloud sync: pull merges remote answers but keeps unsaved local edits, then
     if (body.path === 'blueprints:getDraft') return {json: async () => ({status: 'success', value: {state: JSON.stringify(remote), updatedAt: 1}})};
     return {json: async () => ({status: 'success', value: {updatedAt: 2}})};
   };
-  const {bp} = load(page, {stored: JSON.stringify({'Top goals': ['Mine'], 'Local only': 'x', _at: 5}), fetchImpl});
+  const {bp} = load(page, {stored: JSON.stringify({'Top goals': ['Mine'], 'Local only': 'x', _at: 5}), fetchImpl, shared: true});
   bp.dirty.add('Top goals');
   await bp.pull();
   assert.equal(bp.state['Filled in by'], 'Colleague');
@@ -127,4 +128,24 @@ test('blueprint-template: lean 9-question sales format without onboarding bloat'
   const p = bp.payload();
   assert.equal(p.source, 'bespoke-blueprint');
   assert.equal(Object.values(p.sections).flatMap(s => Object.values(s)).length, ids.length);
+});
+
+
+test('Alto: optional file sharing and a device-specific draft', async () => {
+  const calls = [];
+  const {bp} = load('alto-dental-blueprint', {stored: JSON.stringify({_draft: 'alto-device-test-456'}), fetchImpl: async (_url, opts) => {
+    calls.push(JSON.parse(opts.body));
+    return {json: async () => ({status: 'success', value: null})};
+  }});
+  assert.equal(bp.C.shared, false);
+  assert.equal(bp.SECTIONS.flatMap(s => s.q).length, 9);
+  assert.match(bp.C.intro, /mailto:sim@altadentgrowth.com/);
+  const extras = bp.Q.find(q => q.id === 'Anything else');
+  assert.ok(!extras.req);
+  assert.match(extras.hint, /mailto:sim@altadentgrowth.com/);
+  bp.state['Anything else'] = 'https://example.invalid/sample';
+  assert.equal(bp.payload().answers['Anything else'], 'https://example.invalid/sample');
+  await bp.pull();
+  assert.equal(calls[0].args.key, 'alto-device-test-456');
+  assert.notEqual(calls[0].args.key, bp.C.draftKey);
 });
