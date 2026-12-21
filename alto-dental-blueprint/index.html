@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Alto Dental | Proposal builder</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://altadent.dentalclinichub.com/alto-dental-blueprint"><meta property="og:url" content="https://altadent.dentalclinichub.com/alto-dental-blueprint">
+<meta property="og:title" content="Alto Dental proposal builder">
+<meta property="og:description" content="Three-minute prep for the Alto Dental proposal walkthrough with AltaDent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blueprint/engine.css">
+</head>
+<body>
+<script>
+/* Lean sales proposal builder for Alto Dental. Edit only this object; /assets/blueprint/engine.js does the rest.
+   Keep sales blueprints to 9 sharp questions (~3 mins, zero essays): brand, marketing, permissions and
+   migration details belong in post-signature onboarding, not before the quote.
+   Question types: text | email | tel | long | one | many | confirm. Options: req, hint, ph, grid, max, follow:{when,id,ph}.
+   "What's your name?" and the follow-up email question are added automatically. */
+window.BLUEPRINT = {
+ slug: "alto-dental-blueprint",
+ practice: "Alto Dental",
+ preparedFor: "Prepared for Simon, Alto Dental",
+ title: "Three-minute prep for <em>Alto Dental.</em>",
+ intro: "Good to speak on Friday. Check the recap and tell me what you want to get in place for launch. I'll use your answers to scope the treatment plan setup and the enquiry CRM. <a href='mailto:sim@altadentgrowth.com?subject=Alto%20Dental%20proposal%20materials'>Email me any files you want to share</a>. Please leave out patient details and logins.",
+ video: "",
+ key: "altadent-alto-dental-blueprint-v1",
+ shared: false,
+ draftKey: "bp_E1FUH7sJwSRb-n6j37it",
+ sections: [
+  {title: "Your goals and ROI", about: "Confirm what I heard on our call, then tell me where the biggest upside sits.", q: [
+   {id:"Call recap",t:"confirm",q:"Here's what I took from our call, {name}. Did I get it right?",hint:"Tap Edit on anything you'd put differently.",
+    items:["Start with Dentally treatment plans that patients can open on their phone, with treatment videos and a way to accept.","Scope an enquiry CRM for launch so Alto Dental can send information and videos early in the patient journey.","Use AI follow-up to help cold and warm enquiries take the next step towards booking. Confirm how that fits with your current marketing setup."],
+    miss:{id:"Recap note",ph:"Anything I missed from our call? (optional)"}},
+   {id:"Top goals",t:"many",max:2,grid:1,q:"What are your top two priorities right now? Pick up to two.",o:["Send treatment plans with videos and track patient decisions","Capture enquiries for the launch waiting list","Send information and videos to new enquiries","Follow up with cold and warm leads using AI","Book more enquiries into consultations","Less admin for the front desk"]},
+   {id:"Treatments to grow",t:"many",max:3,grid:1,q:"Which high-value treatments do you want more of? Pick up to three.",hint:"Helps us model the return in real cases, not vague percentages.",o:["Invisalign / aligners","Dental implants","Composite bonding","Porcelain veneers","Facial aesthetics","Private general / hygiene"]}
+  ]},
+  {title: "Scope and setup", about: "Three quick questions that set the right plan and price for your practice.", q: [
+   {id:"Practice size and enquiries",t:"one",grid:1,q:"How many new patient enquiries do you expect each month once you open?",hint:"Across all channels. An estimate is fine.",o:["Under 50 (single site)","50 to 150 (single site)","150 to 300 (single site)","300+ (single site)","Multi-site group"],follow:{when:4,id:"Site count and monthly enquiries",ph:"How many sites, and roughly how many enquiries a month in total?"}},
+   {id:"Calling cover",t:"one",grid:1,q:"How do you want new enquiries called?",o:["Our own team handles all calls (software only)","AltaDent covers evenings and weekends","AltaDent covers full calling","Show me both options on our call"]},
+   {id:"Current systems",t:"text",q:"Is Dentally the plan, and what handles your enquiries today?",ph:"e.g. Dentally and Dentology for enquiries",hint:"So we build around your setup from day one."}
+  ]},
+  {title: "Timing and decision", about: "So our proposal walkthrough lands at the right time with the right people in the room.", q: [
+   {id:"Go-live and decision makers",t:"text",q:"When would you like to go live, and who else should be on our proposal call?",ph:"e.g. Next month, with my co-owner Sarah",hint:"Best results happen when every decision maker walks through the numbers together."},
+   {id:"Potential blockers",t:"many",grid:1,q:"Is anything likely to hold up starting in that timeframe?",hint:"Flagging this now lets us plan around it on our call.",o:["Nothing, ready to move quickly","Partner or co-owner sign-off","Existing CRM contract or notice period","Switching practice management system","Team capacity or hiring","Budget or timing"]},
+   {id:"Anything else",t:"text",q:"Anything else you want me to see before we walk through the proposal?",hint:"Paste a share link for a blank plan, example follow-up or video. To send a file, <a href='mailto:sim@altadentgrowth.com?subject=Alto%20Dental%20proposal%20materials'>attach it to an email to Sim</a>. Please leave out patient details and logins.",ph:"A link or note (optional)"}
+  ]}
+ ]
+};
+</script>
+<script src="/assets/blueprint/engine.js"></script>
+</body>
+</html>
