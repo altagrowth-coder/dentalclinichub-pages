@@ -54,18 +54,19 @@ th small{display:block;font-weight:500;color:var(--ink2);font-size:13px}
 <section class="card"><h2>Same enquiries, more patients treated</h2><table><thead><tr><th>Each month</th><th>Today</th><th class="w">With AltaDent</th></tr></thead><tbody id="fun"></tbody></table></section>
 <section class="card"><h2>What you pay each month</h2><table><tbody id="fees"></tbody></table><p class="note" id="be"></p></section>
 </div>
+<section class="card"><h2>Your full marketing return, ad spend included</h2><table><thead><tr><th>Each month</th><th>Today</th><th class="w">With AltaDent</th></tr></thead><tbody id="mk"></tbody></table><p class="note" id="cpe"></p></section>
 <section class="card"><h2>The return at each stage of improvement</h2><table class="pt"><thead><tr><th>Improvement reached</th><th>Extra treatments</th><th>Extra value</th><th>Our fees</th><th class="w">Back per £1</th></tr></thead><tbody id="part"></tbody></table>
 <p class="note">Illustration, not a guarantee. Patients are rounded to whole people at each step. Value means treatment accepted, before clinical and lab costs, so it is not profit. Acceptance is measured from booked consultations, so it includes patients who do not attend.</p></section>
 </div></div></main>
 <script>
 // key:[label, default, min, max, step, unit, group]
 const F={
- leads:['Enquiries',200,0,2000,5,'','top'],val:['Average treatment value',2500,0,10000,50,'£','top'],
+ ads:['Monthly ad spend',10000,0,100000,1000,'£','top'],leads:['Enquiries',200,0,2000,5,'','top'],val:['Average treatment value',2500,0,10000,50,'£','top'],
  b0:['Today',20,0,100,1,'%','b'],b1:['With AltaDent',30,0,100,1,'%','b'],
  a0:['Today',25,0,100,1,'%','a'],a1:['With AltaDent',40,0,100,1,'%','a'],
  fee:['Monthly retainer',1200,0,1e6,50,'£','adv'],att:['Per attended consultation',15,0,1e4,1,'£','adv'],acc:['Per accepted treatment',50,0,1e4,1,'£','adv'],
  s0:['Attendance today',45,0,100,1,'%','adv'],s1:['Attendance with AltaDent',65,0,100,1,'%','adv'],
- share:['Share of patients our fees apply to',100,0,100,5,'%','adv'],ads:['Monthly ad spend',0,0,1e7,500,'£','adv'],oth:['Any other monthly cost',0,0,1e6,50,'£','adv']};
+ share:['Share of patients our fees apply to',100,0,100,5,'%','adv'],oth:['Any other monthly cost',0,0,1e6,50,'£','adv']};
 const $=i=>document.getElementById(i),q=new URLSearchParams(location.hash.slice(1)),name=(q.get('n')||'').slice(0,60),S={};
 for(const k in F){const v=q.has(k)&&q.get(k)!==''?Number(q.get(k)):NaN;S[k]=Number.isFinite(v)?Math.min(F[k][3]<=100?100:1e7,Math.max(0,v)):F[k][1]}
 if(name){$('title').textContent=name+' ROI calculator';document.title=name+' ROI calculator | AltaDent Growth'}
@@ -83,7 +84,10 @@ function draw(){const r=model(1),{t,w}=r,row=(l,a,b,c='')=>`<tr class="${c}"><th
  $('ex').textContent=i(r.ex);$('ex_s').textContent=`${i(t.acc)} today, ${i(w.acc)} with AltaDent`;
  $('net').textContent=m(r.net);$('net_s').textContent=`every month, at ${m(S.val)} a treatment`;
  $('fun').innerHTML=row('Enquiries',i(S.leads),i(S.leads))+row('Consultations booked',i(t.booked),i(w.booked))+row('Consultations attended',i(t.seen),i(w.seen))+row('Treatments accepted',i(t.acc),i(w.acc))+row('Treatment value',m(t.acc*S.val),m(w.acc*S.val),'sum')
-  +(S.ads>0&&t.acc&&w.acc?row('Ads plus our fees, per treatment',m(S.ads/t.acc),m((S.ads+r.cost)/w.acc)):'');
+  ;
+ const A=S.ads,B=A+r.cost,per=(a,n)=>n>0?m(a/n):'n/a';
+ $('mk').innerHTML=row('Ad spend',m(A),m(A))+row('AltaDent fees','£0',m(r.cost))+row('Total marketing cost',m(A),m(B),'sum')+row('Treatment value',m(t.acc*S.val),m(w.acc*S.val))+row('Value left after ads and fees',m(t.acc*S.val-A),m(w.acc*S.val-B))+row('Cost per accepted treatment',per(A,t.acc),per(B,w.acc))+row('Value back per £1 of marketing',x(A>0?t.acc*S.val/A:null),x(B>0?w.acc*S.val/B:null));
+ $('cpe').textContent=A>0&&S.leads>0?`${m(A)} across ${i(S.leads)} enquiries is ${m(A/S.leads)} per enquiry, the same in both columns.`:'';
  $('fees').innerHTML=one('Retainer','Fixed each month',m(S.fee))+one('Attended consultations',`${i(r.bs)} at ${m(S.att)}`,m(r.bs*S.att))+one('Accepted treatments',`${i(r.ba)} at ${m(S.acc)}`,m(r.ba*S.acc))+(S.oth?one('Other','Fixed each month',m(S.oth)):'')+`<tr class="sum"><th>Total</th><td>${m(r.cost)}</td></tr>`;
  const be=S.val>0?Math.ceil(r.cost/S.val):0;$('be').textContent=be?`${i(be)} extra treatment${be===1?' covers':'s cover'} the full month's fees.`:'';
  $('part').innerHTML=[.25,.5,1].map(p=>{const k=model(p);return`<tr><th>${p===1?'All of it':p===.5?'Half':'A quarter'}</th><td>${i(k.ex)}</td><td>${m(k.gain)}</td><td>${m(k.cost)}</td><td class="w">${x(k.roi)}</td></tr>`}).join('');
