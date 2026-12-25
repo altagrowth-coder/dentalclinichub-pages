@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Newbold Dental | Proposal builder</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://altadent.dentalclinichub.com/newbold-blueprint"><meta property="og:url" content="https://altadent.dentalclinichub.com/newbold-blueprint">
+<meta property="og:title" content="Newbold Dental proposal builder">
+<meta property="og:description" content="Five minutes to shape your Newbold Dental proposal with AltaDent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blueprint/engine.css">
+</head>
+<body>
+<script>
+/* Lean sales proposal builder for Newbold Dental. Edit only this object; /assets/blueprint/engine.js does the rest.
+   Keep sales blueprints to 9 sharp questions (~3 mins, zero essays): brand, marketing, permissions and
+   migration details belong in post-signature onboarding, not before the quote.
+   Question types: text | email | tel | long | one | many | confirm. Options: req, hint, ph, grid, max, follow:{when,id,ph}.
+   "What's your name?" and the follow-up email question are added automatically. */
+window.BLUEPRINT = {
+ slug: "newbold-blueprint",
+ practice: "Newbold Dental",
+ preparedFor: "Prepared for Dr Urvi and Anil Bhawsar, Newbold Dental",
+ title: "Let's shape your proposal for <em>Newbold.</em>",
+ intro: "Great speaking with you both. Check my recap of our call, then answer a few quick questions (about five minutes). On the last screen you can pick a time for us to go through your scope and price.",
+ video: "",
+ book: "https://zcal.co/simjuneja/30min",
+ endNote: "Your answers are with me. Pick a time below that suits you both, and I'll bring your scope, price and timeline to the call.",
+ key: "altadent-newbold-blueprint-v1",
+ draftKey: "bp_SG7qVBobwBhD4VhLxvaM",
+ sections: [
+  {title: "Your goals", about: "Confirm what I heard on our call, then tell me what matters most for opening.", q: [
+   {id:"Call recap",t:"confirm",q:"Here's what I took from our call, {name}. Did I get it right?",hint:"Tap Edit on anything you'd put differently.",
+    items:["You want patients on the list and booked in before the doors open. The build could be ready around May, with two of your five surgeries running first.","Newbold is a family practice built on prevention and long-term health: a membership plan, hygiene with GBT, implants and clear aligners, with skin regeneration to follow.","You want to reach families in the new developments around Desford, and offer something different from the practice down the road.","You want one accountable journey from marketing through to booked patients, with a dashboard showing where every enquiry comes from."],
+    miss:{id:"Recap note",ph:"Anything I missed from our call? (optional)"}},
+   {id:"Top goals",t:"many",max:2,grid:1,q:"What are your top two priorities for opening? Pick up to two.",o:["Build the opening list","Turn the list into booked first visits","Reach families in the new developments","Grow membership plan sign-ups","See which marketing brings patients in","One accountable team from marketing to booking"]},
+   {id:"Treatments to grow",t:"many",max:3,grid:1,q:"Which areas should fill the diary first? Pick up to three.",hint:"This shapes your messages and helps us model the return.",o:["Family check-ups and membership","Hygiene and GBT","Dental implants","Clear aligners","Crowns, bridges and veneers","Oral surgery","Skin regeneration (PRP / PRF)"]}
+  ]},
+  {title: "In your own words", about: "Two short boxes. Rough notes are perfect, and these answers shape the proposal more than anything else.", q: [
+   {id:"Goals in your words",t:"long",q:"What would make a new patient choose Newbold over the practice they use today?",hint:"Your approach to prevention, the training room, your experience at Doncaster Road: whatever you'd say to a neighbour.",ph:"e.g. We focus on keeping teeth healthy for life, and the whole family can come"},
+   {id:"12-month win",t:"long",q:"Picture 12 months after opening and this was a no-brainer decision. What has changed?",hint:"Put a number on it if you can. It's how we'll measure success together.",ph:"e.g. 40 new patients a month, 300 on the membership plan, third surgery open"}
+  ]},
+  {title: "Scope and setup", about: "Three quick questions that set the right plan and price for Newbold.", q: [
+   {id:"Practice size and enquiries",t:"one",grid:1,q:"Roughly how many people are on your opening list so far?",hint:"An estimate is fine.",o:["Just getting started","Under 25","25 to 100","More than 100","Not sure"]},
+   {id:"Calling cover",t:"one",grid:1,q:"Would you like our calling add-on, or will your team make the calls?",hint:"The software works fully on its own. With the calling add-on, our trained treatment coordinators call your new and engaged enquiries for you (8am to 8pm Monday to Friday, 10am to 4pm Saturday), answer questions, take deposits and book consultations into your diary. Every call is recorded and logged in your CRM.",o:["Software only: our team makes the calls","Calling add-on: your coordinators call our enquiries","Not sure yet: show me both, with prices, on our call"]},
+   {id:"Current systems",t:"many",grid:1,q:"Which practice management systems are you leaning towards?",hint:"We work with Dentally and CareStack today. For Pearl, we'd confirm the connection with them first.",o:["Dentally","CareStack","Pearl Dental","Another system","Still deciding"]}
+  ]},
+  {title: "Timing and decision", about: "So our proposal call lands at the right time with the right people in the room.", q: [
+   {id:"Go-live and decision makers",t:"text",q:"When would you like to start building the list, and who should join our proposal call?",ph:"e.g. End of January, both of us",hint:"Best with you both on the call."},
+   {id:"Potential blockers",t:"many",grid:1,q:"Is anything still to settle before you start?",hint:"Flagging this now lets us plan around it on our call.",o:["Nothing, ready to move","Choosing a marketing partner","Choosing a practice management system","Building work or opening date","Hiring the team","Budget or timing"]},
+   {id:"Anything else",t:"text",q:"Anything else you want covered on our proposal call?",hint:"Please leave out patient details, logins and access keys.",ph:"A non-negotiable, a question, or a number to check (optional)"}
+  ]}
+ ]
+};
+</script>
+<script src="/assets/blueprint/engine.js"></script>
+</body>
+</html>
