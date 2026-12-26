@@ -44,8 +44,8 @@ a[data-viktor-badge]{display:none!important}
 .head h1{font-size:27px;margin-top:3px}
 .head .full{display:none}
 .head .one{margin-top:6px;font-size:14px;color:var(--soft)}
-.media{position:relative;overflow:hidden;border-radius:14px;height:104px;margin:12px 0;background:var(--line)}
-.media img,.media video{width:100%;height:100%;object-fit:cover;object-position:50% 96%}
+.media{position:relative;overflow:hidden;border-radius:14px;height:140px;margin:12px 0;background:var(--line)}
+.media img,.media video{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .media video{position:absolute;inset:0}
 .pause{position:absolute;right:10px;bottom:10px;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(18,39,63,.72);color:#fff}
 .pause svg{width:18px;height:18px}
@@ -78,23 +78,32 @@ a[data-viktor-badge]{display:none!important}
 @media(min-width:640px){
  .wrap{padding:24px 32px 48px}.logo{height:38px}
  .head{margin-top:20px}.head h1{font-size:40px}.head .one{font-size:16px}
- .stage{max-width:none}.media{height:260px;margin:20px 0}.media img{object-position:50% 14%}
+ .stage{max-width:none}
+}
+@media(min-width:640px) and (max-width:959px){
+ .stage{grid-template-columns:minmax(0,1fr) 208px;column-gap:32px;margin-top:10px}
+ .head{align-self:center;margin:0}.head .full{display:block;font-size:17px;margin-top:14px;color:var(--soft)}.head .one{display:none}
+ .media{height:auto;aspect-ratio:4/5;margin:20px 0}
+ .panel,.promise{grid-column:1/-1}.promise .full{display:none}.promise{margin-top:14px}
+}
+@media(min-width:640px){
  .panel{padding:28px}.q{font-size:25px;margin:20px 0}.opts{gap:10px}.opt{min-height:60px;padding:12px 18px}
 }
 @media(max-width:639px){.head{margin-top:10px}.areas em{display:none}}
 @media(min-width:960px){
- .stage{margin-top:28px;column-gap:56px;grid-template-columns:240px minmax(0,1fr) minmax(0,500px);grid-template-areas:"head head panel" "media promise panel";grid-template-rows:auto 1fr}
+ .stage{margin-top:28px;column-gap:28px;grid-template-columns:272px minmax(0,1fr) minmax(0,516px);grid-template-areas:"head head panel" "media promise panel";grid-template-rows:auto 1fr}
  .head{grid-area:head;margin:0}.head h1{font-size:46px;margin-top:8px}
  .head .full{display:block;font-size:18px;margin-top:16px;max-width:34em;color:var(--soft)}.head .one{display:none}
- .media{grid-area:media;width:272px;height:340px;margin:26px 0 0;border-radius:18px}
+ .media{grid-area:media;height:auto;min-height:310px;margin:26px 0 0;border-radius:18px}
+ .media>img{position:absolute;inset:0}
  .media img,.media video{object-position:center}
- .promise{grid-area:promise;margin:0;align-self:center;padding:26px 0 0 4px}.promise .full{display:none}
+ .promise{grid-area:promise;margin:0;align-self:center;padding:26px 0 0}.promise .full{display:none}
  .promise li{font-size:18px;padding:9px 0}
- .panel{grid-area:panel;align-self:start;border-radius:22px;padding:30px 32px 26px}
- .quizzing .stage{margin-top:28px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"side panel";grid-template-rows:auto}
- .quizzing .side{display:block;grid-area:side;height:min(620px,calc(100vh - 150px));min-height:440px;border-radius:22px;overflow:hidden;background:var(--line)}
- .side img{width:100%;height:100%;object-fit:cover}
- .quizzing .panel{align-self:stretch;padding:40px 44px 28px;display:flex;flex-direction:column}
+ .panel{grid-area:panel;margin-left:16px;border-radius:22px;padding:30px 32px 26px}
+ .quizzing .stage{margin-top:28px;column-gap:40px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"side panel";grid-template-rows:auto}
+ .quizzing .side{display:block;grid-area:side;position:relative;min-height:632px;border-radius:22px;overflow:hidden;background:var(--line)}
+ .side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+ .quizzing .panel{margin-left:0;padding:40px 44px 28px;display:flex;flex-direction:column}
  .quizzing #qbody{flex:1}
  .quizzing .q{font-size:30px;margin:30px 0 24px}
  .quizzing .opt{min-height:64px;font-size:17px}
@@ -159,7 +168,7 @@ a[data-viktor-badge]{display:none!important}
 .tag{background:var(--teal);color:var(--ink);font-size:14px;line-height:1;padding:7px 10px;border-radius:7px;white-space:nowrap}
 .moves{list-style:none;padding:0;margin:20px 0 14px;display:grid;gap:14px}
 .moves li{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.moves img{width:100%;height:210px;object-fit:cover}
+.moves img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .moves div{padding:18px 20px 22px}
 .moves h3{font-size:20px;margin-bottom:8px}
 .accs{margin-top:32px;border-top:1px solid #C5D0DB}
@@ -181,7 +190,7 @@ td:last-child{text-align:right;padding-left:16px;white-space:nowrap;font-variant
 .says img{width:56px;height:56px;border-radius:50%;object-fit:cover;flex:none}
 .trust{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:18px 0 0;padding:0;font-size:15px;font-weight:600;color:var(--soft)}
 .end{margin-top:44px;background:var(--navy);color:#fff;border-radius:20px;overflow:hidden}
-.end img{width:100%;height:280px;object-fit:cover;object-position:50% 78%}
+.end img{width:100%;height:auto;aspect-ratio:5/4;object-fit:cover;object-position:50% 80%}
 .end .in{padding:24px 20px 26px}
 .end h2{font-size:25px;line-height:1.2}
 .end p{margin-top:12px;color:#E8EEF5}
@@ -205,17 +214,21 @@ footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center}
  .acts{flex:none;margin:0}.acts .btn{width:auto}
  .says{margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible}.says figure{padding:26px}
  .sec{margin-top:60px}.sec>h2{font-size:32px}
- .moves img{height:300px}
  .end .acts{flex-direction:row;gap:26px;justify-content:flex-start;margin-top:22px}.end .links{justify-content:flex-start}
 }
 @media(min-width:960px){
  #result{margin-top:24px}
  .pair{grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{padding:32px}.card h2{font-size:26px}
  .big{font-size:72px}.lesser b{font-size:25px}.cta{margin-top:18px}
- .moves{grid-template-columns:repeat(3,1fr);gap:18px}.moves div{padding:22px 24px 26px}.moves img{height:260px}
+ .moves{grid-template-columns:repeat(3,1fr);gap:18px}.moves div{padding:22px 24px 26px}
  .split{display:grid;grid-template-columns:4fr 7fr;gap:56px;align-items:start}.split .areas{margin-top:4px}
- .end{display:grid;grid-template-columns:5fr 7fr;margin-top:60px}.end img{height:100%;min-height:440px;object-position:50% 70%}.end .in{padding:44px 48px;align-self:center}.end h2{font-size:32px}
+ .end .in{padding:44px 48px;align-self:center}.end h2{font-size:32px}
 }
+@media(min-width:700px) and (max-width:959px){
+ .moves li{display:grid;grid-template-columns:240px 1fr;align-items:center}.moves img{height:100%;aspect-ratio:1}
+ .end{margin-top:60px}.end img{aspect-ratio:16/9;object-position:50% 57%}.end .in{padding:34px 36px}
+}
+@media(min-width:960px){.end{display:grid;grid-template-columns:5fr 7fr;margin-top:60px}.end img{height:100%;min-height:440px;aspect-ratio:auto;object-position:50% 100%}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div class="wrap">
 <header><img class="logo" width="155" height="38" alt="AltaDent Growth" src="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQ4MCA0MjAgOTcwIDI0MCI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOiMxZjNiNWM7fS5jbHMtMntmaWxsOiMxZjNiNWM7fS5jbHMtM3tmaWxsOiMwMGIzYTQ7fTwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTY4MSw2NDYuMzRWNDg1LjQzaDI4LjQzVjY0Ni4zNFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik03OTguNDYsNTYzLjQ2SDc3My41NXY0NS44NXEwLDUuNzMsMi44Nyw4LjM3dDguMzcsM2ExMjIuMSwxMjIuMSwwLDAsMCwxMy42Ny0uMTF2MjUuNzlxLTI5LjMzLDMuMy00MS4zMy01LjUxdC0xMi0zMS41MlY1NjMuNDZINzI1Ljk0VjUzNi4xM2gxOS4xOFY1MTMuODdsMjguNDMtOC42djMwLjg2aDI0LjkxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg5OSw1MzYuMTNIOTI3LjRWNjQ2LjM0SDg5OXYtMTNRODg2LjE5LDY0OS40Miw4NjMsNjQ5LjQycS0yMiwwLTM3LjgtMTYuODZ0LTE1Ljc2LTQxLjMzcTAtMjQuNDcsMTUuNzYtNDEuMzNUODYzLDUzM3EyMy4xNSwwLDM1LjkzLDE2LjA5Wm0tNTIuNDYsNzcuNDhxOC42LDguNywyMS44Miw4Ljd0MjEuOTMtOC43UTg5OSw2MDQuOSw4OTksNTkxLjIzdC04LjcxLTIyLjM3cS04LjctOC43LTIxLjkzLTguNzF0LTIxLjgyLDguNzFxLTguNiw4LjcxLTguNiwyMi4zN1Q4NDYuNTEsNjEzLjYxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEwMTUuNzksNDkyLjA1cTMxLjc0LDAsNTMsMjIuMjZ0MjEuMjcsNTQuODhxMCwzMi42My0yMS4yNyw1NC44OXQtNTMsMjIuMjZIOTU0LjUxVjQ5Mi4wNVptMCwxMjUuMTlxMjAuMDYsMCwzMi42Mi0xMy4zM1QxMDYxLDU2OS4xOXEwLTIxLjM3LTEyLjU3LTM0LjcydC0zMi42Mi0xMy4zM0g5ODQuOTN2OTYuMVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMTM0LjM3LDYwMi45MnE1LjczLDIwLjcyLDMxLjA4LDIwLjcyLDE2LjMyLDAsMjQuNjktMTFsMjIuOTIsMTMuMjNxLTE2LjMsMjMuNi00OCwyMy41OC0yNy4zMywwLTQzLjg2LTE2LjUzdC0xNi41My00MS42NnEwLTI0LjksMTYuMzEtNDEuNTVUMTE2Mi44MSw1MzNxMjQuMjQsMCw0MCwxNi43NXQxNS43Niw0MS40NGE2Ni4xMyw2Ni4xMywwLDAsMS0xLjEsMTEuNjlabS0uNDQtMjJoNTYuMjFxLTIuNDMtMTEuMjQtMTAtMTYuNzVhMjguNzcsMjguNzcsMCwwLDAtMTcuMy01LjUxcS0xMS40NiwwLTE5LDUuODRUMTEzMy45Myw1ODAuODdaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTI5OS42OSw1MzNxMTguMDYsMCwyOS44NiwxMi4xM3QxMS44LDMzLjV2NjcuNjdoLTI4LjQ0VjU4Mi4ycTAtMTEtNi0xNi44NnQtMTUuODctNS44NXEtMTEsMC0xNy42Myw2Ljg0dC02LjYxLDIwLjQ5djU5LjUyaC0yOC40NFY1MzYuMTNoMjguNDR2MTIuMzRRMTI3Ny4yLDUzMy4wNSwxMjk5LjY5LDUzM1oiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xNDI4LjYzLDU2My40NmgtMjQuOTF2NDUuODVxMCw1LjczLDIuODcsOC4zN3Q4LjM4LDNhMTIxLjkzLDEyMS45MywwLDAsMCwxMy42Ni0uMTF2MjUuNzlxLTI5LjMxLDMuMy00MS4zMy01LjUxdC0xMi0zMS41MlY1NjMuNDZoLTE5LjE4VjUzNi4xM2gxOS4xOFY1MTMuODdsMjguNDMtOC42djMwLjg2aDI0LjkxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTYyMCw1MTlsLTU5LDk2LjhoNTAuNTdsNi43NCwzMC41M2gzM1oiLz48cG9seWdvbiBjbGFzcz0iY2xzLTMiIHBvaW50cz0iNjQ2LjIgNDkyLjQ2IDYyMy41NyA0ODcuMjggNTI2LjU5IDY0Ni4zMyA0OTEuMzcgNjQ2LjMzIDU5Mi41NiA0ODAuMjQgNTY4Ljk3IDQ3NC44MiA2MzQuNjQgNDMwLjU3IDY0Ni4yIDQ5Mi40NiIvPjwvc3ZnPg=="></header>
@@ -293,15 +306,15 @@ const A="/60-second-growth-check/assets/";
 const IMG={
  plan:["plan-discussion.webp",1350,"A treatment plan being talked through on a tablet"],
  tablet:["sim-tablet.webp",1350,"Sim reading numbers on a tablet"],
- desk:["coordinator-desk.webp",1350,"A coordinator following up from the front desk"],
+ laptop:["team-laptop.webp",900,"A team member following up on a laptop"],
  phone:["reception-phone.webp",1920,"An enquiry being answered on a phone in reception"],
  chair:["raj-chairside-screen.webp",1350,"Dr Raj Juneja explaining treatment on a chairside screen"]
 };
-const SIDE={vol:"plan",val:"tablet",speed:"plan",chase:"desk",fin:"tablet",lead:"phone",educ:"chair",vis:"tablet"};
+const SIDE={vol:"plan",val:"tablet",speed:"plan",chase:"laptop",fin:"tablet",lead:"phone",educ:"chair",vis:"tablet"};
 function side(){
  if(!wide.matches||!document.body.classList.contains("quizzing"))return;
  const k=SIDE[Q[i].k],[f,h,alt]=IMG[k],s=$("side");
- if(s.dataset.k!==k){s.dataset.k=k;s.innerHTML=`<img class="fade" src="${A+f}" width="1080" height="${h}" alt="${alt}">`;}
+ if(s.dataset.k!==k){s.dataset.k=k;s.innerHTML=`<img class="fade" src="${A+f}" width="${h===900?720:1080}" height="${h}" alt="${alt}">`;}
  const nx=Q[i+1];if(nx)new Image().src=A+IMG[SIDE[nx.k]][0];
 }
 wide.addEventListener("change",()=>{side();footage()});
@@ -400,7 +413,7 @@ function show(){
  const low=areas.reduce((a,b)=>{const d=b[1]/b[2]-a[1]/a[2];return d<0||(d===0&&b[2]-b[1]>a[2]-a[1])?b:a});
  const prac=esc(lead.prac),R=80,ARC=2*Math.PI*R*.75;
  const cmp=(l,v,c)=>`<div class="${c}"><div class="t"><span>${l}</span><b>${v}%</b></div><div class="trk"><i style="width:${v}%"></i></div></div>`;
- const pic=(k,p)=>`<img src="${A+IMG[k][0]}" width="1080" height="${IMG[k][1]}" loading="lazy" alt="${IMG[k][2]}" style="object-position:${p}">`;
+ const pic=(k,p)=>`<img src="${A+IMG[k][0]}" width="${IMG[k][1]===900?720:1080}" height="${IMG[k][1]}" loading="lazy" alt="${IMG[k][2]}" style="object-position:${p}">`;
  const chev=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>`;
  const call=`<a class="link" href="https://zcal.co/simjuneja/introduction" target="_blank" rel="noopener">Book a call to talk it through</a>`;
  const r=$("result");r.classList.remove("hide");
@@ -429,7 +442,7 @@ function show(){
   <ul class="areas">${areas.map(a=>{const l=a===low&&a[1]<a[2];return `<li class="${l?"low":""}"><div class="t"><span>${a[0]}</span>${l?'<span class="tag">Start here</span>':""}<span>${a[1]} of ${a[2]}<em> points</em></span></div><div class="trk"><i style="width:${a[1]/a[2]*100}%"></i></div></li>`}).join("")}</ul></section>
 
  <section class="sec"><h2>Three ways to convert more of the treatment you quote</h2>
-  <ol class="moves">${leaks.map((l,n)=>`<li>${pic(["tablet","chair","desk"][n],["50% 6%","50% 14%","50% 8%"][n])}<div><h3>${n+1}. ${l[0]}</h3><p>${l[1]}</p></div></li>`).join("")}</ol>
+  <ol class="moves">${leaks.map((l,n)=>`<li>${pic(["tablet","chair","laptop"][n],["50% 0%","50% 4%","50% 45%"][n])}<div><h3>${n+1}. ${l[0]}</h3><p>${l[1]}</p></div></li>`).join("")}</ol>
   <p class="small">Work them in this order. Finance pays back inside a month. The clinician video follows. Reactivation comes third and runs on patients you already have.</p></section>
 
  <div class="accs">
