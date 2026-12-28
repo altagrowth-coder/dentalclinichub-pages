@@ -44,7 +44,7 @@ a[data-viktor-badge]{display:none!important}
 .head h1{font-size:27px;margin-top:3px}
 .head .full{display:none}
 .head .one{margin-top:6px;font-size:14px;color:var(--soft)}
-.media{position:relative;overflow:hidden;border-radius:14px;height:140px;margin:12px 0;background:var(--line)}
+.media{position:relative;overflow:hidden;border-radius:14px;height:140px;background:var(--line)}
 .media img,.media video{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
 .media video{position:absolute;inset:0}
 .pause{position:absolute;right:10px;bottom:10px;width:48px;height:48px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(18,39,63,.72);color:#fff}
@@ -66,6 +66,7 @@ a[data-viktor-badge]{display:none!important}
 .promise{margin-top:22px}
 .promise ul,.pts{list-style:none;padding:0;margin:14px 0}
 .promise li{display:flex;gap:10px;align-items:flex-start;font-weight:600;padding:5px 0}
+.then{margin:12px 0;padding-top:12px;border-top:1px solid #C5D0DB;font-size:15px;line-height:1.5}
 .promise li svg{flex:none;width:20px;height:20px;margin-top:2px;color:var(--teal-text)}
 .side{display:none}
 .quizzing .head,.quizzing .media,.quizzing .promise{display:none}
@@ -89,7 +90,14 @@ a[data-viktor-badge]{display:none!important}
 @media(min-width:640px){
  .panel{padding:28px}.q{font-size:25px;margin:20px 0}.opts{gap:10px}.opt{min-height:60px;padding:12px 18px}
 }
-@media(max-width:639px){.head{margin-top:10px}.areas em{display:none}}
+@media(max-width:639px){
+ .stage{grid-template-columns:minmax(0,1fr) 106px;column-gap:14px}
+ .panel,.promise{grid-column:1/-1}
+ .head{margin:12px 0 14px}.head h1{font-size:26px}
+ .media{height:auto;margin:14px 0}.media img{position:absolute;inset:0;object-position:62% 50%}
+ .quizzing .q{font-size:23px;margin:18px 0 16px}.quizzing .opts{gap:10px}.quizzing .opt{min-height:60px;font-size:17px}
+ .areas em{display:none}
+}
 @media(min-width:960px){
  .stage{margin-top:28px;column-gap:28px;grid-template-columns:272px minmax(0,1fr) minmax(0,516px);grid-template-areas:"head head panel" "media promise panel";grid-template-rows:auto 1fr}
  .head{grid-area:head;margin:0}.head h1{font-size:46px;margin-top:8px}
@@ -98,7 +106,7 @@ a[data-viktor-badge]{display:none!important}
  .media>img{position:absolute;inset:0}
  .media img,.media video{object-position:center}
  .promise{grid-area:promise;margin:0;align-self:center;padding:26px 0 0}.promise .full{display:none}
- .promise li{font-size:18px;padding:9px 0}
+ .promise li{font-size:17px;padding:5px 0}.promise ul{margin:0}
  .panel{grid-area:panel;margin-left:16px;border-radius:22px;padding:30px 32px 26px}
  .quizzing .stage{margin-top:28px;column-gap:40px;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-areas:"side panel";grid-template-rows:auto}
  .quizzing .side{display:block;grid-area:side;position:relative;min-height:632px;border-radius:22px;overflow:hidden;background:var(--line)}
@@ -118,8 +126,9 @@ a[data-viktor-badge]{display:none!important}
 .ghost i{display:block;height:16px;border-radius:8px;background:rgba(255,255,255,.55);margin:14px 0}
 .ghost i:nth-child(1){width:52%;height:28px;background:#fff}.ghost i:nth-child(2){width:92%;background:var(--teal)}.ghost i:nth-child(3){width:70%}
 .ghost span{flex:1}
-.fcard{position:relative;margin:132px 14px 0;background:#fff;border-radius:18px;padding:22px 18px 18px;box-shadow:0 20px 50px -20px rgba(18,39,63,.45)}
-.fcard h2{font-size:28px}
+.fcard{position:relative;margin:0 14px;background:#fff;border-radius:18px;padding:22px 18px 18px;box-shadow:0 20px 50px -20px rgba(18,39,63,.45)}
+.fcard h2{font-size:28px}.fsub{margin-top:6px}
+@media(max-width:639px){.ghost{height:300px;padding:14px 22px}.ghost svg{width:84px}.ghost i{height:10px;margin:9px 0}.ghost i:nth-child(1){height:18px}.fcard{margin-top:84px}.fields{gap:9px;margin:12px 0}.fsub{font-size:15px;line-height:1.45}.fcard .field label{margin-bottom:4px}.fcard .field input{height:48px}}
 .fields{display:grid;gap:14px;margin:18px 0}
 .field label{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
 .field input{width:100%;height:52px;padding:0 14px;border:1.5px solid var(--edge);border-radius:12px;background:#fff;font-size:16px}
@@ -156,8 +165,23 @@ a[data-viktor-badge]{display:none!important}
 .lesser{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 16px;padding-top:16px;border-top:1px solid var(--line)}
 .lesser b{display:block;font:700 22px/1.2 var(--head)}
 .lesser span{display:block;font-size:14px;line-height:1.4;color:var(--soft)}
-.cta{margin-top:14px;background:var(--tint);border-radius:18px;padding:22px 20px}
-.cta h2{font-size:24px}.cta p{margin-top:8px}
+.offer{margin-top:14px;background:var(--tint);border-radius:20px;padding:26px 14px 14px}
+.offer>div{padding:0 6px}
+.offer h2{font-size:27px}.offer h2+p{margin-top:10px}
+.gets{list-style:none;margin:18px 0;padding:0;display:grid;gap:14px}
+.gets li{display:flex;gap:11px}.gets svg{flex:none;width:22px;height:22px;margin-top:1px;color:var(--teal-text)}
+.peek{margin:0 0 6px;font-size:14px;line-height:1.3}
+.peek caption{text-align:left;font-size:13px;color:var(--soft);padding-bottom:4px}
+.peek th,.peek td,.peek td:last-child{text-align:left;padding:9px 10px 9px 0;font-weight:500;white-space:normal;border-bottom:1px solid #BFDCD9;vertical-align:middle}
+.peek thead th,.peek tbody th{font-weight:700}
+.peek tr>:last-child{text-align:center;padding-right:0;font-weight:700;width:44px}
+.ocard{background:#fff;border-radius:16px;padding:22px 18px;box-shadow:0 14px 36px -18px rgba(31,59,92,.35);margin-top:16px;scroll-margin:16px}
+.ocard h3{font-size:24px}.ofor{margin-top:4px;color:var(--soft);overflow-wrap:anywhere}
+.ocard .field{margin-top:14px}.ocard .btn{width:100%;margin-top:18px}.ocard .small{margin-top:12px}
+.osample{margin-top:22px}@media(min-width:360px){.peek thead th{white-space:nowrap}}
+@media(max-width:350px){.media{display:none}.stage .head{grid-column:1/-1}.head h1{font-size:24px}}
+.ocall{text-align:center;margin-top:4px}
+.done #wantreport{margin-top:10px}
 .acts{display:flex;flex-direction:column;align-items:center;gap:4px;margin-top:16px}
 .acts .btn{width:100%}
 .areas{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:18px}
@@ -205,12 +229,12 @@ footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center}
  .res .sticky{display:flex;gap:10px;position:fixed;inset:auto 0 0;z-index:50;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line)}
  .sticky .btn{flex:1 1 0;min-width:0;min-height:50px;padding:8px 10px;font-size:15px;white-space:nowrap}
  .sticky #stickyreport{flex-grow:1.35}
+ .sticky{transition:transform .2s}.atform .sticky{transform:translateY(110%);visibility:hidden}
 }
 @media(min-width:700px){
  .top{display:grid;grid-template-columns:auto 1fr;gap:10px 48px;align-items:center;text-align:left;padding:36px 44px}
  .top h1{grid-area:1/2;align-self:end;font-size:36px}.dial{grid-area:1/1/3/2;width:248px;margin:0}.dial b{font-size:80px}.say{grid-area:2/2;align-self:start}
  .verdict{max-width:34em}
- .cta{display:flex;align-items:center;justify-content:space-between;gap:40px;padding:28px 32px}.cta>div:first-child{max-width:31em}
  .acts{flex:none;margin:0}.acts .btn{width:auto}
  .says{margin:20px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible}.says figure{padding:26px}
  .sec{margin-top:60px}.sec>h2{font-size:32px}
@@ -219,7 +243,7 @@ footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center}
 @media(min-width:960px){
  #result{margin-top:24px}
  .pair{grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}.card{padding:32px}.card h2{font-size:26px}
- .big{font-size:72px}.lesser b{font-size:25px}.cta{margin-top:18px}
+ .big{font-size:72px}.lesser b{font-size:25px} .offer{display:grid;grid-template-columns:7fr 5fr;column-gap:48px;margin-top:18px;padding:40px 40px 40px 34px}.offer h2{font-size:34px}.ocard{margin:0;padding:30px;grid-area:1/2/3/3;align-self:center}.osample{margin-top:4px}
  .moves{grid-template-columns:repeat(3,1fr);gap:18px}.moves div{padding:22px 24px 26px}
  .split{display:grid;grid-template-columns:4fr 7fr;gap:56px;align-items:start}.split .areas{margin-top:4px}
  .end .in{padding:44px 48px;align-self:center}.end h2{font-size:32px}
@@ -229,6 +253,10 @@ footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center}
  .end{margin-top:60px}.end img{aspect-ratio:16/9;object-position:50% 57%}.end .in{padding:34px 36px}
 }
 @media(min-width:960px){.end{display:grid;grid-template-columns:5fr 7fr;margin-top:60px}.end img{height:100%;min-height:440px;aspect-ratio:auto;object-position:50% 100%}}
+@media(max-width:699px){
+ .moves li{display:grid;grid-template-columns:104px 1fr}.moves img{aspect-ratio:4/5;height:auto;border-radius:0 0 14px 0}
+ .moves div{display:contents}.moves h3{margin:0;padding:14px 16px;align-self:center;text-wrap:pretty}.moves p{grid-column:1/-1;padding:14px 18px 18px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style></head><body><div class="wrap">
 <header><img class="logo" width="155" height="38" alt="AltaDent Growth" src="data:image/svg+xml;base64,PHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjQ4MCA0MjAgOTcwIDI0MCI+PGRlZnM+PHN0eWxlPi5jbHMtMXtmaWxsOiMxZjNiNWM7fS5jbHMtMntmaWxsOiMxZjNiNWM7fS5jbHMtM3tmaWxsOiMwMGIzYTQ7fTwvc3R5bGU+PC9kZWZzPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTY4MSw2NDYuMzRWNDg1LjQzaDI4LjQzVjY0Ni4zNFoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik03OTguNDYsNTYzLjQ2SDc3My41NXY0NS44NXEwLDUuNzMsMi44Nyw4LjM3dDguMzcsM2ExMjIuMSwxMjIuMSwwLDAsMCwxMy42Ny0uMTF2MjUuNzlxLTI5LjMzLDMuMy00MS4zMy01LjUxdC0xMi0zMS41MlY1NjMuNDZINzI1Ljk0VjUzNi4xM2gxOS4xOFY1MTMuODdsMjguNDMtOC42djMwLjg2aDI0LjkxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTg5OSw1MzYuMTNIOTI3LjRWNjQ2LjM0SDg5OXYtMTNRODg2LjE5LDY0OS40Miw4NjMsNjQ5LjQycS0yMiwwLTM3LjgtMTYuODZ0LTE1Ljc2LTQxLjMzcTAtMjQuNDcsMTUuNzYtNDEuMzNUODYzLDUzM3EyMy4xNSwwLDM1LjkzLDE2LjA5Wm0tNTIuNDYsNzcuNDhxOC42LDguNywyMS44Miw4Ljd0MjEuOTMtOC43UTg5OSw2MDQuOSw4OTksNTkxLjIzdC04LjcxLTIyLjM3cS04LjctOC43LTIxLjkzLTguNzF0LTIxLjgyLDguNzFxLTguNiw4LjcxLTguNiwyMi4zN1Q4NDYuNTEsNjEzLjYxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMiIgZD0iTTEwMTUuNzksNDkyLjA1cTMxLjc0LDAsNTMsMjIuMjZ0MjEuMjcsNTQuODhxMCwzMi42My0yMS4yNyw1NC44OXQtNTMsMjIuMjZIOTU0LjUxVjQ5Mi4wNVptMCwxMjUuMTlxMjAuMDYsMCwzMi42Mi0xMy4zM1QxMDYxLDU2OS4xOXEwLTIxLjM3LTEyLjU3LTM0LjcydC0zMi42Mi0xMy4zM0g5ODQuOTN2OTYuMVoiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xMTM0LjM3LDYwMi45MnE1LjczLDIwLjcyLDMxLjA4LDIwLjcyLDE2LjMyLDAsMjQuNjktMTFsMjIuOTIsMTMuMjNxLTE2LjMsMjMuNi00OCwyMy41OC0yNy4zMywwLTQzLjg2LTE2LjUzdC0xNi41My00MS42NnEwLTI0LjksMTYuMzEtNDEuNTVUMTE2Mi44MSw1MzNxMjQuMjQsMCw0MCwxNi43NXQxNS43Niw0MS40NGE2Ni4xMyw2Ni4xMywwLDAsMS0xLjEsMTEuNjlabS0uNDQtMjJoNTYuMjFxLTIuNDMtMTEuMjQtMTAtMTYuNzVhMjguNzcsMjguNzcsMCwwLDAtMTcuMy01LjUxcS0xMS40NiwwLTE5LDUuODRUMTEzMy45Myw1ODAuODdaIi8+PHBhdGggY2xhc3M9ImNscy0yIiBkPSJNMTI5OS42OSw1MzNxMTguMDYsMCwyOS44NiwxMi4xM3QxMS44LDMzLjV2NjcuNjdoLTI4LjQ0VjU4Mi4ycTAtMTEtNi0xNi44NnQtMTUuODctNS44NXEtMTEsMC0xNy42Myw2Ljg0dC02LjYxLDIwLjQ5djU5LjUyaC0yOC40NFY1MzYuMTNoMjguNDR2MTIuMzRRMTI3Ny4yLDUzMy4wNSwxMjk5LjY5LDUzM1oiLz48cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xNDI4LjYzLDU2My40NmgtMjQuOTF2NDUuODVxMCw1LjczLDIuODcsOC4zN3Q4LjM4LDNhMTIxLjkzLDEyMS45MywwLDAsMCwxMy42Ni0uMTF2MjUuNzlxLTI5LjMxLDMuMy00MS4zMy01LjUxdC0xMi0zMS41MlY1NjMuNDZoLTE5LjE4VjUzNi4xM2gxOS4xOFY1MTMuODdsMjguNDMtOC42djMwLjg2aDI0LjkxWiIvPjxwYXRoIGNsYXNzPSJjbHMtMyIgZD0iTTYyMCw1MTlsLTU5LDk2LjhoNTAuNTdsNi43NCwzMC41M2gzM1oiLz48cG9seWdvbiBjbGFzcz0iY2xzLTMiIHBvaW50cz0iNjQ2LjIgNDkyLjQ2IDYyMy41NyA0ODcuMjggNTI2LjU5IDY0Ni4zMyA0OTEuMzcgNjQ2LjMzIDU5Mi41NiA0ODAuMjQgNTY4Ljk3IDQ3NC44MiA2MzQuNjQgNDMwLjU3IDY0Ni4yIDQ5Mi40NiIvPjwvc3ZnPg=="></header>
@@ -255,6 +283,7 @@ footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center}
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Your estimated yearly upside</li>
    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg>Three moves to make first</li>
   </ul>
+  <p class="then"><b>Then go further, free.</b> Ask us to mystery call your practice and compare you with your five closest competitors.</p>
   <p class="small">About 60 seconds. Free. No login.</p>
  </div>
 </div>
@@ -263,11 +292,12 @@ footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center}
  <div class="ghost" aria-hidden="true"><div><svg viewBox="0 0 200 200" fill="none" stroke-width="18" stroke-linecap="round"><path d="M43.4 156.6a80 80 0 1 1 113.2 0" stroke="#4A6685"/><path d="M43.4 156.6A80 80 0 0 1 100 20" stroke="#00B3A4"/></svg><span><i></i><i></i><i></i></span></div></div>
  <form class="fcard" id="form" novalidate>
   <h2 id="gtitle" tabindex="-1">Your score is ready</h2>
+  <p class="fsub">See your score out of 100, your estimated yearly upside and your three moves.</p>
   <div class="fields">
-   <div class="field"><label for="f_name">Your name</label><input id="f_name" name="name" type="text" autocomplete="name" placeholder="Full name" required aria-describedby="e_name"><p class="err" id="e_name" hidden>Enter your name.</p></div>
-   <div class="field"><label for="f_prac">Practice name</label><input id="f_prac" name="organization" type="text" autocomplete="organization" placeholder="Practice" required aria-describedby="e_prac"><p class="err" id="e_prac" hidden>Enter your practice name.</p></div>
-   <div class="field"><label for="f_mail">Work email</label><input id="f_mail" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@practice.co.uk" required aria-describedby="e_mail"><p class="err" id="e_mail" hidden>Enter a valid work email, like you@practice.co.uk.</p></div>
-   <div class="field"><label for="f_tel">Mobile (optional)</label><input id="f_tel" name="tel" type="tel" autocomplete="tel" placeholder="07..."></div>
+   <div class="field"><label for="f_name">Your name</label><input id="f_name" name="name" type="text" autocomplete="name" autocapitalize="words" enterkeyhint="next" placeholder="Full name" required aria-describedby="e_name"><p class="err" id="e_name" hidden>Enter your name.</p></div>
+   <div class="field"><label for="f_prac">Practice name</label><input id="f_prac" name="organization" type="text" autocomplete="organization" autocapitalize="words" enterkeyhint="next" placeholder="Practice" required aria-describedby="e_prac"><p class="err" id="e_prac" hidden>Enter your practice name.</p></div>
+   <div class="field"><label for="f_mail">Work email</label><input id="f_mail" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" enterkeyhint="next" placeholder="you@practice.co.uk" required aria-describedby="e_mail"><p class="err" id="e_mail" hidden>Enter a valid work email, like you@practice.co.uk.</p></div>
+   <div class="field"><label for="f_tel">Mobile (optional)</label><input id="f_tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" enterkeyhint="done" placeholder="07..."></div>
   </div>
   <button type="submit" class="btn" id="start">See my score</button>
   <p class="small">We use these details to show your result and follow up with you about it. Unsubscribe at any time.</p>
@@ -280,7 +310,7 @@ footer{margin-top:28px;font-size:13px;color:var(--soft);text-align:center}
 <footer>AltaDent Growth · Case acceptance and patient finance infrastructure for UK dental practices</footer>
 </div>
 <div class="sticky">
- <button type="button" class="btn js-report" id="stickyreport">Send my report</button>
+ <button type="button" class="btn js-report js-go" id="stickyreport">Send my report</button>
  <a class="btn wa" href="https://wa.me/447940636939?text=Hi%20Sim%2C%20I%20just%20did%20the%2060%20Second%20Growth%20Check%20and%20want%20to%20talk%20it%20through" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>WhatsApp</a>
 </div>
 <script>
@@ -345,6 +375,18 @@ function render(dir){
  const b=$("qbody");b.classList.remove("fwd","bwd");void b.offsetWidth;b.classList.add(dir);
  side();window.scrollTo(0,0);$("qtext").focus({preventScroll:true});
 }
+/* Each answer is a history step, so the phone's own Back goes to the previous question instead of leaving */
+let adv=0;history.scrollRestoration="manual";history.replaceState({q:0},"");
+function enter(dir){
+ document.body.classList.add("quizzing");footage();
+ if(i<Q.length){$("gate").classList.add("hide");$("quiz").classList.remove("hide");render(dir)}else askDetails();
+ settle();
+}
+addEventListener("popstate",e=>{
+ if(submitted)return;clearTimeout(adv);
+ const n=Math.min((e.state&&e.state.q)||0,Object.keys(sel).length);if(n===i){settle();return}
+ const dir=n>i?"fwd":"bwd";i=n;busy=true;enter(dir);
+});
 /* Taps are ignored from the moment an answer is chosen until the next screen has settled */
 function settle(){setTimeout(()=>{busy=false},300)}
 $("opts").addEventListener("click",e=>{
@@ -352,18 +394,14 @@ $("opts").addEventListener("click",e=>{
  const q=Q[i],n=+el.dataset.n;
  ans[q.k]=q.a[n][1];pts[q.k]=q.a[n][2];ans[q.k+"_label"]=q.a[n][0];sel[q.k]=n;
  $("opts").querySelectorAll(".opt").forEach(o=>{const on=o===el;o.classList.toggle("sel",on);o.setAttribute("aria-pressed",on)});
- setTimeout(()=>{
-  i++;document.body.classList.add("quizzing");footage();
-  i<Q.length?render("fwd"):askDetails();settle();
- },250);
+ adv=setTimeout(()=>{i++;history.pushState({q:i},"");enter("fwd")},250);
 });
 $("opts").addEventListener("keydown",e=>{
  const d={ArrowDown:1,ArrowUp:-1}[e.key];if(!d)return;
  const o=[...$("opts").children],t=o[o.indexOf(document.activeElement)+d];
  e.preventDefault();if(t)t.focus();
 });
-$("back").onclick=()=>{if(i>0&&!busy){busy=true;i--;render("bwd");settle()}};
-$("gback").onclick=()=>{if(busy)return;busy=true;$("gate").classList.add("hide");$("quiz").classList.remove("hide");i=Q.length-1;render("bwd");settle()};
+$("back").onclick=$("gback").onclick=()=>{if(i>0&&!busy){busy=true;history.back()}};
 
 function askDetails(){$("quiz").classList.add("hide");$("gate").classList.remove("hide");window.scrollTo(0,0);$("gtitle").focus({preventScroll:true});}
 const RULES={f_name:v=>!!v,f_prac:v=>!!v,f_mail:v=>/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)};
@@ -378,6 +416,7 @@ $("form").addEventListener("submit",e=>{
  if(bad.length){$(bad[0]).focus();return}
  submitted=true;
  lead={name:$("f_name").value.trim(),prac:$("f_prac").value.trim(),mail:$("f_mail").value.trim(),tel:$("f_tel").value.trim()};
+ history.go(-i);/* one Back press now leaves the page */
  $("gate").classList.add("hide");show();
 });
 
@@ -434,9 +473,36 @@ function show(){
    <p class="small">Illustrative, calculated from the answers you gave and the ranges you selected. Profit assumes 40% contribution on additional treatment. Valuation range uses the 8 to 10x EBITDA multiples typical of UK practice sales.</p></section>
  </div>
 
- <section class="cta"><div><h2>Take the full report</h2><p>I write it on your practice. Your number against the benchmark. The plans you still win back. The three moves in payback order. Free, and it needs no call.</p></div>
-  <div class="acts"><button type="button" class="btn js-report" id="wantreport">Send me my free report</button>${call}</div></section>
- <p class="small rstate" role="status" style="margin-top:10px"></p>
+ <section class="offer" id="offer">
+  <div class="opitch">
+   <h2>Next, your free mystery call and competitor report</h2>
+   <p>Your score comes from your own answers. This comes from real calls and live public data.</p>
+   <ul class="gets">
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Your front desk, tested.</b> We mystery call your practice and score how the enquiry is handled.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Your five closest competitors.</b> We call them too, then set their ads, prices, Google position and reviews next to yours.</span></li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Your next three moves.</b> The changes that win you the most patients, ranked by value to your practice.</span></li>
+   </ul>
+  </div>
+  <form class="ocard" id="oform" novalidate>
+   <h3 id="otitle" tabindex="-1">Send mine for free</h3>
+   <p class="ofor" id="ofor">For ${prac}</p>
+   <div id="ofields">
+    <div class="field"><label for="o_pc">Practice postcode</label><input id="o_pc" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" enterkeyhint="next" required aria-describedby="e_pc"><p class="err" id="e_pc" hidden>Enter your full practice postcode, so we find the right competitors.</p></div>
+    <div class="field"><label for="o_tel">Mobile</label><input id="o_tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" enterkeyhint="done" placeholder="07..." required aria-describedby="e_tel" value="${esc(lead.tel)}"><p class="err" id="e_tel" hidden>Enter a phone number with at least 10 digits, so we can arrange your walk-through.</p></div>
+   </div>
+   <button type="submit" class="btn js-report" id="wantreport">Send me my free report</button>
+   <p class="small" id="onote">Free. Ready in 7 working days. We walk you through it on a 30 minute call, and you keep the report.</p>
+   <div class="ocall">${call}</div>
+  </form>
+  <div class="osample">
+   <table class="peek"><caption>Illustrative example</caption>
+    <thead><tr><td></td><th scope="col">Practice A</th><th scope="col">Practice B</th><th scope="col">You</th></tr></thead>
+    <tbody><tr><th scope="row">Phone answered</th><td>2 rings</td><td>Voicemail</td><td>?</td></tr>
+    <tr><th scope="row">Consultation offered</th><td>On the call</td><td>No</td><td>?</td></tr>
+    <tr><th scope="row">Followed up</th><td>Same day</td><td>None</td><td>?</td></tr></tbody></table>
+   <a class="link" href="/sample-competitor-report" target="_blank" rel="noopener">See a real sample report</a>
+  </div>
+ </section>
 
  <section class="sec split"><h2>Where your score is won and lost</h2>
   <ul class="areas">${areas.map(a=>{const l=a===low&&a[1]<a[2];return `<li class="${l?"low":""}"><div class="t"><span>${a[0]}</span>${l?'<span class="tag">Start here</span>':""}<span>${a[1]} of ${a[2]}<em> points</em></span></div><div class="trk"><i style="width:${a[1]/a[2]*100}%"></i></div></li>`}).join("")}</ul></section>
@@ -468,9 +534,10 @@ function show(){
  <section class="end"><img src="${A}sim-raj-sofa.webp" width="1080" height="1350" loading="lazy" alt="Sim Juneja and Dr Raj Juneja talking on a sofa">
   <div class="in"><h2>Every month you leave it sits at about ${gbp(gainY/12)} of treatment you have already quoted and not converted.</h2>
   <p>That is this month, on plans already in your system.</p>
-  <div class="acts"><button type="button" class="btn js-report">Send me my free report</button>${call}</div>
+  <p>See how your front desk and your five closest competitors handle the same enquiry.</p>
+  <div class="acts"><button type="button" class="btn js-report js-go">Send me my free report</button>${call}</div>
   <div class="links"><a class="link" href="https://wa.me/447940636939?text=Hi%20Sim%2C%20I%20just%20did%20the%2060%20Second%20Growth%20Check%20and%20want%20to%20talk%20it%20through" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.7-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.5-.3.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.2.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.4z"/></svg>WhatsApp Sim</a><a class="link" href="https://www.altadent.co.uk/treatment-explainer" target="_blank" rel="noopener">See the explainer</a></div>
-  <p class="small rstate">Take the report on its own. Or take fifteen minutes and we walk these three in payback order.</p>
+  <p class="small">The mystery call and competitor report is free and ready in 7 working days.</p>
   <p class="small">Sim Juneja, Co-founder, AltaDent Growth. We build every finance, follow-up and reactivation system bespoke to the practice goals.</p></div></section>
 `;
  const payload={source:"60-second-growth-check",channel:CHAN,name:lead.name,practice:lead.prac,email:lead.mail,mobile:lead.tel,
@@ -480,11 +547,34 @@ function show(){
    "Per-dentist visibility":ans.vis_label,"Speed to first reply":ans.lead_label,"Explainer before the money":ans.educ_label},report_requested:false};
  post(payload);
  let asked=false;
- document.querySelectorAll(".js-report").forEach(b=>b.onclick=()=>{
-  if(asked)return;asked=true;payload.report_requested=true;post(payload);
-  document.querySelectorAll(".js-report").forEach(x=>{x.textContent="Report requested";x.setAttribute("aria-disabled","true")});
-  document.querySelectorAll(".rstate").forEach(x=>{x.textContent="On its way. Sim will email it to "+lead.mail+" shortly."});
+ const pcOk=v=>/^[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$/i.test(v),telOk=v=>v.replace(/\D/g,"").length>=10;
+ const test=(id,ok)=>{const f=$(id),good=ok(f.value.trim());$(id.replace("o_","e_")).hidden=good;good?f.removeAttribute("aria-invalid"):f.setAttribute("aria-invalid","true");return good};
+ [["o_pc",pcOk],["o_tel",telOk]].forEach(([id,ok])=>$(id).addEventListener("input",()=>{if($(id).hasAttribute("aria-invalid"))test(id,ok)}));
+ /* Every other report button leads to the same short form */
+ document.querySelectorAll(".js-go").forEach(b=>b.onclick=()=>{
+  if(asked)return;
+  $("oform").scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"center"});$("o_pc").focus({preventScroll:true});
  });
+ $("oform").addEventListener("submit",e=>{
+  e.preventDefault();if(asked)return;
+  const a=test("o_pc",pcOk),b=test("o_tel",telOk);
+  if(!a||!b){$(a?"o_tel":"o_pc").focus();return}
+  asked=true;
+  /* Same payload as the first submission. Postcode sits inside answers, as on the competitor report page */
+  payload.mobile=$("o_tel").value.trim();payload.report_requested=true;
+  payload.answers={...payload.answers,"Postcode":$("o_pc").value.trim().toUpperCase(),"Report requested":"Mystery call and competitor report"};
+  post(payload);
+  document.querySelectorAll(".js-report").forEach(x=>{x.textContent="Report requested";x.setAttribute("aria-disabled","true")});
+  $("ofields").hidden=true;$("oform").classList.add("done");
+  $("otitle").textContent="Thank you, "+lead.name.split(/\s+/)[0]+". Pick your walk-through time";
+  $("ofor").textContent="We will mystery call "+lead.prac+" and research your five closest competitors. Your report is ready in 7 working days.";
+  $("onote").textContent="We will be in touch at "+lead.mail+".";
+  const c=$("oform").querySelector(".ocall a");c.className="btn";c.textContent="Pick my walk-through time";
+  $("oform").insertBefore(c.parentNode,$("wantreport"));
+  $("otitle").focus({preventScroll:true});$("oform").scrollIntoView({behavior:calm.matches?"auto":"smooth",block:"center"});
+ });
+ /* The bottom bar steps aside while the form it points to is on screen */
+ new IntersectionObserver(es=>document.body.classList.toggle("atform",es[0].isIntersecting)).observe($("oform"));
  document.body.classList.add("res");
  window.scrollTo(0,0);$("rtitle").focus({preventScroll:true});
  const draw=p=>{$("num").textContent=Math.round(score*p);$("arc").setAttribute("stroke-dasharray",ARC*score/100*p+" 999")};
