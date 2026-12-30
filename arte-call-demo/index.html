@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Arte Dental call demo | AltaDent Growth</title>
+<meta name="description" content="See how an Arte Dental ad click becomes a phone call from the AltaDent team.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10201E">
+<meta name="format-detection" content="telephone=no">
+<meta property="og:title" content="Arte Dental: from ad click to phone call">
+<meta property="og:description" content="A sample patient call, from both sides.">
+<meta property="og:image" content="https://altadent.dentalclinichub.com/arte-call-demo/assets/share.jpg">
+<link rel="preload" href="/arte-call-demo/assets/urbanist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/arte-call-demo/assets/style.css">
+</head><body>
+<header class="top wrap"><img src="/arte-call-demo/assets/logo.svg" alt="Arte Dental" class="arte"><span class="by">with <img src="/arte-call-demo/assets/logo_white.svg" alt="AltaDent"></span><span class="sample">Demo with sample patients. No real calls are made.</span></header>
+<main>
+<section class="stage" id="demo"><div class="wrap grid" id="grid">
+  <div class="intro">
+    <h1>Tap the ad. Talk in moments.</h1>
+    <p class="lead">The lead is captured instantly. The AltaDent team rings them for Arte Dental while they are still engaged.</p>
+    <div class="go"><button class="play" id="start" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Start the demo</span></button></div>
+    <div class="scen" role="group" aria-label="Choose a scenario"><button type="button" data-mode="live" aria-pressed="true">Call me now</button><button type="button" data-mode="later" aria-pressed="false">Pick a time</button></div>
+    <ol class="steps" id="steps"></ol>
+    <p class="tiny">Sample call with sound. Takes under two minutes.</p>
+  </div>
+  <div class="bar" id="bar">
+    <button type="button" id="close" class="ib only" aria-label="Close demo"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="switch only" role="group" aria-label="Choose a view"><button type="button" data-view="phone" aria-pressed="true">Patient</button><button type="button" data-view="crm" aria-pressed="false">AltaDent team<i id="dot" hidden></i></button></div>
+    <button type="button" id="back" class="ib wide" aria-label="Previous step"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" id="pause" class="ib" aria-label="Pause"><svg viewBox="0 0 24 24"><path id="pi" d="M8 5v14M16 5v14"/></svg></button>
+    <button type="button" id="next" class="ib" aria-label="Next step"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+    <button type="button" id="sound" class="ib" aria-pressed="true" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <div class="now only"><span id="now"></span><i><b id="pb"></b></i></div>
+  </div>
+  <div class="phoneCol"><div class="phone" aria-label="Patient's phone"><div class="screen" id="screen">
+    <div class="status"><b>17:42</b><span class="island"></span><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M1 12V9M5 12V7M9 12V5M13 12V2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="23" y="4" width="13" height="6" rx="1.4" fill="currentColor"/><path d="M42 5.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+    <div class="view" id="view"></div><div class="home"></div>
+  </div></div></div>
+  <div class="crmCol"><div class="crm">
+    <nav class="rail" aria-hidden="true"><span class="mk">A</span><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg><svg class="on" viewBox="0 0 24 24"><path d="M5 4v16M12 4v10M19 4v13"/></svg><svg viewBox="0 0 24 24"><path d="M5 5h14v14H5zM8 12l3 3 5-6"/></svg><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg><svg viewBox="0 0 24 24"><path d="M5 19V9M12 19V5M19 19v-7"/></svg></nav>
+    <div class="main"><div class="cbar"><span class="clinic">Arte Dental<svg viewBox="0 0 24 24"><path d="M7 10l5 5 5-5"/></svg></span><span class="agent"><i>SR</i><span>Sophie Reed<small>AltaDent team</small></span></span></div><div class="cbody" id="crm"></div></div>
+  </div><div class="toast" id="toast" role="status"></div></div>
+</div></section>
+
+<section class="why"><div class="wrap">
+  <h2>Captured instantly. Called while they are engaged.</h2>
+  <div class="split"><img src="/arte-call-demo/assets/reception.webp" alt="Arte Dental reception" loading="lazy" width="1526" height="848">
+  <div class="facts"><div><h3>Captured on the first tap of “Call me now”</h3><p>Name, mobile and treatment are saved before anyone rings, so every lead can be followed up.</p></div><div><h3>Kept engaged while they wait</h3><p>They see who is calling and answer one quick question. The answer is in front of your caller before the phone rings.</p></div><div><h3>A trained person makes the call</h3><p>AltaDent coordinators ring for Arte Dental, follow your call guide and offer times from your diary.</p></div><div><h3>You see every conversation</h3><p>Notes, outcomes and the ad each patient came from sit in one place for your team.</p></div></div></div>
+</div></section>
+
+<section class="calc"><div class="wrap calcGrid"><div>
+  <h2>What would more conversations look like?</h2><p class="lead2">Set the sliders together. The ad budget stays the same. Only the share of leads we speak to changes.</p><div class="sliders" id="sliders"></div></div>
+  <div class="result"><p>Extra conversations a month</p><output class="big" id="extra"></output><div class="bars"><div><span>Today</span><div><i id="b1"></i></div><b id="v1"></b></div><div class="n"><span>With faster calls</span><div><i id="b2"></i></div><b id="v2"></b></div></div><div class="cost"><div><span>Cost per conversation today</span><b id="c1"></b></div><div><span>With faster calls</span><b id="c2"></b></div></div><p class="note">Starting figures are examples, not Arte Dental's. This is a calculator, not a forecast.</p></div>
+</div></section>
+<section class="end"><div class="wrap"><h2>Your brand. Our team on the phone.</h2><button type="button" class="play" id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Watch it again</span></button></div></section>
+</main>
+<footer class="wrap"><img src="/arte-call-demo/assets/logo_white.svg" alt="AltaDent Growth"><p>Patients, names and the recorded call are samples. The voices are computer generated for this demo.</p></footer>
+<audio id="ring" src="/arte-call-demo/assets/ring.mp3" preload="auto" loop></audio><audio id="call" src="/arte-call-demo/assets/call.mp3" preload="auto"></audio>
+<script src="/arte-call-demo/assets/app.js"></script>
+</body></html>
