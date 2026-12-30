@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUSSO Dental call page demo | AltaDent Growth</title>
+<meta name="description" content="See how a dental ad click becomes a phone call, from both sides.">
+<meta name="robots" content="noindex,nofollow">
+<meta property="og:title" content="From ad click to phone call">
+<meta property="og:description" content="See both sides of a LUSSO Dental call page demo.">
+<meta property="og:image" content="https://altadent.dentalclinichub.com/lusso-call-demo/assets/share.jpg">
+<meta name="theme-color" content="#14293F">
+<link rel="preload" href="/lusso-call-demo/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/lusso-call-demo/assets/style.css">
+</head>
+<body>
+<header class="top wrap">
+  <img src="/lusso-call-demo/assets/logo_white.svg" alt="AltaDent Growth" class="alta">
+  <span class="sample">Demo with sample data. No real calls are made.</span>
+  <a class="toplink" href="https://app.iclosed.io/e/altadent/altadent-discovery-call?utm_source=lusso_call_demo&utm_medium=landing_page" target="_blank" rel="noopener">Talk to AltaDent</a>
+</header>
+
+<main>
+<section class="stage" id="demo">
+  <div class="wrap grid">
+    <div class="intro">
+      <h1>From ad click to phone call.</h1>
+      <p class="lead">A patient leaves their details and your team rings them while they are still thinking about it.</p>
+      <div class="controls">
+        <button class="play" id="play" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="M7 4.5v15l12-7.5z"/></svg><span id="playText">Play the demo</span></button>
+        <button class="icon" id="sound" type="button" aria-pressed="false" aria-label="Ringing sound"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="waves" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/><path class="mute" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+      </div>
+      <div class="scen" role="group" aria-label="Choose a scenario">
+        <button type="button" data-mode="live" aria-pressed="true">Team available</button>
+        <button type="button" data-mode="later" aria-pressed="false">After hours</button>
+      </div>
+      <ol class="steps" id="steps"></ol>
+    </div>
+
+    <div class="switch" role="group" aria-label="Choose a view">
+      <button type="button" data-view="phone" aria-pressed="true">Patient's phone</button>
+      <button type="button" data-view="crm" aria-pressed="false">Your team<i id="dot" hidden></i></button>
+    </div>
+
+    <div class="phoneCol" id="phoneCol">
+      <div class="phone" aria-label="Patient's phone"><div class="screen">
+        <div class="status"><b>18:42</b><span class="island"></span><svg viewBox="0 0 44 14" aria-hidden="true"><path d="M1 12V9M5 12V7M9 12V5M13 12V2" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="21" y="2" width="19" height="10" rx="3" fill="none" stroke="currentColor" stroke-width="1.2"/><rect x="23" y="4" width="13" height="6" rx="1.4" fill="currentColor"/><path d="M42 5.5v3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></div>
+        <div class="view" id="view" aria-live="polite"></div>
+        <div class="home"></div>
+      </div></div>
+    </div>
+
+    <div class="crmCol" id="crmCol">
+      <div class="crm">
+        <div class="crmTop"><img src="/lusso-call-demo/assets/logo.webp" alt="LUSSO Dental"><span id="crmState">Leads</span><div class="me"><i></i>Sophie, on calls</div></div>
+        <div class="crmBody" id="crm" aria-live="polite"></div>
+      </div>
+      <div class="slack" id="slack" role="status"></div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap">
+    <h2>Same ad. A much shorter route to a conversation.</h2>
+    <div class="lanes">
+      <div class="lane"><h3>A standard lead form</h3><ol><li>Ad click</li><li>Form</li><li>Thank you page</li><li>Clinic inbox</li><li>Someone picks it up</li><li>First call</li></ol></div>
+      <div class="lane hot"><h3>With the call page</h3><ol><li>Ad click</li><li>Name and mobile</li><li>Your team rings</li></ol></div>
+    </div>
+    <div class="facts">
+      <div><h3>Details come first</h3><p>The lead is saved before anyone rings. A missed call still gives your team a name, a number and a task.</p></div>
+      <div><h3>Patients know who is ringing</h3><p>The page shows who will call and from which number, so your call is expected.</p></div>
+      <div><h3>Evenings still count</h3><p>When your team is away, patients choose a call time and your team gets a task for it.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="calc">
+  <div class="wrap calcGrid">
+    <div>
+      <h2>What could faster calls do for your ad spend?</h2>
+      <p class="lead2">Move the sliders to match your clinic. Your ad budget stays the same. Only the share of leads you speak to changes.</p>
+      <div class="sliders" id="sliders"></div>
+    </div>
+    <div class="result">
+      <p class="rlabel">Extra conversations a month</p>
+      <output class="big" id="extra">16</output>
+      <div class="bars">
+        <div><span>Today</span><div class="bar"><i id="b1"></i></div><b id="v1"></b></div>
+        <div class="n"><span>With faster calls</span><div class="bar"><i id="b2"></i></div><b id="v2"></b></div>
+      </div>
+      <div class="cost"><div><span>Cost per conversation today</span><b id="c1"></b></div><div><span>With faster calls</span><b id="c2"></b></div></div>
+      <p class="note">Starting figures are examples. This is a calculator, not a forecast.</p>
+    </div>
+  </div>
+</section>
+
+<section class="report">
+  <div class="wrap">
+    <h2>See which ads turn into conversations.</h2>
+    <p class="lead2">Every lead keeps the campaign it came from, so you can put more budget behind the ads that get people talking.</p>
+    <div class="tableBox"><table>
+      <thead><tr><th scope="col">Campaign</th><th scope="col">Leads</th><th scope="col">Spoken to</th><th scope="col">Consultations</th><th scope="col">Spoken to rate</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Implants, talk it through</th><td>34</td><td>24</td><td>11</td><td><div class="rate"><i style="width:71%"></i></div>71%</td></tr>
+        <tr><th scope="row">Veneers, meet Dr Kal</th><td>27</td><td>16</td><td>6</td><td><div class="rate"><i style="width:59%"></i></div>59%</td></tr>
+        <tr><th scope="row">Straightening, evenings</th><td>19</td><td>9</td><td>3</td><td><div class="rate"><i style="width:47%"></i></div>47%</td></tr>
+      </tbody></table></div>
+    <p class="note">Sample report. These are not LUSSO Dental results.</p>
+  </div>
+</section>
+
+<section class="close">
+  <div class="wrap">
+    <h2>Your clinic, your brand, your team on the phone.</h2>
+    <div class="closeBtns"><a class="cta" href="https://app.iclosed.io/e/altadent/altadent-discovery-call?utm_source=lusso_call_demo&utm_medium=landing_page" target="_blank" rel="noopener">Talk to AltaDent</a><button type="button" class="ghost" id="again">Play the demo again</button></div>
+  </div>
+</section>
+</main>
+<footer class="wrap"><img src="/lusso-call-demo/assets/logo_white.svg" alt="AltaDent Growth"><p>Names, numbers and results on this page are samples.</p></footer>
+<script src="/lusso-call-demo/assets/app.js"></script>
+</body></html>
