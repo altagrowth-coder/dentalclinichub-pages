@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sensu | Proposal builder</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://altadent.dentalclinichub.com/sensu-blueprint"><meta property="og:url" content="https://altadent.dentalclinichub.com/sensu-blueprint">
+<meta property="og:title" content="Sensu proposal builder">
+<meta property="og:description" content="Five minutes to shape your Sensu proposal with AltaDent.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/blueprint/engine.css">
+</head>
+<body>
+<script>
+/* Lean sales proposal builder for Sensu. Edit only this object; /assets/blueprint/engine.js does the rest.
+   Keep sales blueprints to 9 sharp questions (~3 mins, zero essays): brand, marketing, permissions and
+   migration details belong in post-signature onboarding, not before the quote.
+   Question types: text | email | tel | long | one | many | confirm. Options: req, hint, ph, grid, max, follow:{when,id,ph}.
+   "What's your name?" and the follow-up email question are added automatically. */
+window.BLUEPRINT = {
+ slug: "sensu-blueprint",
+ practice: "Sensu",
+ preparedFor: "Prepared for Dr Krupal Shah, Sensu",
+ title: "Let's shape your proposal for <em>Sensu.</em>",
+ intro: "Great speaking with you, Krupal. Check my recap of our call, then answer a few quick questions (about five minutes). Your answers shape the scope, price and mystery call results I bring to our next call.",
+ video: "",
+ booked: "Our next call: Thursday 14 January, 9am",
+ endNote: "Your answers are with me. I'll bring your scope, price and mystery call results to our next call.",
+ key: "altadent-sensu-blueprint-v1",
+ draftKey: "bp_HgKWM2Sypxlfyacv3NVb",
+ sections: [
+  {title: "Your goals", about: "Confirm what I heard on our call, then tell me where the biggest upside sits.", q: [
+   {id:"Call recap",t:"confirm",q:"Here's what I took from our call, {name}. Did I get it right?",hint:"Tap Edit on anything you'd put differently.",
+    items:["You want to grow Invisalign, fixed braces and cosmetic treatment, with implants to follow.","You want one joined-up system: a CRM that replaces Boxly and connects with Sensei once you move across.","You want your in-house marketing team to see which campaigns bring in booked patients and accepted treatment.","The change needs clear day-to-day benefits for your team, with training before go-live.","You'd like your new membership plans and Stripe payments to be part of the same patient journey."],
+    miss:{id:"Recap note",ph:"Anything I missed from our call? (optional)"}},
+   {id:"Top goals",t:"many",max:2,grid:1,q:"What are your top two priorities right now? Pick up to two.",o:["Book more enquiries into consultations","Faster response to every new lead","More treatment plans accepted","Evening and weekend calling cover","Clear ROI by marketing source","Grow membership plan sign-ups"]},
+   {id:"Treatments to grow",t:"many",max:3,grid:1,q:"Which treatments do you want more of? Pick up to three.",hint:"Helps us model the return in real cases.",o:["Invisalign / aligners","Fixed braces","Composite bonding","Porcelain veneers","Dental implants","Membership plans"]}
+  ]},
+  {title: "Your competitors", about: "Two quick answers so our mystery calls focus on the clinics that matter to you.", q: [
+   {id:"Main competitors",t:"long",q:"Which clinics do you see as your main competitors?",hint:"Name the ones patients mention or compare you with, including any discount aligner brands.",ph:"e.g. clinic name and area, one per line"},
+   {id:"Mystery call clinic",t:"one",grid:1,q:"Which of your clinics should our mystery calls focus on first?",hint:"We'll bring the results to our next call.",o:["Marylebone (Wimpole Street)","London Bridge (Borough High Street)","You choose"]}
+  ]},
+  {title: "In your own words", about: "Two short boxes. Rough notes are perfect, and these answers shape the proposal more than anything else.", q: [
+   {id:"Goals in your words",t:"long",q:"What would you like to be different for your patients and your team?",hint:"Think about what happens from the first enquiry to the accepted plan.",ph:"e.g. Every enquiry called back fast, and one place to see where each patient is"},
+   {id:"12-month win",t:"long",q:"Picture 12 months from now and this was a no-brainer decision. What has changed?",hint:"Put a number on it if you can. It's how we'll measure success together.",ph:"e.g. 20 more Invisalign starts a month, every enquiry tracked to revenue"}
+  ]},
+  {title: "Your numbers and scope", about: "Three quick questions that set the right plan and price. Estimates are fine.", q: [
+   {id:"Monthly enquiries",t:"one",grid:1,q:"Roughly how many new patient enquiries do you get each month, across both clinics?",hint:"All channels together: ads, website, phone, WhatsApp and social.",o:["Under 150","150 to 300","300 to 600","More than 600","Not sure"]},
+   {id:"Enquiry to treatment",t:"text",q:"Out of every 100 enquiries, roughly how many book a consultation, and how many go ahead with treatment?",hint:"A best guess is fine. It gives us a starting point to measure from.",ph:"e.g. 30 book, 12 go ahead"},
+   {id:"Calling cover",t:"one",grid:1,q:"Would you like our calling add-on, or will your team make the calls?",hint:"The software works fully on its own. With the calling add-on, our trained treatment coordinators call your new enquiries for you, evenings and weekends included, answer questions and book consultations into your diary.",o:["Software only: our team makes the calls","Evenings and weekends","Full-time cover","Not sure yet: show me the options, with prices, on our call"]}
+  ]},
+  {title: "Timing and decision", about: "So our next call has the right people and the right plan.", q: [
+   {id:"Go-live and decision makers",t:"text",q:"When do you expect to be live on Sensei, and who else should join our next call?",ph:"e.g. End of February, with Vishal and our marketing lead",hint:"Best results happen when every decision maker walks through the numbers together."},
+   {id:"Potential blockers",t:"many",grid:1,q:"Is anything still to settle before you start?",hint:"Flagging this now lets us plan around it on our call.",o:["Nothing, ready to move","Sensei move or integration","Boxly contract or notice period","Partner or co-owner sign-off","Getting the team on board","Budget or timing"]},
+   {id:"Anything else",t:"text",q:"Anything else you want covered on our next call?",hint:"Please leave out patient details, logins and access keys.",ph:"A non-negotiable, a question, or a number to check (optional)"}
+  ]}
+ ]
+};
+</script>
+<script src="/assets/blueprint/engine.js"></script>
+</body>
+</html>

@@ -159,7 +159,7 @@ function screen(x,i){
  if(x.t==="end") return `<section class="q end" data-i="${i}"><div class="in" style="text-align:center">
    <h1 style="font-size:clamp(32px,5vw,48px)">Thank you<span id="endName"></span>.</h1>
    <p class="hint" style="max-width:520px;margin:14px auto 0">${C.endNote||"Your answers are with me. I'll use them to shape the proposal for our next call."}</p>
-   <a class="ok big" href="${esc(BOOK)}" style="text-decoration:none">Book the follow-up call</a>
+   ${C.booked?`<p class="note" style="display:inline-block">${esc(C.booked)}</p>`:`<a class="ok big" href="${esc(BOOK)}" style="text-decoration:none">Book the follow-up call</a>`}
    <div><a class="wa wa2" href="${waLink()}" target="_blank" rel="noopener">${WA}<span>Or WhatsApp Sim</span></a></div>
    <p class="hint" style="font-size:14px;margin-top:18px">Need to change something? Open this link again any time, review your answers and send an update.</p></div></section>`;
  const n=numbered.indexOf(x)+1, s=SECTIONS[x.si];
